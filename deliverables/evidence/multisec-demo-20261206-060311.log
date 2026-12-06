@@ -1,0 +1,20 @@
+[2026-12-06T06:03:11.360Z] mission AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206-V1 version 1.0.0-msec-rc1 scope isolated-mock-only
+[2026-12-06T06:03:11.360Z] state dir: /tmp/msec-demo-7jedemp3
+[2026-12-06T06:03:11.374Z] shared agent registry seeded: 6 agents (manual/mock channels, not operationally connected)
+[2026-12-06T06:03:11.381Z] 4 department missions submitted in 0.007s (shared bounded pool, max_workers=3)
+[2026-12-06T06:03:11.381Z] PASS mission-routing: {"SEC-01": true, "SEC-02": true, "SEC-03": true, "SEC-04": true}
+[2026-12-06T06:03:11.381Z] PASS no-duplicate-assignments: "idempotency key 'sec-01:AQ-SEC01-APIEVAL-001' already used by mission AQ-SEC01-APIEVAL-001"
+[2026-12-06T06:03:11.381Z] PASS cross-department-submit-refused: "job kind product.acceptance belongs to SEC-02, submitter is SEC-03"
+[2026-12-06T06:03:11.538Z] PASS shared-resource-coordination: {"cycles": 4, "unfinished": 0, "deadline_exceeded": false}
+[2026-12-06T06:03:11.591Z] PASS model-recommendation: {"capability": "summarize", "eval_id": "EVAL-AQ-SEC01-APIEVAL-001-1", "model": "beta-coder", "provider": "mock-beta", "score": 0.88}
+[2026-12-06T06:03:11.593Z] PASS write-conflict-prevented: {"artifact": "product:spendgate", "owner": "SEC-02", "blocked_claim": "SEC-03", "conflict_id": 1}
+[2026-12-06T06:03:11.648Z] PASS conflict-escalated-to-owner: {"pending_approvals": ["knowledge.register", "conflict.resolve"]}
+[2026-12-06T06:03:11.648Z] PASS permission-isolation: {"sec03_propose_knowledge_denied": true, "sec02_resource_allocate_denied": true, "non_operator_estop_clear_denied": true, "sec02_reads_sec04_private_memory_denied": true}
+[2026-12-06T06:03:11.648Z] PASS memory-isolation: {"sec04_rows": 1, "sec02_rows": 0}
+[2026-12-06T06:03:11.648Z] PASS knowledge-owner-approval-gated: {"counts": {"proposed": 1}}
+[2026-12-06T06:03:11.650Z] PASS knowledge-registered-after-owner-approval: {"counts": {"approved": 1}}
+[2026-12-06T06:03:11.760Z] PASS restart_recovery: {"requeued": ["AQ-SEC03-DEV-002"], "completed_after_restart": true}
+[2026-12-06T06:03:11.763Z] PASS emergency-stop: {"submit_refused": true, "clear_by_secretary_denied": true, "cleared_by_operator": true}
+[2026-12-06T06:03:11.764Z] PASS evidence-preservation: {"evidence_rows": 7, "audit_ok": true, "audit_entries": 30}
+[2026-12-06T06:03:11.817Z] PASS consolidated-report: {"report_id": "REP-AQ-SEC00-REPORT-001", "evidence_sha256": "56e2aeb15fcb35ad151e958b796a9cdb327658718a01ee50d000a3b9c253a389"}
+[2026-12-06T06:03:11.817Z] PASS no-unauthorized-cross-department-access: [{"principal": "sec-01", "dept": "commercial-product", "denied": true}, {"principal": "sec-02", "dept": "api-intelligence", "denied": true}, {"principal": "sec-03", "dept": "coordination", "denied": true}, {"principal": 

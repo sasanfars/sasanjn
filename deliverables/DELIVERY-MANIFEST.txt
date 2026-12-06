@@ -1,0 +1,52 @@
+AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206 — DELIVERY MANIFEST
+===============================================================
+Mission      : AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206-V1
+Executor     : Arena
+Mode         : Isolated / Offline / Mock-Only
+Delivered    : 2026-12-06 (UTC)
+Extension    : multisec 1.0.0-msec-rc1 (additive layer; RC2.3 unchanged)
+Baseline     : AQ-SECRETARY-M28-RC2.3.zip
+               SHA-256 478d3917577fe6b3879e951f7d55cc61f058ed81efcd53a103ee20b0608ea79b (verified)
+Gates        : AQ-CORE-LOCK-001 ACTIVE · F-01 LIVE/PILOT/Integrated Core LIVE NO-GO
+               Delivery = prototype for independent acceptance + owner approval
+
+DELIVERABLES
+------------
+1  EXISTING-CAPABILITY-MATRIX.md ........ capability reconciliation vs RC2.3 modules
+                                          (IMPLEMENTED / CONFIGURATION REQUIRED /
+                                           EXTENSION REQUIRED / BLOCKED / NOT VERIFIED)
+2  MULTI-SECRETARY-ARCHITECTURE.md ....... one lightweight runtime, five logical
+                                          secretaries; enforcement model; data model
+3  SECRETARY-PROFILES.json ............... canonical five-secretary profile config
+4  PERMISSION-MATRIX.md .................. principals, action matrix, artifact locks,
+                                          approvals, fail-closed semantics
+5  WORKFLOW-VALIDATION.md ................ section-8 synthetic concurrent workflow:
+                                          16/16 checks PASSED + regression test map
+6  RESOURCE-CONSUMPTION-REPORT.md ........ measured 1/3/5 profile consumption
+                                          (peak RSS 19.36/19.53/19.64 MB, 1 SQLite conn)
+7  INTEGRATION-AND-ROLLBACK.md ........... additive integration steps + full rollback
+8  REPORT-FA.md / README-DELIVERY-FA.md .. delivery report in Persian
+9  Raw execution evidence ................ evidence/multisec-demo-*.json/.log (16 checks),
+                                          evidence/multisec-resource-benchmark-*.json,
+                                          EVIDENCE-SHA256SUMS.txt
+10 Regression tests ...................... multisec_tests/ (34 tests, all OK in
+                                          Linux/Py3.11 sandbox; baseline suite 346 OK)
+11 Verified prototype archive ............ AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206.zip
+                                          SHA-256 recorded in the sidecar .zip.sha256 (self-reference avoided)
+                                          SHA-256 108c387789d2603e2adf86216ca53fd48122a1a44377236e78a97ae61127d1ca
+12 SHA-256 sidecar ....................... AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206.zip.sha256
+13 File-level checksums .................. SHA256SUMS.txt (all package files)
+
+UPLOAD
+------
+Destination : Google Drive folder 1audzftKao5gmENZ5aVp9ih_IFMBa2IdA
+Subfolder   : AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206
+Verification: re-listed after upload (links reported to the owner in chat)
+
+RESTRICTIONS HONOURED (mission §11)
+-----------------------------------
+RC2.3 preserved byte-identical (mechanically tested) · Windows ACL gaps remain open ·
+no protected-core or Agent-Memory modifications · no duplication of the ongoing API
+mission · no real provider calls · no paid operations · no production credentials ·
+no unauthorized browser automation · no VPS/VM operations · no commercial release
+authorization · no fabricated evidence.

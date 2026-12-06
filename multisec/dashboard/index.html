@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQUORIMERA Multi-Secretary · Control</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/msec.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div id="pet" class="pet breathe" title="AQ-PET (extension: simulated)"><span id="pet-emoji">🐙</span></div>
+    <div>
+      <h1>AQUORIMERA Multi-Secretary <small id="ver"></small></h1>
+      <div id="pet-label" class="muted">Five secretaries · one lightweight runtime</div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge lock">AQ-CORE-LOCK-001 ACTIVE</span>
+    <span class="badge nogo">LIVE / PILOT NO-GO</span>
+    <span class="badge mock">ISOLATED · MOCK-ONLY</span>
+    <span class="badge sim">SIMULATED DATA</span>
+    <button id="estop-btn" class="estop" title="Emergency stop: latch the kernel; only the owner can clear">E-STOP</button>
+    <button id="refresh" class="ghost" title="Refresh">⟳</button>
+    <button id="logout" class="ghost" title="Forget token">⎋</button>
+  </div>
+</header>
+
+<section id="login" class="card">
+  <h2>Operator token</h2>
+  <p class="muted">Paste the token from <code>state-multisec/operator.token</code>. It is kept only in this tab (sessionStorage).</p>
+  <form id="login-form"><input id="token" type="password" autocomplete="off" placeholder="operator token" required>
+  <button type="submit">Unlock</button></form>
+  <p id="login-error" class="err"></p>
+</section>
+
+<nav id="tabs" class="hidden">
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="secretaries">Secretaries</button>
+  <button data-tab="missions">Missions</button>
+  <button data-tab="approvals">Human actions</button>
+  <button data-tab="resources">Resources</button>
+  <button data-tab="products">Products &amp; API</button>
+  <button data-tab="reports">Reports</button>
+  <button data-tab="evidence">Evidence</button>
+</nav>
+
+<main id="app" class="hidden">
+  <section id="tab-overview">
+    <div class="grid" id="stats"></div>
+    <div class="card" id="ov-missions"><h2>Active missions by department</h2><div id="ov-missions-body" class="muted">—</div></div>
+    <div class="card" id="ov-blockers"><h2>Blockers, conflicts &amp; failures</h2><div id="ov-blockers-body" class="muted">—</div></div>
+  </section>
+  <section id="tab-secretaries" class="hidden">
+    <div class="card"><h2>Secretary profiles (SEC-00 … SEC-04)</h2><div id="sec-body" class="muted">—</div></div>
+    <div class="card"><h2>Cross-secretary messages</h2><div id="msg-body" class="muted">—</div></div>
+  </section>
+  <section id="tab-missions" class="hidden">
+    <div class="card"><h2>Missions</h2><div id="mission-body" class="muted">—</div></div>
+  </section>
+  <section id="tab-approvals" class="hidden">
+    <div class="card">
+      <h2>Pending approvals</h2>
+      <div id="approval-body" class="muted">—</div>
+    </div>
+    <div class="card">
+      <h2>Synthetic validation (§8)</h2>
+      <p class="muted">Runs the full simulated concurrent workflow into <code>deliverables/evidence/</code>. Mock-only.</p>
+      <button id="demo-btn">Run §8 demo</button> <span id="demo-note" class="muted"></span>
+    </div>
+  </section>
+  <section id="tab-resources" class="hidden">
+    <div class="card"><h2>Department budgets (model / tool units)</h2><div id="budget-body" class="muted">—</div></div>
+    <div class="card"><h2>Secretary activation state</h2><div id="activation-body" class="muted">—</div></div>
+  </section>
+  <section id="tab-products" class="hidden">
+    <div class="card"><h2>Product status (release authorization = owner-only)</h2><div id="product-body" class="muted">—</div></div>
+    <div class="card"><h2>API evaluation status (synthetic)</h2><div id="eval-body" class="muted">—</div></div>
+    <div class="card"><h2>Knowledge library (shared, owner-approved)</h2><div id="kn-body" class="muted">—</div></div>
+  </section>
+  <section id="tab-reports" class="hidden">
+    <div class="card"><h2>Recent reports</h2><div id="report-body" class="muted">—</div></div>
+  </section>
+  <section id="tab-evidence" class="hidden">
+    <div class="card"><h2>Evidence ledger (SHA-256, hash-chained audit)</h2><div id="evidence-body" class="muted">—</div></div>
+  </section>
+</main>
+<footer>
+  <span class="muted">Multi-Secretary extension (msec) on AQ-Secretary M28 RC2.3 — additive layer, baseline unchanged.
+  All department data on this page is SIMULATED (mock-only validation, no real providers).</span>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

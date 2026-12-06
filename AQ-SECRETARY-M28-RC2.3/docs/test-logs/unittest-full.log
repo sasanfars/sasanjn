@@ -1,0 +1,198 @@
+# AQ-Secretary 0.29.0-rc2 full suite - 2026-12-04T21:19:13Z - Python 3.11.2 - Linux 6.1.158+ - node v22.22.3
+# real Playwright MCP: node /tmp/m28/pw/node_modules/@playwright/mcp/cli.js (0.0.86) + Chromium (@sparticuz/chromium 158.0.0, sandbox build)
+test_action_binding (test_approvals_missions.ApprovalTests.test_action_binding) ... ok
+test_agents_cannot_decide_or_self_approve (test_approvals_missions.ApprovalTests.test_agents_cannot_decide_or_self_approve) ... ok
+test_approve_and_consume_once (test_approvals_missions.ApprovalTests.test_approve_and_consume_once) ... ok
+test_double_decision_rejected (test_approvals_missions.ApprovalTests.test_double_decision_rejected) ... ok
+test_params_redacted (test_approvals_missions.ApprovalTests.test_params_redacted) ... ok
+test_pending_and_denied_cannot_be_consumed (test_approvals_missions.ApprovalTests.test_pending_and_denied_cannot_be_consumed) ... ok
+test_agent_cannot_name_another_reviewer (test_approvals_missions.MissionTests.test_agent_cannot_name_another_reviewer) ... ok
+test_assignee_cannot_accept_own_work (test_approvals_missions.MissionTests.test_assignee_cannot_accept_own_work) ... ok
+test_completion_is_not_acceptance (test_approvals_missions.MissionTests.test_completion_is_not_acceptance) ... ok
+test_evidence_must_be_secretary_stored (test_approvals_missions.MissionTests.test_evidence_must_be_secretary_stored) ... ok
+test_full_lifecycle_with_independent_acceptance (test_approvals_missions.MissionTests.test_full_lifecycle_with_independent_acceptance) ... ok
+test_invalid_transitions_and_ids (test_approvals_missions.MissionTests.test_invalid_transitions_and_ids) ... ok
+test_only_assignee_reports_completion (test_approvals_missions.MissionTests.test_only_assignee_reports_completion) ... ok
+test_optimistic_version_conflict (test_approvals_missions.MissionTests.test_optimistic_version_conflict) ... ok
+test_unobservable_sweep_and_resume (test_approvals_missions.MissionTests.test_unobservable_sweep_and_resume) ... ok
+test_waiting_human_raises_pet_and_notification (test_approvals_missions.MissionTests.test_waiting_human_raises_pet_and_notification) ... ok
+test_worker_without_accept_permission_denied (test_approvals_missions.MissionTests.test_worker_without_accept_permission_denied) ... ok
+test_dedupe_and_versions (test_archive_transfers.ArchiveTests.test_dedupe_and_versions) ... ok
+test_inbox_completion_detection (test_archive_transfers.ArchiveTests.test_inbox_completion_detection) ... ok
+test_outbox_package_versioned_with_sums (test_archive_transfers.ArchiveTests.test_outbox_package_versioned_with_sums) ... ok
+test_prompt_injection_flagged_but_stored_as_untrusted (test_archive_transfers.ArchiveTests.test_prompt_injection_flagged_but_stored_as_untrusted) ... ok
+test_protected_path_quarantined (test_archive_transfers.ArchiveTests.test_protected_path_quarantined) ... ok
+test_quarantine_reasons (test_archive_transfers.ArchiveTests.test_quarantine_reasons) ... ok
+test_quarantined_secret_not_routable (test_archive_transfers.ArchiveTests.test_quarantined_secret_not_routable) ... ok
+test_reingest_is_idempotent (test_archive_transfers.ArchiveTests.test_reingest_is_idempotent) ... ok
+test_store_hash_and_identify (test_archive_transfers.ArchiveTests.test_store_hash_and_identify) ... ok
+test_store_never_overwritten (test_archive_transfers.ArchiveTests.test_store_never_overwritten) ... ok
+test_symlink_in_inbox_quarantined_without_following (test_archive_transfers.ArchiveTests.test_symlink_in_inbox_quarantined_without_following) ... ok
+test_zip_traversal_and_symlink_entries (test_archive_transfers.ArchiveTests.test_zip_traversal_and_symlink_entries) ... ok
+test_corrupt_upload_detected_by_readback (test_archive_transfers.TransferTests.test_corrupt_upload_detected_by_readback) ... ok
+test_denied_transfer_never_uploads (test_archive_transfers.TransferTests.test_denied_transfer_never_uploads) ... ok
+test_external_route_needs_approval_then_verifies (test_archive_transfers.TransferTests.test_external_route_needs_approval_then_verifies) ... ok
+test_local_store_tamper_blocks_upload (test_archive_transfers.TransferTests.test_local_store_tamper_blocks_upload) ... ok
+test_manual_route_and_readback (test_archive_transfers.TransferTests.test_manual_route_and_readback) ... ok
+test_recover_in_progress_after_crash (test_archive_transfers.TransferTests.test_recover_in_progress_after_crash) ... ok
+test_request_is_idempotent (test_archive_transfers.TransferTests.test_request_is_idempotent) ... ok
+test_transient_failure_retries_with_backoff (test_archive_transfers.TransferTests.test_transient_failure_retries_with_backoff) ... ok
+test_adapter_available_and_original_untouched (test_integration_components.AgentMemoryIntegration.test_adapter_available_and_original_untouched) ... ok
+test_am_classifier_reused (test_integration_components.AgentMemoryIntegration.test_am_classifier_reused) ... ok
+test_conflicting_am_mission_not_overwritten_and_reported (test_integration_components.AgentMemoryIntegration.test_conflicting_am_mission_not_overwritten_and_reported) ... ok
+test_mission_mirror_follows_lifecycle (test_integration_components.AgentMemoryIntegration.test_mission_mirror_follows_lifecycle) ... ok
+test_outbox_when_unavailable_then_replay (test_integration_components.AgentMemoryIntegration.test_outbox_when_unavailable_then_replay) ... ok
+test_verified_evidence_vs_claims_separated (test_integration_components.AgentMemoryIntegration.test_verified_evidence_vs_claims_separated) ... ok
+test_allocator_idempotent_uuid4 (test_integration_components.OpenCodeIntegration.test_allocator_idempotent_uuid4) ... ok
+test_exec_disabled_by_default (test_integration_components.OpenCodeIntegration.test_exec_disabled_by_default) ... ok
+test_real_lab_enqueue_with_approval (test_integration_components.OpenCodeIntegration.test_real_lab_enqueue_with_approval) ... ok
+test_scope_limits (test_integration_components.OpenCodeIntegration.test_scope_limits) ... ok
+test_adapter_execution_disabled_by_default (test_integration_components.QAAdapterIntegration.test_adapter_execution_disabled_by_default) ... ok
+test_approved_real_adapter_run_then_verified_import (test_integration_components.QAAdapterIntegration.test_approved_real_adapter_run_then_verified_import) ... ok
+test_fabricated_agent_claim_not_trusted (test_integration_components.QAAdapterIntegration.test_fabricated_agent_claim_not_trusted) ... ok
+test_fresh_tamper_detected_and_alerts (test_integration_components.QAAdapterIntegration.test_fresh_tamper_detected_and_alerts) ... ok
+test_independent_result_only_by_reviewer_and_verified_run (test_integration_components.QAAdapterIntegration.test_independent_result_only_by_reviewer_and_verified_run) ... ok
+test_missing_seal (test_integration_components.QAAdapterIntegration.test_missing_seal) ... ok
+test_real_demo_runs_verified (test_integration_components.QAAdapterIntegration.test_real_demo_runs_verified) ... ok
+test_release_gate_and_pbt (test_integration_components.QAAdapterIntegration.test_release_gate_and_pbt) ... ok
+test_resealed_forgery_with_trusted_claims_rejected (test_integration_components.QAAdapterIntegration.test_resealed_forgery_with_trusted_claims_rejected)
+Attacker rewrites run.json AND regenerates sums/seal: claims_trusted must still be rejected. ... ok
+test_shipped_tamper_fixture_detected (test_integration_components.QAAdapterIntegration.test_shipped_tamper_fixture_detected) ... ok
+test_unpermitted_agent_cannot_import (test_integration_components.QAAdapterIntegration.test_unpermitted_agent_cannot_import) ... ok
+test_read_only_router_view (test_integration_components.RouterViewIntegration.test_read_only_router_view) ... ok
+test_captcha_is_escalated_never_handled (test_pet_browser.BrowserTests.test_captcha_is_escalated_never_handled) ... ok
+test_disabled_by_default (test_pet_browser.BrowserTests.test_disabled_by_default) ... ok
+test_export_requires_user_action_and_lands_untrusted (test_pet_browser.BrowserTests.test_export_requires_user_action_and_lands_untrusted) ... ok
+test_key_file_private (test_pet_browser.BrowserTests.test_key_file_private) ... ok
+test_rate_limit (test_pet_browser.BrowserTests.test_rate_limit) ... ok
+test_rejects_bad_key_origin_kind_ref (test_pet_browser.BrowserTests.test_rejects_bad_key_origin_kind_ref) ... ok
+test_template_off_by_default (test_pet_browser.BrowserTests.test_template_off_by_default) ... ok
+test_priority_order (test_pet_browser.PetTests.test_priority_order) ... ok
+test_shipped_theme_complete_and_replaceable (test_pet_browser.PetTests.test_shipped_theme_complete_and_replaceable) ... ok
+test_sound_can_be_disabled (test_pet_browser.PetTests.test_sound_can_be_disabled) ... ok
+test_sticky_until_acknowledged_and_decay (test_pet_browser.PetTests.test_sticky_until_acknowledged_and_decay) ... ok
+test_unknown_event_ignored (test_pet_browser.PetTests.test_unknown_event_ignored) ... ok
+test_crash_recovery_renavigates_without_replaying_submit (test_rc2_browser_challenge.BrowserTests.test_crash_recovery_renavigates_without_replaying_submit) ... ok
+test_credentials_are_never_typed (test_rc2_browser_challenge.BrowserTests.test_credentials_are_never_typed) ... ok
+test_domain_allowlist_and_denied_services (test_rc2_browser_challenge.BrowserTests.test_domain_allowlist_and_denied_services) ... ok
+test_download_verified_and_archived (test_rc2_browser_challenge.BrowserTests.test_download_verified_and_archived) ... ok
+test_emergency_stop (test_rc2_browser_challenge.BrowserTests.test_emergency_stop) ... ok
+test_forbidden_tools_and_launch_args (test_rc2_browser_challenge.BrowserTests.test_forbidden_tools_and_launch_args) ... ok
+test_manual_authentication_flow (test_rc2_browser_challenge.BrowserTests.test_manual_authentication_flow) ... ok
+test_navigate_click_snapshot_and_evidence (test_rc2_browser_challenge.BrowserTests.test_navigate_click_snapshot_and_evidence) ... ok
+test_paused_mission_blocks_browser_actions_only_for_that_mission (test_rc2_browser_challenge.BrowserTests.test_paused_mission_blocks_browser_actions_only_for_that_mission) ... ok
+test_per_agent_profiles_and_action_allowlist (test_rc2_browser_challenge.BrowserTests.test_per_agent_profiles_and_action_allowlist) ... ok
+test_redirect_off_allowlist_halts_session (test_rc2_browser_challenge.BrowserTests.test_redirect_off_allowlist_halts_session) ... ok
+test_restart_limit (test_rc2_browser_challenge.BrowserTests.test_restart_limit) ... ok
+test_screenshot_view_is_read_only (test_rc2_browser_challenge.BrowserTests.test_screenshot_view_is_read_only) ... ok
+test_submit_needs_step_key_and_duplicates_are_prevented (test_rc2_browser_challenge.BrowserTests.test_submit_needs_step_key_and_duplicates_are_prevented) ... ok
+test_upload_requires_stored_item_and_single_use_approval (test_rc2_browser_challenge.BrowserTests.test_upload_requires_stored_item_and_single_use_approval) ... ok
+test_auto_handling_off_by_default (test_rc2_browser_challenge.ChallengeTests.test_auto_handling_off_by_default) ... ok
+test_challenge_pauses_one_mission_and_notifies_human (test_rc2_browser_challenge.ChallengeTests.test_challenge_pauses_one_mission_and_notifies_human) ... ok
+test_detect_kinds (test_rc2_browser_challenge.ChallengeTests.test_detect_kinds) ... ok
+test_only_official_test_keys_accepted_for_auto_handling (test_rc2_browser_challenge.ChallengeTests.test_only_official_test_keys_accepted_for_auto_handling) ... ok
+test_owner_test_key_site_is_auto_handled_only_there (test_rc2_browser_challenge.ChallengeTests.test_owner_test_key_site_is_auto_handled_only_there) ... ok
+test_session_expired_requests_manual_auth (test_rc2_browser_challenge.ChallengeTests.test_session_expired_requests_manual_auth) ... ok
+test_credential_like_keys_rejected (test_rc2_config.Rc2ConfigTests.test_credential_like_keys_rejected) ... ok
+test_mcp_script_path_resolved_against_install_root (test_rc2_config.Rc2ConfigTests.test_mcp_script_path_resolved_against_install_root) ... ok
+test_template_loads_with_everything_off (test_rc2_config.Rc2ConfigTests.test_template_loads_with_everything_off) ... ok
+test_rc1_state_opens_in_rc2_and_keeps_data (test_rc2_migration.MigrationTests.test_rc1_state_opens_in_rc2_and_keeps_data) ... ok
+test_circuit_breaker (test_rc2_ops_recovery.ApiPoolTests.test_circuit_breaker) ... ok
+test_example_catalogue_is_unauthorized (test_rc2_ops_recovery.ApiPoolTests.test_example_catalogue_is_unauthorized) ... ok
+test_import_pool_results_never_authorizes (test_rc2_ops_recovery.ApiPoolTests.test_import_pool_results_never_authorizes) ... ok
+test_provider_job_needs_explicit_approval (test_rc2_ops_recovery.ApiPoolTests.test_provider_job_needs_explicit_approval) ... ok
+test_selection_budget_failover_and_mock_only (test_rc2_ops_recovery.ApiPoolTests.test_selection_budget_failover_and_mock_only) ... ok
+test_agent_unavailable_during_job_marks_agent (test_rc2_ops_recovery.OpsTests.test_agent_unavailable_during_job_marks_agent) ... ok
+test_background_loop_runs_jobs (test_rc2_ops_recovery.OpsTests.test_background_loop_runs_jobs) ... ok
+test_blocked_agent_does_not_stop_others (test_rc2_ops_recovery.OpsTests.test_blocked_agent_does_not_stop_others) ... ok
+test_concurrent_isolation_and_caps (test_rc2_ops_recovery.OpsTests.test_concurrent_isolation_and_caps) ... ok
+test_idempotency_and_duplicate_prevention (test_rc2_ops_recovery.OpsTests.test_idempotency_and_duplicate_prevention) ... ok
+test_irreversible_unknown_outcome_is_never_repeated (test_rc2_ops_recovery.OpsTests.test_irreversible_unknown_outcome_is_never_repeated) ... ok
+test_network_degradation_flag (test_rc2_ops_recovery.OpsTests.test_network_degradation_flag) ... ok
+test_pause_mission_and_checkpoint (test_rc2_ops_recovery.OpsTests.test_pause_mission_and_checkpoint) ... ok
+test_permission_enforced (test_rc2_ops_recovery.OpsTests.test_permission_enforced) ... ok
+test_restart_recovery_persists_and_holds_irreversible (test_rc2_ops_recovery.OpsTests.test_restart_recovery_persists_and_holds_irreversible) ... ok
+test_retry_limit_and_cooldown (test_rc2_ops_recovery.OpsTests.test_retry_limit_and_cooldown) ... ok
+test_reversible_unknown_retries (test_rc2_ops_recovery.OpsTests.test_reversible_unknown_retries) ... ok
+test_safe_shutdown_marks_interrupted (test_rc2_ops_recovery.OpsTests.test_safe_shutdown_marks_interrupted) ... ok
+test_schedules_are_idempotent_per_slot_and_reversible_only (test_rc2_ops_recovery.OpsTests.test_schedules_are_idempotent_per_slot_and_reversible_only) ... ok
+test_corrupt_remote_copy_is_reuploaded (test_rc2_ops_recovery.RecoveryTests.test_corrupt_remote_copy_is_reuploaded) ... ok
+test_incomplete_tests_flagged (test_rc2_ops_recovery.RecoveryTests.test_incomplete_tests_flagged) ... ok
+test_manual_route_unknown_upload_requires_human (test_rc2_ops_recovery.RecoveryTests.test_manual_route_unknown_upload_requires_human) ... ok
+test_transfer_readback_first_no_reupload (test_rc2_ops_recovery.RecoveryTests.test_transfer_readback_first_no_reupload)
+Upload completed remotely but the process died before verification. ... ok
+test_real_browser_end_to_end (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_browser_end_to_end) ... ok
+test_real_crash_recovery_persistent_profile (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_crash_recovery_persistent_profile) ... ok
+test_real_redirect_off_allowlist_halts (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_redirect_off_allowlist_halts) ... ok
+test_non_loopback_requires_tls (test_rc2_remote_gateway.BindPolicyTests.test_non_loopback_requires_tls) ... ok
+ok
+test_injection_flagged_not_executed_and_major_blocks_release (test_rc2_remote_gateway.DefectRegisterTests.test_injection_flagged_not_executed_and_major_blocks_release) ... ok
+test_lifecycle_and_independent_verification (test_rc2_remote_gateway.DefectRegisterTests.test_lifecycle_and_independent_verification) ... ok
+test_rejects_secrets_bad_ids_and_unhashed_evidence (test_rc2_remote_gateway.DefectRegisterTests.test_rejects_secrets_bad_ids_and_unhashed_evidence) ... ok
+test_approval_request_reaches_mobile (test_rc2_remote_gateway.GatewayTests.test_approval_request_reaches_mobile) ... ok
+test_dedupe_and_priority_escalation (test_rc2_remote_gateway.GatewayTests.test_dedupe_and_priority_escalation) ... ok
+test_external_transports_not_enabled (test_rc2_remote_gateway.GatewayTests.test_external_transports_not_enabled) ... ok
+test_mobile_offline_queue_receipts_sleep_mode (test_rc2_remote_gateway.GatewayTests.test_mobile_offline_queue_receipts_sleep_mode) ... ok
+test_revoked_device_queue_is_purged (test_rc2_remote_gateway.GatewayTests.test_revoked_device_queue_is_purged) ... ok
+test_routing_priorities_and_desktop_pet (test_rc2_remote_gateway.GatewayTests.test_routing_priorities_and_desktop_pet) ... ok
+test_sleep_window_math (test_rc2_remote_gateway.GatewayTests.test_sleep_window_math) ... ok
+test_transport_failure_retry (test_rc2_remote_gateway.GatewayTests.test_transport_failure_retry) ... ok
+ok
+ok
+test_mobile_entry_redirects_into_sw_scope (test_rc2_remote_gateway.RemoteHttpTests.test_mobile_entry_redirects_into_sw_scope)
+ok
+ok
+ok
+ok
+ok
+ok
+test_pairing_brute_force_burns_codes (test_rc2_remote_gateway.RemoteUnitTests.test_pairing_brute_force_burns_codes) ... ok
+test_pairing_code_single_use_and_ttl (test_rc2_remote_gateway.RemoteUnitTests.test_pairing_code_single_use_and_ttl) ... ok
+test_remote_estop_immediate_and_clear_desktop_only (test_rc2_remote_gateway.RemoteUnitTests.test_remote_estop_immediate_and_clear_desktop_only) ... ok
+test_scopes_and_desktop_only (test_rc2_remote_gateway.RemoteUnitTests.test_scopes_and_desktop_only) ... ok
+test_sensitive_actions_need_confirmation_and_desktop_only_approvals (test_rc2_remote_gateway.RemoteUnitTests.test_sensitive_actions_need_confirmation_and_desktop_only_approvals) ... ok
+test_agent_cannot_change_status (test_security.AuditAndRegistry.test_agent_cannot_change_status) ... ok
+test_audit_chain_detects_tampering (test_security.AuditAndRegistry.test_audit_chain_detects_tampering) ... ok
+test_reserved_principal_cannot_be_registered (test_security.AuditAndRegistry.test_reserved_principal_cannot_be_registered) ... ok
+test_seed_never_claims_verified_connection (test_security.AuditAndRegistry.test_seed_never_claims_verified_connection) ... ok
+test_status_upgrade_requires_evidence (test_security.AuditAndRegistry.test_status_upgrade_requires_evidence) ... ok
+test_tampered_audit_raises_critical_on_restart (test_security.AuditAndRegistry.test_tampered_audit_raises_critical_on_restart) ... ok
+test_example_config_loads (test_security.ConfigFailClosed.test_example_config_loads) ... ok
+test_rejects_bad_port (test_security.ConfigFailClosed.test_rejects_bad_port) ... ok
+test_rejects_credential_key (test_security.ConfigFailClosed.test_rejects_credential_key) ... ok
+test_rejects_credential_value (test_security.ConfigFailClosed.test_rejects_credential_value) ... ok
+test_state_prefix_follows_state_dir (test_security.ConfigFailClosed.test_state_prefix_follows_state_dir) ... ok
+test_agent_limited (test_security.PermissionsFailClosed.test_agent_limited) ... ok
+test_invalid_profile_rejected (test_security.PermissionsFailClosed.test_invalid_profile_rejected) ... ok
+test_operator_wildcard (test_security.PermissionsFailClosed.test_operator_wildcard) ... ok
+test_shipped_permissions_file_valid (test_security.PermissionsFailClosed.test_shipped_permissions_file_valid) ... ok
+test_system_principal_narrow (test_security.PermissionsFailClosed.test_system_principal_narrow) ... ok
+test_unknown_action_denied_even_for_operator (test_security.PermissionsFailClosed.test_unknown_action_denied_even_for_operator) ... ok
+test_unknown_agent_and_missing_profile_denied (test_security.PermissionsFailClosed.test_unknown_agent_and_missing_profile_denied) ... ok
+test_wildcard_only_for_operator (test_security.PermissionsFailClosed.test_wildcard_only_for_operator) ... ok
+test_case_and_separator_insensitive (test_security.ProtectedPaths.test_case_and_separator_insensitive) ... ok
+test_default_protected (test_security.ProtectedPaths.test_default_protected) ... ok
+test_extra_absolute_prefix (test_security.ProtectedPaths.test_extra_absolute_prefix) ... ok
+test_unprotected (test_security.ProtectedPaths.test_unprotected) ... ok
+test_detects_common_secret_shapes (test_security.SecretsAndRedaction.test_detects_common_secret_shapes) ... ok
+test_injection_flags (test_security.SecretsAndRedaction.test_injection_flags) ... ok
+test_plain_text_not_flagged (test_security.SecretsAndRedaction.test_plain_text_not_flagged) ... ok
+ok
+/home/user/sasanjn/m28-work/rc2/AQ-SECRETARY-M28/tests/test_server.py:90: ResourceWarning: unclosed <socket.socket fd=5, family=2, type=1, proto=6, laddr=('127.0.0.1', 33096)>
+  status = 413  # server rejected and closed before the client finished sending
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+
+----------------------------------------------------------------------
+Ran 185 tests in 34.568s
+
+OK

@@ -1,0 +1,61 @@
+{
+  "_doc": "RC2.2 corrective findings in the defect-register import format (POST /api/defects/import). OC-RC2-001..004 were reported by OpenCode (Windows RC2.1 acceptance, NO-GO). ARENA-RC2-004 was found by Arena during the RC2.2 review of the key-file writers (working ID ARENA-RC22-001 in raw logs; renamed to satisfy the register ID format). RC2.2 implements a fix with regression tests for each. 'fix-verified' requires an independent verifier who is not the reporter; Windows behaviour must be verified by the independent Windows executor.",
+  "source": "rc2.2-corrective",
+  "defects": [
+    {
+      "defect_id": "OC-RC2-001",
+      "title": "Transient Agent-Memory replay failure strands the durable outbox row in 'failed' (real BEGIN EXCLUSIVE leaves mission NOT_FOUND)",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "aqsec/memory.py AgentMemory.replay_outbox",
+      "reproduction": "RC2.1: queue a mission mirror while Agent-Memory is unavailable; hold BEGIN EXCLUSIVE on the Agent-Memory database during start-up replay; release; replay again -> replayed=0, row state 'failed', mission NOT_FOUND (OpenCode harness DurableMemoryRequirements / RealFastMCP; Arena BEFORE log).",
+      "root_cause": "replay_outbox() mapped EVERY exception to the terminal state 'failed' and only ever selected 'pending' rows; replay ran only at start-up. Missing invariant: a transient failure must never be terminal; retry state must be persistent and bounded.",
+      "proposed_correction": "Transient errors keep the row 'pending' with persistent capped backoff (memory_outbox_retry, additive table); permanent errors (bad args / unknown op) become a visible 'permanent:<Cls>' dead letter with audited operator requeue; replay also runs from tick(); single-flight lock; never raises; rows stranded by RC2/RC2.1 are requeued once at start-up.",
+      "regression_tests": ["tests/test_rc22_corrective.py::DurableMemoryReplay"]
+    },
+    {
+      "defect_id": "OC-RC2-002",
+      "title": "Printed Windows ACL remediation (icacls /inheritance:r /grant:r ... /T) locks existing state files out (D:PAI); init fails",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "aqsec/security.py key_privacy_remediation; docs/WINDOWS-INSTALL.md",
+      "reproduction": "Windows 10 22H2: run the RC2.1 remediation on a broad-ACL state directory -> exit 0, children have empty protected DACL D:PAI, 'unable to open database file' (OpenCode evidence).",
+      "root_cause": "/T applies /inheritance:r to every existing child, removing the ACEs they inherited; the (OI)(CI) grants on the directory do not re-populate protected children. Missing invariant: change only the state directory, re-inherit children, verify effective access, keep a reversible backup.",
+      "proposed_correction": "Printed (never executed) scoped plan via 'aqsec keys acl-plan': icacls /save backups, private state directory by SID without /T, children /reset /T, 'aqsec keys check' verification (private AND openable AND DB quick_check), key rotation, /restore rollback; scope guards; empty-DACL detection; exit 4 diagnosis when the DB cannot be opened.",
+      "regression_tests": ["tests/test_rc22_corrective.py::WindowsAclRemediation"]
+    },
+    {
+      "defect_id": "OC-RC2-003",
+      "title": "Mock uploader never repairs a proven corrupt existing remote object; retries exhaust to 'failed'",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "aqsec/archive.py MockDriveUploader.upload / Transfers",
+      "reproduction": "RC2.1: place wrong bytes at the deterministic remote path; request + process 5x -> 'failed' (readback mismatch), corrupt object unchanged (OpenCode IndependentArenaRecovery; Arena BEFORE log).",
+      "root_cause": "upload() skipped the write whenever the target EXISTED (existence treated as integrity), so every retry read the same bad bytes. Missing invariant: an existing object is hashed; a mismatch is quarantined (kept) and replaced atomically, then read back.",
+      "proposed_correction": "place_verified(): hash existing object; identical -> untouched; different / non-regular -> os.replace into <remote>-quarantine (never deleted), temp write + atomic os.replace; audit transfer.remote_replaced + recovery event; failed transfers get an audited operator requeue (approval re-requested for external routes; local tamper not requeueable). Local mock only - not evidence for real Drive/GitHub.",
+      "regression_tests": ["tests/test_rc22_corrective.py::CorruptRemoteRecovery"]
+    },
+    {
+      "defect_id": "OC-RC2-004",
+      "title": "Missing explicit favicon produces console 404 errors in the shipped Windows UI smoke",
+      "severity": "S4-minor",
+      "scope": "minor",
+      "component": "ui/index.html, ui/mobile/index.html",
+      "reproduction": "Edge on Windows: shipped tests/ui/ui-smoke.js reports automatic GET /favicon.ico 404 console errors (OpenCode). Not reproducible in Linux headless Chromium (no automatic favicon request) - recorded, not claimed.",
+      "root_cause": "Neither HTML entry declares an icon, so the browser falls back to the unrouted /favicon.ico.",
+      "proposed_correction": "OpenCode's two-line candidate applied unchanged: <link rel=\"icon\" type=\"image/png\" href=\"/ui/mobile/icon-192.png\"> in both entries.",
+      "regression_tests": ["tests/test_rc22_corrective.py::Rc22Routes::test_both_ui_entries_declare_a_served_png_icon"]
+    },
+    {
+      "defect_id": "ARENA-RC2-004",
+      "title": "Empty or truncated operator.token makes the API accept requests without a token (fail-open)",
+      "severity": "S1-critical",
+      "scope": "major",
+      "component": "aqsec/server.py ensure_operator_token / serve",
+      "reproduction": "RC2.1: create an empty state/operator.token (crash between O_EXCL create and write), start serve -> unauthenticated GET /api/state returns 200 (Arena BEFORE log, EmptyKeyFailClosed).",
+      "root_cause": "write_exclusive() creates the file before writing; ensure_operator_token() only checks existence, so token == '' and hmac.compare_digest('', '') is True for a missing header. Missing invariant: never serve with an empty/short secret.",
+      "proposed_correction": "serve() refuses (exit 3) when any key file is empty or truncated (secret_file_problem) and when the loaded token is shorter than 32 characters; remediation: delete and regenerate.",
+      "regression_tests": ["tests/test_rc22_corrective.py::EmptyKeyFailClosed"]
+    }
+  ]
+}

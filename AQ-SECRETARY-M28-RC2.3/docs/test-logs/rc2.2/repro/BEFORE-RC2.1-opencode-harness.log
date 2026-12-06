@@ -1,0 +1,42 @@
+test_transient_replay_failure_remains_recoverable (test_windows_acceptance.DurableMemoryRequirements.test_transient_replay_failure_remains_recoverable)
+A second temporary failure must not strand a durable operation permanently. ... FAIL
+test_actually_corrupt_remote_copy_can_recover (test_windows_acceptance.IndependentArenaRecovery.test_actually_corrupt_remote_copy_can_recover) ... FAIL
+test_completed_bytes_read_back_before_any_upload_on_restart (test_windows_acceptance.IndependentArenaRecovery.test_completed_bytes_read_back_before_any_upload_on_restart) ... ok
+test_unknown_manual_transfer_stays_held_without_readback (test_windows_acceptance.IndependentArenaRecovery.test_unknown_manual_transfer_stays_held_without_readback) ... ok
+test_real_database_lock_during_replay_does_not_strand_mission (test_real_integrations.RealFastMCP.test_real_database_lock_during_replay_does_not_strand_mission) ... FAIL
+test_real_memory_outbox_survives_process_exit_and_replays_once (test_real_integrations.RealFastMCP.test_real_memory_outbox_survives_process_exit_and_replays_once) ... ok
+test_real_stdio_handshake_tool_calls_and_persian (test_real_integrations.RealFastMCP.test_real_stdio_handshake_tool_calls_and_persian) ... ok
+test_secretary_uses_real_fastmcp_without_shim (test_real_integrations.RealFastMCP.test_secretary_uses_real_fastmcp_without_shim) ... ok
+
+======================================================================
+FAIL: test_transient_replay_failure_remains_recoverable (test_windows_acceptance.DurableMemoryRequirements.test_transient_replay_failure_remains_recoverable)
+A second temporary failure must not strand a durable operation permanently.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/rc22-repro/harness/test_windows_acceptance.py", line 255, in test_transient_replay_failure_remains_recoverable
+    self.assertEqual(second["replayed"], 1, "durable operation is stranded in failed state and never retried after component recovery")
+AssertionError: 0 != 1 : durable operation is stranded in failed state and never retried after component recovery
+
+======================================================================
+FAIL: test_actually_corrupt_remote_copy_can_recover (test_windows_acceptance.IndependentArenaRecovery.test_actually_corrupt_remote_copy_can_recover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/rc22-repro/harness/test_windows_acceptance.py", line 310, in test_actually_corrupt_remote_copy_can_recover
+    self.assertEqual(after["state"], "verified", "real corrupted remote copy remains unchanged; retries exhaust instead of replacing proven mismatched bytes")
+AssertionError: 'failed' != 'verified'
+- failed
++ verified
+ : real corrupted remote copy remains unchanged; retries exhaust instead of replacing proven mismatched bytes
+
+======================================================================
+FAIL: test_real_database_lock_during_replay_does_not_strand_mission (test_real_integrations.RealFastMCP.test_real_database_lock_during_replay_does_not_strand_mission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/rc22-repro/harness/test_real_integrations.py", line 126, in test_real_database_lock_during_replay_does_not_strand_mission
+    self.assertNotEqual(mission.get('status'), 'NOT_FOUND', 'real SQLite lock during startup replay permanently strands the mission mirror after unlock')
+AssertionError: 'NOT_FOUND' == 'NOT_FOUND' : real SQLite lock during startup replay permanently strands the mission mirror after unlock
+
+----------------------------------------------------------------------
+Ran 8 tests in 11.731s
+
+FAILED (failures=3)

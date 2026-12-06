@@ -1,0 +1,13 @@
+{
+  "name": "aq-secretary-browser-tools",
+  "version": "0.29.0-rc2.2",
+  "private": true,
+  "description": "Pinned Microsoft Playwright MCP server used by the AQ-Secretary dedicated browser controller (module K). Installed locally; never published.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@playwright/mcp": "0.0.86"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "_doc": "OpenCode Windows validation findings against RC1 0.28.0-rc1, reconciled by Arena against RC2 0.29.0-rc2 and corrected in 0.29.0-rc2.1. Import format: POST /api/defects/import with this body (source=opencode). Arena may advance to fix-proposed; fix-verified/integrated require an independent (non-reporter) verifier - OpenCode Windows acceptance.",
+  "source": "opencode",
+  "defects": [
+    {
+      "defect_id": "OPENCODE-RC1-001",
+      "title": "[W-MAJOR-01] Unlisted run.json can produce PASS-VERIFIED",
+      "severity": "S1-critical",
+      "scope": "major",
+      "component": "qa.verify_sealed_run",
+      "reproduction": "Seal/manifest lists only report.txt; an unsealed run.json {status:PASSED, exit_code:0} is placed next to it; Secretary.qa.import_run returns PASS-VERIFIED. Reproduced by Arena on RC1 0.28.0-rc1 and RC2 0.29.0-rc2 (Linux). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "verify_sealed_run read run.json whenever present, independent of the manifest; unlisted files were never detected.",
+      "proposed_correction": "RC2.1: align with the QA Adapter V1 contract (verify_sealed_dir): strict '<hex64>  <rel>' lines, no duplicates/escapes/links, every file except SHA256SUMS.txt/SEAL.json/workspace/ must be listed, the verdict input (run.json or error.json) must be sealed, SEAL.files must match; only verified content drives the verdict.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_unlisted_run_json_cannot_produce_verified_pass",
+        "tests/test_rc21_reconciliation.py::QASealStrictness"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-002",
+      "title": "[W-MAJOR-02] Ancestor junction outside the inbox is followed on ingest",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive.ingest",
+      "reproduction": "Directory junction alias -> target outside the inbox; ingest(alias/proof.txt) stores the file. Reproduced by Arena on RC1/RC2 with the POSIX directory-symlink analog; OpenCode reproduced with a real Windows junction. Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "ingest() used stop=path for sources outside the inbox, so path_has_reparse inspected only the file itself.",
+      "proposed_correction": "RC2.1: outside the inbox every ancestor up to the filesystem root is checked (inside: up to the inbox, whose ancestors are validated at startup); links are reported, never resolved first.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_outside_inbox_ancestor_junction_is_rejected"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-003",
+      "title": "[W-MAJOR-03] Junction-backed archive destination accepted at startup",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive.Archive.__init__",
+      "reproduction": "archive.store configured to a junction pointing elsewhere; Secretary starts and writes through it. Reproduced by Arena on RC1/RC2 (POSIX analog). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Startup only checked is_protected() on the unresolved path and created the directories.",
+      "proposed_correction": "RC2.1: inbox/outbox/store/quarantine and all their ancestors must not be links/junctions/reparse points (checked before and after mkdir); is_protected also applied to the resolved path; startup refuses otherwise.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_archive_destination_junction_refused",
+        "tests/test_rc21_reconciliation.py::ArchiveBoundaries.test_store_with_linked_ancestor_refused"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-004",
+      "title": "[W-MAJOR-04] External transfer approval is never consumed",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive.Transfers.process",
+      "reproduction": "Request a drive transfer, approve, process: transfer verified while approvals.consumed stays 0. Reproduced by Arena on RC1/RC2. Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "process() only read approvals.status(); the single-use consume() was never called on the transfer path.",
+      "proposed_correction": "RC2.1: _consume_approval() consumes atomically with the awaiting-approval->pending transition, bound to the immutable transfer parameters (sha256, route, destination, name); mismatch or already-consumed approvals fail the transfer; idempotent re-requests create no second approval.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_external_approval_is_consumed",
+        "tests/test_rc21_reconciliation.py::TransferBoundaries.test_approval_bound_to_transfer_parameters",
+        "tests/test_rc21_reconciliation.py::TransferBoundaries.test_consumed_approval_cannot_authorize_another_transfer"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-005",
+      "title": "[W-MAJOR-05] Unknown transfer route skips approval",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive.Transfers.request",
+      "reproduction": "transfers.request(sha,'unexpected-external-route',...) is accepted without approval and processed by the uploader. Reproduced by Arena on RC1/RC2 (mock uploader only - no real egress). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Approval was required only for a hard-coded set {drive, github, api}; any other string was accepted as a no-approval route.",
+      "proposed_correction": "RC2.1: route allowlist = router.ROUTE_ORDER; only local/human routes (local-fs, mcp-stdio, uaf-queue, manual) skip approval, every other known route needs approval; unknown routes raise ValueError (HTTP 400).",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_unknown_route_cannot_bypass_approval",
+        "tests/test_rc21_reconciliation.py::TransferBoundaries.test_non_local_known_route_requires_approval"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-006",
+      "title": "[W-MAJOR-06] Transfer component API does not enforce transfer.request",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive.Transfers.request",
+      "reproduction": "transfers.request(..., actor='unknown-agent') succeeds. Reproduced by Arena on RC1/RC2. Component-level only: the HTTP router authenticates and always passes 'operator' (OpenCode noted the same limit). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Permission enforcement lived only in the HTTP layer.",
+      "proposed_correction": "RC2.1: Transfers receives the Permissions object and enforces transfer.request itself (fail closed when absent).",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_unknown_principal_cannot_request_transfer",
+        "tests/test_rc21_reconciliation.py::TransferBoundaries.test_agent_with_permission_may_request"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-007",
+      "title": "[W-MAJOR-07] Connected Agent-Memory failure loses the mission mirror",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "memory.AgentMemory / missions._mirror",
+      "reproduction": "Agent-Memory connected, update_mission raises OSError; the Secretary mission commits but no memory_outbox row exists. Reproduced by Arena on RC1/RC2 (injected fault, synthetic). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Only the disconnected path queued to the outbox; connected exceptions propagated to missions._mirror and were swallowed.",
+      "proposed_correction": "RC2.1: any connected failure is queued durably; mission mirrors are queued as one 'secretary.mirror_mission' row whose replay re-runs the conflict check against authoritative Agent-Memory (different mission under same id -> state 'conflict', untouched). Legacy rows replay as before.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_connected_memory_failure_is_durably_queued",
+        "tests/test_rc21_reconciliation.py::MemoryOutbox"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-008",
+      "title": "[W-MAJOR-08] ZIP with corrupt member payload is stored",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive._zip_risks",
+      "reproduction": "Valid central directory, one payload byte flipped; ingest stores it. Reproduced by Arena on RC1/RC2. Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "_zip_risks inspected metadata only and never read members.",
+      "proposed_correction": "RC2.1: after the metadata/bomb-ratio checks pass, every member is streamed (1 MiB blocks) to verify CRC and declared size; corrupt, encrypted (unverifiable) or unsupported members are quarantined.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::OpenCodeBoundaries.test_zip_crc_failure_cannot_be_stored",
+        "tests/test_rc21_reconciliation.py::ArchiveBoundaries"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-009",
+      "title": "[W-MAJOR-09] Install key files inherit broad Windows ACLs",
+      "severity": "S1-critical",
+      "scope": "major",
+      "component": "server/browser/remote key files",
+      "reproduction": "icacls on real BAT/PS1 installs: operator.token and browser-pairing.key inherit BUILTIN\\\\Users:(RX) and Authenticated Users:(M). Not reproducible on Linux (POSIX analog: mode 0644). RC2 adds remote/master.key with the same exposure. Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Key files are created with POSIX mode 0600, which does not establish a private Windows ACL; ACLs are inherited from the install directory.",
+      "proposed_correction": "RC2.1: read-only, locale-independent verification (DACL as SDDL via GetNamedSecurityInfoW; POSIX mode bits) of operator.token, browser-pairing.key and remote/master.key; serve refuses (exit 3) with exposed keys and prints an operator remediation; init reports key_privacy. The software does not change ACLs (separate operator authorization). REQUIRES WINDOWS VERIFICATION.",
+      "regression_tests": [
+        "tests/test_rc21_reconciliation.py::KeyPrivacy"
+      ]
+    },
+    {
+      "defect_id": "OPENCODE-RC1-010",
+      "title": "[W-MINOR-01] CLI JSON crashes on legacy console code pages with Unicode paths",
+      "severity": "S3-moderate",
+      "scope": "minor",
+      "component": "cli",
+      "reproduction": "PYTHONIOENCODING=cp1252, Persian state path, python -m aqsec init -> UnicodeEncodeError, exit 1 (after writing state). Reproduced by Arena on RC2 (Linux). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "json.dumps(ensure_ascii=False) printed to a cp1252 console.",
+      "proposed_correction": "OpenCode minor patch, integrated: ensure_ascii=True for CLI output (values identical after parsing).",
+      "regression_tests": [
+        "tests/test_windows_regressions.py::WindowsRegressions.test_cli_json_survives_legacy_console_codepage"
+      ],
+      "patch_sha256": "82374329b83de9c9fb760f707e6aaf121dcc6b19aa30d334ba43686aa3a2aa55"
+    },
+    {
+      "defect_id": "OPENCODE-RC1-011",
+      "title": "[W-MINOR-02] Server startup diagnostics crash on Unicode state paths",
+      "severity": "S3-moderate",
+      "scope": "minor",
+      "component": "server.serve",
+      "reproduction": "cp1252 stdout + Persian state path -> UnicodeEncodeError before the serve loop. Reproduced by Arena on RC2 (Linux). Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Diagnostic print of the raw path.",
+      "proposed_correction": "Integrated (equivalent to OpenCode's patch): diagnostic paths are escaped only when the console cannot encode them.",
+      "regression_tests": [
+        "tests/test_windows_regressions.py::WindowsRegressions.test_server_log_survives_legacy_console_codepage"
+      ],
+      "patch_sha256": "82374329b83de9c9fb760f707e6aaf121dcc6b19aa30d334ba43686aa3a2aa55"
+    },
+    {
+      "defect_id": "OPENCODE-RC1-012",
+      "title": "[W-TEST-01] Self-test hard-codes a Linux absolute path",
+      "severity": "S4-minor",
+      "scope": "minor",
+      "component": "tests/test_security.py",
+      "reproduction": "On Windows '/srv/aq-state' becomes 'C:/srv/aq-state'; the test fails. Windows-only (passes on Linux); accepted on OpenCode evidence. Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Test portability defect; resolver behaviour is correct.",
+      "proposed_correction": "OpenCode minor patch, integrated verbatim (native pathlib paths).",
+      "regression_tests": [
+        "tests/test_security.py::ConfigFailClosed.test_state_prefix_follows_state_dir"
+      ],
+      "patch_sha256": "82374329b83de9c9fb760f707e6aaf121dcc6b19aa30d334ba43686aa3a2aa55"
+    },
+    {
+      "defect_id": "OPENCODE-RC1-013",
+      "title": "[W-TEST-02] Oversized-body test misses Windows ConnectionAbortedError",
+      "severity": "S4-minor",
+      "scope": "minor",
+      "component": "tests/test_server.py",
+      "reproduction": "Windows raises ConnectionAbortedError (10053) when the server answers 413 and closes. Windows-only; accepted on OpenCode evidence. Source: OpenCode AQ-M28-RC1-WINDOWS-RECOVERY-REVIEW-V2.zip (sha256 4c04d2d8d290e4b3e741539e24d9d86376408435d148d64143e21eb0fddad28f), recovery/reports/RC2-RECONCILIATION.md.",
+      "root_cause": "Test accepted only BrokenPipe/ConnectionReset.",
+      "proposed_correction": "OpenCode minor patch, integrated verbatim, plus the header-first explicit-413 test.",
+      "regression_tests": [
+        "tests/test_server.py::ServerTests.test_body_limit_and_bad_json",
+        "tests/test_server.py::ServerTests.test_oversized_content_length_gets_explicit_413"
+      ],
+      "patch_sha256": "82374329b83de9c9fb760f707e6aaf121dcc6b19aa30d334ba43686aa3a2aa55"
+    }
+  ]
+}

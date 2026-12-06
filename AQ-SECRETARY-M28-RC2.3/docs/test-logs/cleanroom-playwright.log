@@ -1,0 +1,7 @@
+test_real_crash_recovery_persistent_profile (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_crash_recovery_persistent_profile) ... ok
+test_real_redirect_off_allowlist_halts (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_redirect_off_allowlist_halts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.838s
+
+OK

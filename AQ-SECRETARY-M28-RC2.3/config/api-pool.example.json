@@ -1,0 +1,46 @@
+{
+  "_doc": "AQ-API-POOL readiness catalogue. NO credentials: 'auth_ref' only NAMES where the owner keeps a secret (e.g. Windows Credential Manager target); the Secretary never reads it in RC2. Real transports are disabled; only 'mock' executes. All providers start unauthorized. Replace with the owner's AQ-API-POOL results when available.",
+  "providers": [
+    {
+      "id": "mock-local",
+      "display": "Mock provider (offline, deterministic)",
+      "capabilities": ["text", "code"],
+      "models": [{"id": "mock-1", "capabilities": ["text", "code"]}],
+      "authorized": false,
+      "failover_allowed": true,
+      "priority": 50,
+      "data_classes_allowed": ["L0", "L1"],
+      "transport": "mock",
+      "paid": false,
+      "budget": {"daily_units": 100, "monthly_units": 1000}
+    },
+    {
+      "id": "freemodel",
+      "display": "FreeModel (Model-Router route, planning entry)",
+      "capabilities": ["text"],
+      "models": [{"id": "router-free", "capabilities": ["text"]}],
+      "authorized": false,
+      "failover_allowed": false,
+      "priority": 10,
+      "data_classes_allowed": ["L1"],
+      "transport": "planned-openai-compatible",
+      "auth_ref": "AQ-API-POOL/freemodel",
+      "paid": false,
+      "budget": {"daily_units": 20, "monthly_units": 400}
+    },
+    {
+      "id": "deepseek",
+      "display": "DeepSeek (Model-Router cap 0, planning entry)",
+      "capabilities": ["text", "code"],
+      "models": [{"id": "deepseek-chat", "capabilities": ["text", "code"]}],
+      "authorized": false,
+      "failover_allowed": false,
+      "priority": 30,
+      "data_classes_allowed": ["L1"],
+      "transport": "planned-openai-compatible",
+      "auth_ref": "AQ-API-POOL/deepseek",
+      "paid": true,
+      "budget": {"daily_units": 0, "monthly_units": 0}
+    }
+  ]
+}

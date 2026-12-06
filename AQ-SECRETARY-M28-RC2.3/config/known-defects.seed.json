@@ -1,0 +1,15 @@
+{
+  "_doc": "Known-defect register seed (evidence references only). Release blockers stay NO-GO until verified fixed.",
+  "defects": [
+    {"defect_id": "CB-SG-1", "title": "SpendGate SG-P1: crash between effect and settle allows spend 20000 vs limit 10000", "product": "spendgate", "severity": "critical", "status": "open", "release_blocker": true,
+     "evidence": ["QA02 evidence/sg-probe-P1.txt", "FU1 T-SG-02 FAIL", "fast-check P-SPEND FAIL 10001>10000"], "source": "AQ-TEST-LAB-QA02 / FU1"},
+    {"defect_id": "PE-TG-1", "title": "PyEscrow test-gap finding under CB-PE-6 (mutant M2 survives delivered suite; killed by Hypothesis)", "product": "pyescrow", "severity": "medium", "status": "open", "release_blocker": true,
+     "evidence": ["FU1 lab-pe mutant M2"], "source": "AQ-TEST-LAB-QA02 FU1"},
+    {"defect_id": "M28-QA-T09-WIN", "title": "QA Adapter T09 workspace-reparse test is Windows-only (cmd mklink /J); returns AGENT_FAILED(20) on Linux", "product": "qa-adapter-v1", "severity": "low", "status": "platform-limitation", "release_blocker": false,
+     "evidence": ["m28 logs/phase0-baseline.log"], "source": "AQ-M28 Phase 0"},
+    {"defect_id": "M28-MR-RADAR", "title": "Model-Router integrated test/rank blocked off-host: Model-Radar DB missing (MI-01)", "product": "model-router-v1.4", "severity": "medium", "status": "open", "release_blocker": false,
+     "evidence": ["m28 logs/phase0-baseline.log"], "source": "AQ-M28 Phase 0"},
+    {"defect_id": "M28-OC-REQID", "title": "OpenCode P1 queue has no request_id allocator (report 09 §5.2); Secretary-side allocator provided, bridge unchanged", "product": "opencode-bridge-p1", "severity": "medium", "status": "fixed", "release_blocker": false,
+     "evidence": ["aqsec/channels.py OpenCodeP1.allocate", "tests/test_integration_opencode.py"], "source": "AQ-M28"}
+  ]
+}

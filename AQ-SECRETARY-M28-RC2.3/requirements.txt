@@ -1,0 +1,2 @@
+# AQ-Secretary M28 runtime: Python standard library only (3.10+; 3.11 recommended).
+# No third-party packages are required to run, test or serve the UI.

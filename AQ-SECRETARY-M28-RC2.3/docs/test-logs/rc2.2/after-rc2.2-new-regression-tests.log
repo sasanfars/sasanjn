@@ -1,0 +1,65 @@
+test_failed_transfer_operator_requeue (test_rc22_corrective.CorruptRemoteRecovery.test_failed_transfer_operator_requeue) ... ok
+test_identical_existing_object_is_not_rewritten_or_duplicated (test_rc22_corrective.CorruptRemoteRecovery.test_identical_existing_object_is_not_rewritten_or_duplicated) ... ok
+test_interrupted_write_temp_file_is_not_treated_as_the_object (test_rc22_corrective.CorruptRemoteRecovery.test_interrupted_write_temp_file_is_not_treated_as_the_object) ... ok
+test_io_error_during_object_write_is_a_failed_attempt_not_a_crash (test_rc22_corrective.CorruptRemoteRecovery.test_io_error_during_object_write_is_a_failed_attempt_not_a_crash) ... ok
+test_local_tamper_failure_is_not_requeueable (test_rc22_corrective.CorruptRemoteRecovery.test_local_tamper_failure_is_not_requeueable) ... ok
+test_manual_manifest_is_verified_not_trusted_by_existence (test_rc22_corrective.CorruptRemoteRecovery.test_manual_manifest_is_verified_not_trusted_by_existence) ... ok
+test_one_shot_corruption_in_transit_recovers_on_retry (test_rc22_corrective.CorruptRemoteRecovery.test_one_shot_corruption_in_transit_recovers_on_retry) ... ok
+test_persistent_corruption_still_fails_and_is_never_silently_accepted (test_rc22_corrective.CorruptRemoteRecovery.test_persistent_corruption_still_fails_and_is_never_silently_accepted) ... ok
+test_preexisting_corrupt_remote_is_quarantined_and_replaced (test_rc22_corrective.CorruptRemoteRecovery.test_preexisting_corrupt_remote_is_quarantined_and_replaced) ... ok
+test_symlinked_remote_object_is_never_followed (test_rc22_corrective.CorruptRemoteRecovery.test_symlinked_remote_object_is_never_followed) ... ok
+test_backoff_is_bounded (test_rc22_corrective.DurableMemoryReplay.test_backoff_is_bounded) ... ok
+test_backoff_is_respected_by_tick_and_tick_replays_when_due (test_rc22_corrective.DurableMemoryReplay.test_backoff_is_respected_by_tick_and_tick_replays_when_due) ... ok
+test_clock_stepped_back_does_not_starve_a_retry (test_rc22_corrective.DurableMemoryReplay.test_clock_stepped_back_does_not_starve_a_retry) ... ok
+test_concurrent_replays_apply_each_row_once (test_rc22_corrective.DurableMemoryReplay.test_concurrent_replays_apply_each_row_once) ... ok
+test_done_rows_are_never_replayed_again (test_rc22_corrective.DurableMemoryReplay.test_done_rows_are_never_replayed_again) ... ok
+test_own_database_failure_during_replay_never_raises_and_keeps_row (test_rc22_corrective.DurableMemoryReplay.test_own_database_failure_during_replay_never_raises_and_keeps_row) ... ok
+test_pass_stops_at_first_transient_and_component_gate_bounds_tick_work (test_rc22_corrective.DurableMemoryReplay.test_pass_stops_at_first_transient_and_component_gate_bounds_tick_work) ... ok
+test_permanent_error_is_dead_letter_and_operator_requeue_replays_once (test_rc22_corrective.DurableMemoryReplay.test_permanent_error_is_dead_letter_and_operator_requeue_replays_once) ... ok
+test_rc21_stranded_rows_are_recovered_at_startup_idempotently (test_rc22_corrective.DurableMemoryReplay.test_rc21_stranded_rows_are_recovered_at_startup_idempotently) ... ok
+test_real_exclusive_lock_keeps_row_pending_and_mission_arrives_later (test_rc22_corrective.DurableMemoryReplay.test_real_exclusive_lock_keeps_row_pending_and_mission_arrives_later) ... ok
+test_repeated_failures_notify_once_and_never_become_terminal (test_rc22_corrective.DurableMemoryReplay.test_repeated_failures_notify_once_and_never_become_terminal) ... ok
+test_replay_is_single_flight (test_rc22_corrective.DurableMemoryReplay.test_replay_is_single_flight) ... ok
+test_tick_replay_is_bounded_per_pass (test_rc22_corrective.DurableMemoryReplay.test_tick_replay_is_bounded_per_pass) ... ok
+test_unknown_operation_is_rejected_not_executed (test_rc22_corrective.DurableMemoryReplay.test_unknown_operation_is_rejected_not_executed) ... ok
+test_serve_refuses_empty_operator_token (test_rc22_corrective.EmptyKeyFailClosed.test_serve_refuses_empty_operator_token) ... ok
+test_serve_refuses_truncated_master_key (test_rc22_corrective.EmptyKeyFailClosed.test_serve_refuses_truncated_master_key) ... ok
+test_well_formed_keys_pass (test_rc22_corrective.EmptyKeyFailClosed.test_well_formed_keys_pass) ... ok
+test_findings_import_cleanly_and_reporter_cannot_self_verify (test_rc22_corrective.Rc22FindingsFile.test_findings_import_cleanly_and_reporter_cannot_self_verify) ... ok
+test_both_ui_entries_declare_a_served_png_icon (test_rc22_corrective.Rc22Routes.test_both_ui_entries_declare_a_served_png_icon) ... AQ-Secretary listening on http://127.0.0.1:35255/  (state: /tmp/aqsec-test-xmg1mm3_/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-xmg1mm3_/state/operator.token
+[http] GET / -> 200
+[http] GET /ui/mobile/icon-192.png -> 200
+[http] GET /ui/mobile/index.html -> 200
+[http] GET /ui/mobile/icon-192.png -> 200
+AQ-Secretary stopped cleanly.
+ok
+test_outbox_view_and_requeue_routes (test_rc22_corrective.Rc22Routes.test_outbox_view_and_requeue_routes) ... AQ-Secretary listening on http://127.0.0.1:45103/  (state: /tmp/aqsec-test-q4hvqfks/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-q4hvqfks/state/operator.token
+[http] GET /api/memory/outbox -> 401
+[http] GET /api/memory/outbox -> 200
+[http] POST /api/memory/outbox/requeue -> 400
+[http] POST /api/memory/outbox/requeue -> 400
+[http] POST /api/memory/outbox/requeue -> 200
+AQ-Secretary stopped cleanly.
+ok
+test_transfer_requeue_route_rejects_non_failed (test_rc22_corrective.Rc22Routes.test_transfer_requeue_route_rejects_non_failed) ... AQ-Secretary listening on http://127.0.0.1:35497/  (state: /tmp/aqsec-test-i4snkby1/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-i4snkby1/state/operator.token
+[http] POST /api/transfers/999/requeue -> 400
+[http] POST /api/transfers/abc/requeue -> 400
+AQ-Secretary stopped cleanly.
+ok
+test_cli_keys_check_and_acl_plan (test_rc22_corrective.WindowsAclRemediation.test_cli_keys_check_and_acl_plan) ... ok
+test_directory_check_sees_inheritable_broad_aces (test_rc22_corrective.WindowsAclRemediation.test_directory_check_sees_inheritable_broad_aces) ... ok
+test_empty_protected_dacl_is_reported_as_lockout (test_rc22_corrective.WindowsAclRemediation.test_empty_protected_dacl_is_reported_as_lockout) ... ok
+test_plan_is_scoped_ordered_and_reversible (test_rc22_corrective.WindowsAclRemediation.test_plan_is_scoped_ordered_and_reversible) ... ok
+test_plan_refuses_unsafe_scopes_and_bad_identities (test_rc22_corrective.WindowsAclRemediation.test_plan_refuses_unsafe_scopes_and_bad_identities) ... ok
+test_remediation_text_never_combines_inheritance_removal_with_recursion (test_rc22_corrective.WindowsAclRemediation.test_remediation_text_never_combines_inheritance_removal_with_recursion) ... ok
+test_sid_parsing_is_language_independent (test_rc22_corrective.WindowsAclRemediation.test_sid_parsing_is_language_independent) ... ok
+test_unopenable_database_gives_diagnosis_not_traceback (test_rc22_corrective.WindowsAclRemediation.test_unopenable_database_gives_diagnosis_not_traceback) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.901s
+
+OK
+exit=0

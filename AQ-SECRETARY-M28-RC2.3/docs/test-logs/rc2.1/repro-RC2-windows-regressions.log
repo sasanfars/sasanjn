@@ -1,0 +1,42 @@
+# OpenCode candidate tests/test_windows_regressions.py (unmodified) against RC2 0.29.0-rc2 copy - 2026-12-04T22:09:55Z
+test_cli_json_survives_legacy_console_codepage (test_windows_regressions.WindowsRegressions.test_cli_json_survives_legacy_console_codepage) ... FAIL
+test_native_state_prefix_in_unicode_directory (test_windows_regressions.WindowsRegressions.test_native_state_prefix_in_unicode_directory) ... ok
+test_server_log_survives_legacy_console_codepage (test_windows_regressions.WindowsRegressions.test_server_log_survives_legacy_console_codepage) ... ERROR
+
+======================================================================
+ERROR: test_server_log_survives_legacy_console_codepage (test_windows_regressions.WindowsRegressions.test_server_log_survives_legacy_console_codepage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m28/rc2-probe/tests/test_windows_regressions.py", line 39, in test_server_log_survives_legacy_console_codepage
+    serve(sec, host='127.0.0.1', port=0, tick_seconds=3600)
+  File "/tmp/m28/rc2-probe/aqsec/server.py", line 503, in serve
+    print(f"AQ-Secretary listening on {scheme}://{host}:{httpd.server_address[1]}/  (state: {sec.state_dir})", flush=True)
+  File "/usr/lib/python3.11/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 84-87: character maps to <undefined>
+
+======================================================================
+FAIL: test_cli_json_survives_legacy_console_codepage (test_windows_regressions.WindowsRegressions.test_cli_json_survives_legacy_console_codepage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m28/rc2-probe/tests/test_windows_regressions.py", line 21, in test_cli_json_survives_legacy_console_codepage
+    self.assertEqual(proc.returncode, 0, proc.stderr.decode('cp1252', errors='replace'))
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/m28/rc2-probe/aqsec/__main__.py", line 5, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/m28/rc2-probe/aqsec/cli.py", line 67, in main
+    print(json.dumps(out, indent=2, default=str, ensure_ascii=False))
+  File "/usr/lib/python3.11/encodings/cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 62-65: character maps to <undefined>
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.484s
+
+FAILED (failures=1, errors=1)

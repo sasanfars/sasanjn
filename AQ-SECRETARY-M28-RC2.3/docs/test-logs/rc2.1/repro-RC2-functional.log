@@ -1,0 +1,47 @@
+# OpenCode test_rc1_functional.py (ported paths) against RC2 - 2026-12-04T22:15:54Z
+test_concurrent_duplicate_mission_creation (test_oc_functional_port.Functional.test_concurrent_duplicate_mission_creation) ... ok
+test_deep_windows_archive_path (test_oc_functional_port.Functional.test_deep_windows_archive_path) ... ok
+test_inbox_junction_is_not_followed (test_oc_functional_port.Functional.test_inbox_junction_is_not_followed) ... ERROR
+test_key_acls_read_only_capture (test_oc_functional_port.Functional.test_key_acls_read_only_capture) ... ERROR
+test_notifications_ack_and_pet_persist_on_restart (test_oc_functional_port.Functional.test_notifications_ack_and_pet_persist_on_restart) ... ok
+test_permission_error_leaves_no_archive_index (test_oc_functional_port.Functional.test_permission_error_leaves_no_archive_index) ... ok
+test_process_crash_restart_and_transfer_recovery (test_oc_functional_port.Functional.test_process_crash_restart_and_transfer_recovery) ... ok
+test_sqlite_backup_restore_readback (test_oc_functional_port.Functional.test_sqlite_backup_restore_readback) ... ok
+test_unicode_archive_and_outbox_integrity (test_oc_functional_port.Functional.test_unicode_archive_and_outbox_integrity) ... ok
+
+======================================================================
+ERROR: test_inbox_junction_is_not_followed (test_oc_functional_port.Functional.test_inbox_junction_is_not_followed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m28/oc-repro/test_oc_functional_port.py", line 55, in test_inbox_junction_is_not_followed
+    p = subprocess.run(['cmd.exe', '/d', '/c', 'mklink', '/J', str(link), str(target)], capture_output=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.11/subprocess.py", line 1901, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'cmd.exe'
+
+======================================================================
+ERROR: test_key_acls_read_only_capture (test_oc_functional_port.Functional.test_key_acls_read_only_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m28/oc-repro/test_oc_functional_port.py", line 143, in test_key_acls_read_only_capture
+    a = subprocess.run(['icacls.exe', str(p)], capture_output=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.11/subprocess.py", line 1901, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'icacls.exe'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.818s
+
+FAILED (errors=2)

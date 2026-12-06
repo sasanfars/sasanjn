@@ -1,0 +1,16 @@
+/* Multi-Secretary extension additions on the RC2.3 design system (ui/style.css). */
+.badge.sim { border-color:#a83; color:#fc6; }
+.dept-badge { display:inline-block; padding:1px 7px; border-radius:99px; font-size:11px; border:1px solid var(--line); margin-right:4px; }
+.dept-coordination { color:#8bf; border-color:#357; }
+.dept-api-intelligence { color:#7d7; border-color:#3a5; }
+.dept-commercial-product { color:#fc6; border-color:#a83; }
+.dept-product-development { color:#d9a7ff; border-color:#8544ad; }
+.dept-knowledge-innovation { color:#8ce0db; border-color:#2b7a74; }
+.s-active, .s-completed { color:#7d7; border-color:#3a5; }
+.s-idle { color:#8b98a5; border-color:#26313d; }
+.s-inactive { color:#8b98a5; border-color:#26313d; }
+.s-estopped, .s-blocked, .s-failed { color:#f88; border-color:#a33; }
+.s-waiting-human, .s-queued, .s-running, .s-proposed { color:#fc6; border-color:#a83; }
+.s-no-go { color:#f88; border-color:#a33; }
+.s-pending-owner-acceptance, .s-awaiting-owner { color:#fc6; border-color:#a83; }
+.sim-flag { font-size:11px; color:#fc6; }

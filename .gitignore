@@ -1,0 +1,16 @@
+# Extension runtime state (never commit tokens or databases)
+state-multisec/
+state/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+operator.token
+*.token
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# benchmark scratch
+deliverables/evidence/.bench-state-*/

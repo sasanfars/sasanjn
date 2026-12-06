@@ -1,0 +1,3 @@
+# Optional: real FastMCP for importing Agent-Memory V1.4 (otherwise an import-only shim is used;
+# the Secretary never starts an MCP server). Pin matches the version used in M28 validation.
+mcp==1.30.0

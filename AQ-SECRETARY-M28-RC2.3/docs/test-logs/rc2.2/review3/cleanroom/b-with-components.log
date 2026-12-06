@@ -1,0 +1,210 @@
+...........................................................................................................................................AQ-Secretary listening on http://127.0.0.1:36493/  (state: /tmp/aqsec-test-avdbuh8c/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-avdbuh8c/state/operator.token
+[http] GET / -> 200
+[http] GET /ui/mobile/icon-192.png -> 200
+[http] GET /ui/mobile/index.html -> 200
+[http] GET /ui/mobile/icon-192.png -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:43533/  (state: /tmp/aqsec-test-ov8e25uo/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-ov8e25uo/state/operator.token
+[http] GET /api/memory/outbox -> 401
+[http] GET /api/memory/outbox -> 200
+[http] POST /api/memory/outbox/requeue -> 400
+[http] POST /api/memory/outbox/requeue -> 400
+[http] POST /api/memory/outbox/requeue -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:41205/  (state: /tmp/aqsec-test-ruwz_xz2/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-ruwz_xz2/state/operator.token
+[http] POST /api/transfers/999/requeue -> 400
+[http] POST /api/transfers/abc/requeue -> 400
+AQ-Secretary stopped cleanly.
+.................................s.......................sss.AQ-Secretary listening on https://127.0.0.1:40807/  (state: /tmp/aqsec-test-1f8nn3w3/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-1f8nn3w3/state/operator.token
+[http] GET /api/health -> 401
+AQ-Secretary stopped cleanly.
+............AQ-Secretary listening on http://127.0.0.1:33061/  (state: /tmp/aqsec-test-jqqc1ies/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-jqqc1ies/state/operator.token
+[http] POST /api/devices/pairing -> 200
+[http] POST /api/remote/pair -> 200
+[http] POST /api/remote/session -> 200
+[http] POST /api/remote/call -> 200
+[http] POST /api/remote/call -> 200
+[http] POST /api/remote/call -> 200
+[http] POST /api/remote/confirm -> 200
+[http] POST /api/remote/call -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:44529/  (state: /tmp/aqsec-test-et3_l00a/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-et3_l00a/state/operator.token
+[http] POST /api/devices/pairing -> 200
+[http] POST /api/remote/pair -> 200
+[http] POST /api/remote/session -> 200
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:42789/  (state: /tmp/aqsec-test-tnpuogsa/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-tnpuogsa/state/operator.token
+[http] GET /mobile -> 302
+[http] GET /mobile/ -> 302
+[http] GET /ui/mobile/ -> 302
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:37981/  (state: /tmp/aqsec-test-_zd9b2wr/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-_zd9b2wr/state/operator.token
+[http] GET /ui/mobile/index.html -> 200
+[http] GET /ui/mobile/manifest.webmanifest -> 200
+[http] GET /ui/mobile/sw.js -> 200
+[http] GET /ui/mobile/app.js -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:35505/  (state: /tmp/aqsec-test-ex2y0qjw/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-ex2y0qjw/state/operator.token
+[http] GET /api/ops/jobs -> 200
+[http] GET /api/ops/resources -> 200
+[http] GET /api/browser -> 200
+[http] GET /api/challenges -> 200
+[http] GET /api/gateway -> 200
+[http] GET /api/devices -> 200
+[http] GET /api/apipool -> 200
+[http] GET /api/defects -> 200
+[http] GET /api/recovery -> 200
+[http] POST /api/ops/enqueue -> 200
+[http] POST /api/browser/sessions -> 409
+[http] GET /api/ops/jobs -> 401
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:44019/  (state: /tmp/aqsec-test-xt8t92kx/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-xt8t92kx/state/operator.token
+[http] POST /api/remote/pair -> 404
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 401
+[http] POST /api/remote/pair -> 429
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:33411/  (state: /tmp/aqsec-test-ur9jx3bb/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-ur9jx3bb/state/operator.token
+[http] POST /api/devices/pairing -> 200
+[http] POST /api/remote/pair -> 200
+[http] POST /api/remote/session -> 200
+[http] POST /api/remote/call -> 401
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:38437/  (state: /tmp/aqsec-test-4l5t31d3/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-4l5t31d3/state/operator.token
+[http] POST /api/devices/pairing -> 200
+[http] POST /api/remote/pair -> 200
+[http] POST /api/remote/session -> 200
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 200
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 401
+[http] POST /api/remote/call -> 403
+[http] POST /api/devices/dev-3b45b615de7466ad/revoke -> 200
+[http] POST /api/remote/call -> 401
+AQ-Secretary stopped cleanly.
+................................AQ-Secretary listening on http://127.0.0.1:44545/  (state: /tmp/aqsec-test-h0w3z74k/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-h0w3z74k/state/operator.token
+[http] POST /api/approvals/1/decide -> 200
+[http] POST /api/approvals/1/decide -> 409
+[http] GET /api/exec -> 404
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:38557/  (state: /tmp/aqsec-test-du0ji5ul/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-du0ji5ul/state/operator.token
+[http] POST /api/missions -> 400
+[http] POST /api/missions -> 413
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:35131/  (state: /tmp/aqsec-test-e85dh3j6/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-e85dh3j6/state/operator.token
+[http] POST /api/browser/event -> 200
+[http] POST /api/browser/event -> 403
+[http] POST /api/browser/event -> 403
+[http] OPTIONS /api/state -> 403
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:41493/  (state: /tmp/aqsec-test-oh554dyz/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-oh554dyz/state/operator.token
+[http] GET /api/state -> 200
+[http] GET /api/health -> 200
+[http] GET /api/agents -> 200
+[http] GET /api/missions -> 200
+[http] GET /api/approvals -> 200
+[http] GET /api/archive -> 200
+[http] GET /api/transfers -> 200
+[http] GET /api/qa -> 200
+[http] GET /api/qa/gate/spendgate -> 200
+[http] GET /api/notifications -> 200
+[http] GET /api/pet -> 200
+[http] GET /api/models -> 200
+[http] GET /api/security -> 200
+[http] GET /api/inventory -> 200
+[http] GET /api/missions/divergence -> 200
+[http] GET /api/route -> 200
+[http] GET /api/opencode/status -> 200
+[http] GET /api/memory/search -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:39357/  (state: /tmp/aqsec-test-cmrfqvxz/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-cmrfqvxz/state/operator.token
+[http] GET /api/state -> 421
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:38369/  (state: /tmp/aqsec-test-x93hjmnj/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-x93hjmnj/state/operator.token
+[http] POST /api/missions -> 200
+[http] POST /api/missions/AQ-M28-API/transition -> 409
+[http] POST /api/missions/AQ-M28-API/transition -> 403
+[http] POST /api/missions/AQ-M28-API/transition -> 400
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:35303/  (state: /tmp/aqsec-test-ha8w2c4t/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-ha8w2c4t/state/operator.token
+[http] GET / -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:44603/  (state: /tmp/aqsec-test-iwhdnuky/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-iwhdnuky/state/operator.token
+[http] POST /api/missions -> 413
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:45055/  (state: /tmp/aqsec-test-4nzk8bfl/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-4nzk8bfl/state/operator.token
+[http] GET /api/route -> 200
+[http] GET /api/route -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:34829/  (state: /tmp/aqsec-test-w5wlzcxv/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-w5wlzcxv/state/operator.token
+[http] GET /api/health -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:44351/  (state: /tmp/aqsec-test-yvog_hfr/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-yvog_hfr/state/operator.token
+[http] GET /api/state -> 401
+[http] GET /api/state -> 401
+[http] GET /api/state -> 200
+AQ-Secretary stopped cleanly.
+.AQ-Secretary listening on http://127.0.0.1:46591/  (state: /tmp/aqsec-test-yic5uxi7/state)
+Open the UI and enter the operator token from: /tmp/aqsec-test-yic5uxi7/state/operator.token
+[http] GET / -> 200
+[http] GET /ui/../aqsec/server.py -> 404
+[http] GET /ui/%2e%2e/config/permissions.json -> 404
+[http] GET /ui/..%2fstate -> 404
+[http] GET /ui/app.js -> 200
+AQ-Secretary stopped cleanly.
+....
+----------------------------------------------------------------------
+Ran 268 tests in 34.738s
+
+OK (skipped=4)
+exit=0

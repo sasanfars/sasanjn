@@ -1,0 +1,23 @@
+test_broad_or_malformed_sids_are_refused (test_review2_adversarial.R2AclPlanInjection.test_broad_or_malformed_sids_are_refused) ... ok
+test_sddl_parsers_never_raise_on_garbage (test_review2_adversarial.R2AclPlanInjection.test_sddl_parsers_never_raise_on_garbage) ... ok
+test_traversal_and_namespace_tricks_are_refused (test_review2_adversarial.R2AclPlanInjection.test_traversal_and_namespace_tricks_are_refused) ... ok
+test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items (test_review2_adversarial.R2AclPlanInjection.test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items) ... ok
+test_whitespace_only_and_bom_tokens (test_review2_adversarial.R2AclPlanInjection.test_whitespace_only_and_bom_tokens) ... ok
+test_directory_squatting_the_object_path (test_review2_adversarial.R2CorruptObjectHostileTargets.test_directory_squatting_the_object_path) ... ok
+test_empty_and_oversized_corrupt_objects (test_review2_adversarial.R2CorruptObjectHostileTargets.test_empty_and_oversized_corrupt_objects) ... ok
+test_interrupted_final_rename_is_retried_not_accepted (test_review2_adversarial.R2CorruptObjectHostileTargets.test_interrupted_final_rename_is_retried_not_accepted) ... ok
+test_read_only_destination_fails_cleanly (test_review2_adversarial.R2CorruptObjectHostileTargets.test_read_only_destination_fails_cleanly) ... ok
+test_requeue_invalid_transitions (test_review2_adversarial.R2CorruptObjectHostileTargets.test_requeue_invalid_transitions) ... ok
+test_clock_moved_backwards_does_not_starve_retries (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_clock_moved_backwards_does_not_starve_retries) ... ok
+test_corrupt_stored_arguments_are_dead_letter (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_corrupt_stored_arguments_are_dead_letter) ... ok
+test_hard_crash_between_apply_and_commit_reapplies_without_duplicate (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_hard_crash_between_apply_and_commit_reapplies_without_duplicate) ... ok
+test_invalid_status_from_component_is_permanent_not_retried_forever (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_invalid_status_from_component_is_permanent_not_retried_forever) ... ok
+test_lock_from_another_process_then_release_exactly_once (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_lock_from_another_process_then_release_exactly_once) ... ok
+test_requeue_only_moves_failed_rows (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_requeue_only_moves_failed_rows) ... ok
+test_secretary_db_locked_by_other_process_during_replay (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_secretary_db_locked_by_other_process_during_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 63.116s
+
+OK
+exit=0

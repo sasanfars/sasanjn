@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQ-Secretary · Control</title>
+<link rel="icon" type="image/png" href="/ui/mobile/icon-192.png">
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div id="pet" class="pet breathe" title="AQ-PET"><span id="pet-emoji">🫧</span></div>
+    <div>
+      <h1>AQUORIMERA Secretary <small id="ver"></small></h1>
+      <div id="pet-label" class="muted">Idle</div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge lock">AQ-CORE-LOCK-001 ACTIVE</span>
+    <span class="badge nogo">LIVE / PILOT NO-GO</span>
+    <span class="badge mock">ISOLATED · MOCK-ONLY</span>
+    <button id="estop-btn" class="estop" title="Emergency stop: halt all browser automation and job execution">E-STOP</button>
+    <button id="sound-toggle" class="ghost" title="Toggle sound">🔔</button>
+    <button id="logout" class="ghost" title="Forget token">⎋</button>
+  </div>
+</header>
+
+<section id="login" class="card hidden">
+  <h2>Operator token</h2>
+  <p class="muted">Paste the token from <code>state/operator.token</code>. It is kept only in this tab (sessionStorage).</p>
+  <form id="login-form"><input id="token" type="password" autocomplete="off" placeholder="operator token" required>
+  <button type="submit">Unlock</button></form>
+  <p id="login-error" class="err"></p>
+</section>
+
+<nav id="tabs" class="hidden">
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="agents">Agents</button>
+  <button data-tab="missions">Missions</button>
+  <button data-tab="approvals">Human actions</button>
+  <button data-tab="transfers">Transfers</button>
+  <button data-tab="archive">Archive</button>
+  <button data-tab="qa">QA</button>
+  <button data-tab="notifications">Notifications</button>
+  <button data-tab="models">Models</button>
+  <button data-tab="health">Health</button>
+  <button data-tab="security">Security</button>
+  <button data-tab="ops">Operations</button>
+  <button data-tab="browserctl">Browser</button>
+  <button data-tab="remote">Remote &amp; Mobile</button>
+  <button data-tab="gateway">Gateway</button>
+  <button data-tab="rcdefects">RC2 defects</button>
+  <button data-tab="recovery">Recovery</button>
+  <button data-tab="apipool">API pool</button>
+</nav>
+
+<main id="main" class="hidden">
+  <section data-panel="overview">
+    <div id="counts" class="grid"></div>
+    <div class="cols">
+      <div class="card"><h2>Pending human actions</h2><div id="ov-human"></div></div>
+      <div class="card"><h2>Latest notifications</h2><div id="ov-notes"></div></div>
+    </div>
+  </section>
+
+  <section data-panel="agents" class="hidden">
+    <div class="card"><h2>Agent registry</h2>
+      <p class="muted">An agent is never assumed connected. Statuses ≥ “connected” require evidence hashed by the Secretary.</p>
+      <div id="agents"></div></div>
+    <div class="card"><h2>Route planner</h2>
+      <form id="route-form" class="row">
+        <select id="route-agent"></select>
+        <select id="route-class"><option>L0</option><option selected>L1</option><option>L2</option><option>L3</option></select>
+        <select id="route-dir"><option value="to-agent">to agent</option><option value="from-agent">from agent</option></select>
+        <input id="route-size" type="number" min="0" value="1000" title="bytes">
+        <button>Plan route</button>
+      </form><pre id="route-out"></pre></div>
+    <div class="card"><h2>Recovered component inventory</h2><div id="inventory"></div></div>
+  </section>
+
+  <section data-panel="missions" class="hidden">
+    <div class="card"><h2>Create mission (tracking projection — Hub stays authoritative)</h2>
+      <form id="mission-form" class="row">
+        <input id="m-id" placeholder="AQ-…-ID" required pattern="AQ-[A-Z0-9]+(-[A-Z0-9]+)*">
+        <input id="m-title" placeholder="title" required>
+        <button>Create</button>
+      </form><p id="m-err" class="err"></p></div>
+    <div class="card"><h2>Missions</h2><div id="missions"></div></div>
+  </section>
+
+  <section data-panel="approvals" class="hidden">
+    <div class="card"><h2>Approvals (single-use)</h2><div id="approvals"></div></div>
+  </section>
+
+  <section data-panel="transfers" class="hidden">
+    <div class="card"><h2>Transfer queue</h2><button id="process-transfers">Process now</button><div id="transfers"></div></div>
+  </section>
+
+  <section data-panel="archive" class="hidden">
+    <div class="card"><h2>Archive index</h2><button id="scan-inbox">Scan inbox</button>
+      <span class="muted">Originals are never overwritten or deleted. Quarantined items cannot be routed.</span>
+      <div id="archive"></div></div>
+  </section>
+
+  <section data-panel="qa" class="hidden">
+    <div class="cols">
+      <div class="card"><h2>Release gates</h2><div id="gates"></div></div>
+      <div class="card"><h2>QA Adapter V1</h2><pre id="qa-adapter"></pre></div>
+    </div>
+    <div class="card"><h2>Known-defect register</h2><div id="defects"></div></div>
+    <div class="card"><h2>Verified sealed runs</h2><div id="qa-runs"></div></div>
+    <div class="card"><h2>Property-based testing evidence</h2><div id="pbt"></div></div>
+  </section>
+
+  <section data-panel="notifications" class="hidden">
+    <div class="card"><h2>Notifications</h2><button id="pet-ack">Acknowledge PET alerts</button><div id="notifications"></div></div>
+  </section>
+
+  <section data-panel="models" class="hidden">
+    <div class="card"><h2>Models (read-only Model-Router view)</h2><pre id="models"></pre></div>
+  </section>
+
+  <section data-panel="health" class="hidden">
+    <div class="card"><h2>Health</h2><pre id="health"></pre></div>
+  </section>
+
+  <section data-panel="security" class="hidden">
+    <div class="card"><h2>Audit chain</h2><pre id="audit"></pre></div>
+    <div class="card"><h2>Security events</h2><div id="sec-events"></div></div>
+    <div class="card"><h2>Permission profiles</h2><pre id="profiles"></pre></div>
+  </section>
+
+  <!-- ===== RC2 (modules K-R) ===== -->
+  <section data-panel="ops" class="hidden">
+    <div class="card"><h2>Continuous operations</h2><pre id="ops-res"></pre>
+      <button id="ops-run">Run due jobs now</button>
+      <span class="muted">Jobs with an unknown outcome are never repeated automatically - resolve them below.</span></div>
+    <div class="card"><h2>Unknown outcomes (owner decision)</h2><div id="ops-unknown"></div></div>
+    <div class="card"><h2>Jobs</h2><div id="ops-jobs"></div></div>
+    <div class="cols">
+      <div class="card"><h2>Schedules</h2><div id="ops-sched"></div>
+        <form id="sched-form" class="row"><input id="sc-name" placeholder="name" required>
+          <select id="sc-kind"><option>archive.scan</option><option>transfers.process</option><option>missions.sweep</option>
+            <option>gateway.process</option><option>recovery.check</option><option>noop</option></select>
+          <input id="sc-int" type="number" min="10" placeholder="every N s"><input id="sc-daily" placeholder="or daily HH:MM">
+          <button>Save</button></form></div>
+      <div class="card"><h2>Agent availability</h2><div id="ops-agents"></div>
+        <form id="avail-form" class="row"><input id="av-agent" placeholder="agent id" required>
+          <select id="av-state"><option value="1">available</option><option value="0">unavailable</option></select>
+          <input id="av-reason" placeholder="reason"><button>Set</button></form></div>
+    </div>
+    <div class="card"><h2>Mission pause / resume</h2>
+      <form id="pause-form" class="row"><input id="pz-mid" placeholder="AQ-…" required>
+        <button data-pz="pause">Pause</button><button data-pz="resume" class="ghost">Resume</button></form></div>
+  </section>
+
+  <section data-panel="browserctl" class="hidden">
+    <div class="card"><h2>Dedicated browser controller (Playwright MCP)</h2><pre id="bc-state"></pre>
+      <form id="bc-open" class="row"><select id="bc-profile"></select><input id="bc-mission" placeholder="mission id (optional)">
+        <label><input type="checkbox" id="bc-manual"> manual sign-in (headed)</label><button>Open session</button></form>
+      <p class="muted">Credentials are never typed by the Secretary. Use manual sign-in, then confirm “authentication complete”.</p></div>
+    <div class="card"><h2>Sessions</h2><div id="bc-sessions"></div></div>
+    <div class="card"><h2>Act (operator)</h2>
+      <form id="bc-act" class="row"><input id="bc-sid" placeholder="session id" required>
+        <select id="bc-action"><option>navigate</option><option>snapshot</option><option>click</option><option>type</option>
+          <option>press_key</option><option>wait_for</option><option>tabs</option><option>back</option></select>
+        <input id="bc-args" placeholder='args JSON e.g. {"url":"https://…"}'><input id="bc-step" placeholder="step key (submit actions)">
+        <button>Run</button></form><pre id="bc-out"></pre><img id="bc-shot" class="shot hidden" alt="screenshot"></div>
+    <div class="cols">
+      <div class="card"><h2>Submit steps awaiting a decision</h2><div id="bc-steps"></div></div>
+      <div class="card"><h2>Open challenges</h2><div id="bc-challenges"></div></div>
+    </div>
+    <div class="card"><h2>Downloads</h2><div id="bc-downloads"></div></div>
+    <div class="card"><h2>Action log</h2><div id="bc-actions"></div></div>
+  </section>
+
+  <section data-panel="remote" class="hidden">
+    <div class="card"><h2>Pair a mobile device (AQ-PET Mobile)</h2>
+      <p class="muted">Open <code>/mobile/</code> on the phone (HTTPS required off-host), then enter the one-time code. Clearing E-STOP, pairing and revocation stay desktop-only.</p>
+      <form id="pair-form" class="row">
+        <label><input type="checkbox" value="view" checked disabled> view</label>
+        <label><input type="checkbox" value="notifications" checked> notifications</label>
+        <label><input type="checkbox" value="estop" checked> emergency stop</label>
+        <label><input type="checkbox" value="approve"> approve/reject</label>
+        <label><input type="checkbox" value="missions.control"> pause/resume</label>
+        <label><input type="checkbox" value="browser.view"> browser view</label>
+        <button>Create pairing code</button></form>
+      <div id="pair-code" class="paircode"></div></div>
+    <div class="card"><h2>Devices</h2><div id="devices"></div></div>
+  </section>
+
+  <section data-panel="gateway" class="hidden">
+    <div class="card"><h2>Notification gateway</h2><pre id="gw-stats"></pre>
+      <form id="gw-test" class="row"><input id="gw-title" placeholder="test notification" value="Gateway test">
+        <select id="gw-prio"><option>low</option><option selected>normal</option><option>high</option><option>critical</option></select>
+        <button>Send test</button></form></div>
+    <div class="card"><h2>History</h2><div id="gw-history"></div></div>
+    <div class="card"><h2>Deliveries / receipts</h2><div id="gw-deliveries"></div></div>
+  </section>
+
+  <section data-panel="rcdefects" class="hidden">
+    <div class="card"><h2>RC2 defect register (OpenCode RC1 validation)</h2><pre id="df-summary"></pre>
+      <p class="muted">Reports are untrusted data. Patches are never applied automatically. Major/cross-module defects are corrected inside RC2.</p>
+      <textarea id="df-import" rows="5" placeholder='{"defects":[{"defect_id":"OC-RC1-001", ...}]}'></textarea>
+      <button id="df-import-btn">Import report</button></div>
+    <div class="card"><h2>Defects</h2><div id="df-list"></div></div>
+  </section>
+
+  <section data-panel="recovery" class="hidden">
+    <div class="card"><h2>Autonomous recovery</h2><button id="rec-run">Run recovery check</button><div id="rec-events"></div></div>
+  </section>
+
+  <section data-panel="apipool" class="hidden">
+    <div class="card"><h2>API pool readiness (mock-only invocation)</h2>
+      <p class="muted">Providers are configured by the owner (AQ-API-POOL). Real provider calls are disabled in RC2.</p><div id="ap-list"></div></div>
+  </section>
+</main>
+<footer class="muted">AQ-M28 RC2 · Windows execution PENDING (authorized Windows executor) · no external notification services</footer>
+<script src="/ui/app.js"></script>
+<script src="/ui/rc2.js"></script>
+</body>
+</html>

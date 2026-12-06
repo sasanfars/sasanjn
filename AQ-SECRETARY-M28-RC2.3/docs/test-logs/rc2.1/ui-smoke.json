@@ -1,0 +1,98 @@
+{
+ "tabs": {
+  "overview": {
+   "chars": 435,
+   "error": null
+  },
+  "agents": {
+   "chars": 2127,
+   "error": null
+  },
+  "missions": {
+   "chars": 86,
+   "error": null
+  },
+  "approvals": {
+   "chars": 29,
+   "error": null
+  },
+  "transfers": {
+   "chars": 33,
+   "error": null
+  },
+  "archive": {
+   "chars": 111,
+   "error": null
+  },
+  "qa": {
+   "chars": 1108,
+   "error": null
+  },
+  "notifications": {
+   "chars": 212,
+   "error": null
+  },
+  "models": {
+   "chars": 297,
+   "error": null
+  },
+  "health": {
+   "chars": 2420,
+   "error": null
+  },
+  "security": {
+   "chars": 4128,
+   "error": null
+  },
+  "ops": {
+   "chars": 521,
+   "error": null
+  },
+  "browserctl": {
+   "chars": 542,
+   "error": null
+  },
+  "remote": {
+   "chars": 297,
+   "error": null
+  },
+  "gateway": {
+   "chars": 687,
+   "error": null
+  },
+  "rcdefects": {
+   "chars": 4436,
+   "error": null
+  },
+  "recovery": {
+   "chars": 45,
+   "error": null
+  },
+  "apipool": {
+   "chars": 482,
+   "error": null
+  }
+ },
+ "gw_history_has_test": true,
+ "pair_code_shown": "<one-time code, consumed - redacted>",
+ "mobile_secure_context": true,
+ "sw_registered": true,
+ "mobile_url": "http://127.0.0.1:8730/ui/mobile/index.html",
+ "sw_controlled": true,
+ "mobile_status": "Missions: 0 · waiting for you: 0\nJobs queued: 0 · unknown outcome: 0\nOpen challenges: 0 · pending approvals: 0\nAutomation running normally",
+ "mobile_alerts": "New device paired: dev-7b6766c4472d1d4f\ncritical · security · remote · 2026-12-04T22:21:48.681980Z\nSmoke test phone\nAcknowledge",
+ "mobile_conn": "connected",
+ "mobile_tabs": [
+  "alerts",
+  "missions",
+  "agents",
+  "approvals",
+  "settings"
+ ],
+ "desktop_lists_device": true,
+ "estop_after_mobile": true,
+ "problems": [],
+ "screenshots": "(not shipped; Arena workspace logs/rc21/ui-smoke)",
+ "result": "PASS",
+ "failures": []
+}

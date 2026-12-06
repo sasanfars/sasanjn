@@ -1,0 +1,204 @@
+test_broad_or_malformed_sids_are_refused (test_review2_adversarial.R2AclPlanInjection.test_broad_or_malformed_sids_are_refused) ... ERROR
+test_sddl_parsers_never_raise_on_garbage (test_review2_adversarial.R2AclPlanInjection.test_sddl_parsers_never_raise_on_garbage) ... ERROR
+test_traversal_and_namespace_tricks_are_refused (test_review2_adversarial.R2AclPlanInjection.test_traversal_and_namespace_tricks_are_refused) ... ERROR
+test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items (test_review2_adversarial.R2AclPlanInjection.test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items) ... ERROR
+test_whitespace_only_and_bom_tokens (test_review2_adversarial.R2AclPlanInjection.test_whitespace_only_and_bom_tokens) ... ERROR
+test_directory_squatting_the_object_path (test_review2_adversarial.R2CorruptObjectHostileTargets.test_directory_squatting_the_object_path) ... ERROR
+test_empty_and_oversized_corrupt_objects (test_review2_adversarial.R2CorruptObjectHostileTargets.test_empty_and_oversized_corrupt_objects) ... FAIL
+test_interrupted_final_rename_is_retried_not_accepted (test_review2_adversarial.R2CorruptObjectHostileTargets.test_interrupted_final_rename_is_retried_not_accepted) ... FAIL
+test_read_only_destination_fails_cleanly (test_review2_adversarial.R2CorruptObjectHostileTargets.test_read_only_destination_fails_cleanly) ... ERROR
+test_requeue_invalid_transitions (test_review2_adversarial.R2CorruptObjectHostileTargets.test_requeue_invalid_transitions) ... ERROR
+test_clock_moved_backwards_does_not_starve_retries (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_clock_moved_backwards_does_not_starve_retries) ... ERROR
+test_corrupt_stored_arguments_are_dead_letter (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_corrupt_stored_arguments_are_dead_letter) ... FAIL
+test_hard_crash_between_apply_and_commit_reapplies_without_duplicate (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_hard_crash_between_apply_and_commit_reapplies_without_duplicate) ... FAIL
+test_invalid_status_from_component_is_permanent_not_retried_forever (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_invalid_status_from_component_is_permanent_not_retried_forever) ... FAIL
+test_lock_from_another_process_then_release_exactly_once (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_lock_from_another_process_then_release_exactly_once) ... ERROR
+test_requeue_only_moves_failed_rows (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_requeue_only_moves_failed_rows) ... ERROR
+test_secretary_db_locked_by_other_process_during_replay (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_secretary_db_locked_by_other_process_during_replay) ... ok
+
+======================================================================
+ERROR: test_broad_or_malformed_sids_are_refused (test_review2_adversarial.R2AclPlanInjection.test_broad_or_malformed_sids_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 250, in test_broad_or_malformed_sids_are_refused
+    self.assertFalse(self.S.windows_acl_plan("C:\\AQ\\state", self.sid, [bad])["ok"], bad)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'aqsec.security' has no attribute 'windows_acl_plan'
+
+======================================================================
+ERROR: test_sddl_parsers_never_raise_on_garbage (test_review2_adversarial.R2AclPlanInjection.test_sddl_parsers_never_raise_on_garbage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 265, in test_sddl_parsers_never_raise_on_garbage
+    self.S.sddl_allow_count(s)
+    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'aqsec.security' has no attribute 'sddl_allow_count'
+
+======================================================================
+ERROR: test_traversal_and_namespace_tricks_are_refused (test_review2_adversarial.R2AclPlanInjection.test_traversal_and_namespace_tricks_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 245, in test_traversal_and_namespace_tricks_are_refused
+    self.assertFalse(self.S.windows_acl_plan(bad, self.sid)["ok"], bad)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'aqsec.security' has no attribute 'windows_acl_plan'
+
+======================================================================
+ERROR: test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items (test_review2_adversarial.R2AclPlanInjection.test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 255, in test_unicode_and_spaces_are_carried_verbatim_as_single_argv_items
+    p = self.S.windows_acl_plan(sd, self.sid)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'aqsec.security' has no attribute 'windows_acl_plan'
+
+======================================================================
+ERROR: test_whitespace_only_and_bom_tokens (test_review2_adversarial.R2AclPlanInjection.test_whitespace_only_and_bom_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 272, in test_whitespace_only_and_bom_tokens
+    self.assertIsNotNone(self.S.secret_file_problem(d / "operator.token"), data)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'aqsec.security' has no attribute 'secret_file_problem'
+
+======================================================================
+ERROR: test_directory_squatting_the_object_path (test_review2_adversarial.R2CorruptObjectHostileTargets.test_directory_squatting_the_object_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 173, in test_directory_squatting_the_object_path
+    self.assertEqual(self._send(r)["state"], "verified")
+                     ^^^^^^^^^^^^^
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 167, in _send
+    return self.sec.transfers.process()[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/archive.py", line 503, in process
+    out.append(self._attempt(t))
+               ^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/archive.py", line 546, in _attempt
+    rb = self.uploader.readback(remote["remote_id"], t["item_name"], t["destination"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/archive.py", line 404, in readback
+    sha, md5, size = hash_file(target)
+                     ^^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/util.py", line 35, in hash_file
+    with open(path, "rb") as handle:
+         ^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/aqsec-test-jw850_ks/remote/dest/mock-baa36e7060b5155d6e766266/AQ-M28-r2-dir.txt'
+
+======================================================================
+ERROR: test_read_only_destination_fails_cleanly (test_review2_adversarial.R2CorruptObjectHostileTargets.test_read_only_destination_fails_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 216, in test_read_only_destination_fails_cleanly
+    res = self._send(r)
+          ^^^^^^^^^^^^^
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 167, in _send
+    return self.sec.transfers.process()[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/archive.py", line 503, in process
+    out.append(self._attempt(t))
+               ^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/archive.py", line 545, in _attempt
+    remote = self.uploader.upload(local, t["item_name"], t["destination"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m28/rc21-run/aqsec/archive.py", line 388, in upload
+    write_exclusive(target, data, 0o444)
+  File "/tmp/m28/rc21-run/aqsec/util.py", line 92, in write_exclusive
+    fd = os.open(path, flags, mode)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/aqsec-test-c3jtaqqx/remote/dest/mock-ecd8a0e06e165df468fc4792/AQ-M28-r2-ro.txt'
+
+======================================================================
+ERROR: test_requeue_invalid_transitions (test_review2_adversarial.R2CorruptObjectHostileTargets.test_requeue_invalid_transitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 227, in test_requeue_invalid_transitions
+    self.sec.transfers.requeue(tid, "operator")  # pending
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Transfers' object has no attribute 'requeue'
+
+======================================================================
+ERROR: test_clock_moved_backwards_does_not_starve_retries (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_clock_moved_backwards_does_not_starve_retries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 131, in test_clock_moved_backwards_does_not_starve_retries
+    self.assertTrue(self.sec.memory.due(), "a backoff can never be longer than the cap")
+                    ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AgentMemory' object has no attribute 'due'
+
+======================================================================
+ERROR: test_lock_from_another_process_then_release_exactly_once (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_lock_from_another_process_then_release_exactly_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 79, in test_lock_from_another_process_then_release_exactly_once
+    self.assertGreaterEqual(r["retry"], 1)
+                            ~^^^^^^^^^
+KeyError: 'retry'
+
+======================================================================
+ERROR: test_requeue_only_moves_failed_rows (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_requeue_only_moves_failed_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 156, in test_requeue_only_moves_failed_rows
+    self.assertEqual(self.sec.memory.requeue("operator", ids)["requeued"], [])
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AgentMemory' object has no attribute 'requeue'
+
+======================================================================
+FAIL: test_empty_and_oversized_corrupt_objects (test_review2_adversarial.R2CorruptObjectHostileTargets.test_empty_and_oversized_corrupt_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 182, in test_empty_and_oversized_corrupt_objects
+    self.assertEqual(self._send(r)["state"], "verified")
+AssertionError: 'retry' != 'verified'
+- retry
++ verified
+
+
+======================================================================
+FAIL: test_interrupted_final_rename_is_retried_not_accepted (test_review2_adversarial.R2CorruptObjectHostileTargets.test_interrupted_final_rename_is_retried_not_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 205, in test_interrupted_final_rename_is_retried_not_accepted
+    self.assertEqual(self.sec.transfers.process()[0]["state"], "verified")
+AssertionError: 'retry' != 'verified'
+- retry
++ verified
+
+
+======================================================================
+FAIL: test_corrupt_stored_arguments_are_dead_letter (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_corrupt_stored_arguments_are_dead_letter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 119, in test_corrupt_stored_arguments_are_dead_letter
+    self.assertEqual(self.sec.store.query("SELECT error FROM memory_outbox")[-1]["error"], "permanent:JSONDecodeError")
+AssertionError: 'JSONDecodeError' != 'permanent:JSONDecodeError'
+- JSONDecodeError
++ permanent:JSONDecodeError
+? ++++++++++
+
+
+======================================================================
+FAIL: test_hard_crash_between_apply_and_commit_reapplies_without_duplicate (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_hard_crash_between_apply_and_commit_reapplies_without_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 102, in test_hard_crash_between_apply_and_commit_reapplies_without_duplicate
+    self.assertEqual(r.returncode, 9, r.stderr[-500:])
+AssertionError: 0 != 9 : b''
+
+======================================================================
+FAIL: test_invalid_status_from_component_is_permanent_not_retried_forever (test_review2_adversarial.R2DurableReplayRealAgentMemory.test_invalid_status_from_component_is_permanent_not_retried_forever)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/sasanjn/m28-work/logs/rc22/review2/test_review2_adversarial.py", line 113, in test_invalid_status_from_component_is_permanent_not_retried_forever
+    self.assertEqual(self.sec.store.query("SELECT error FROM memory_outbox")[-1]["error"], "permanent:ValueError")
+AssertionError: 'ValueError' != 'permanent:ValueError'
+- ValueError
++ permanent:ValueError
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 62.921s
+
+FAILED (failures=5, errors=11)
+exit=1

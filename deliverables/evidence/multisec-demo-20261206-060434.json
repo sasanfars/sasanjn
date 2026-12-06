@@ -1,0 +1,161 @@
+{
+  "mission_id": "AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206-V1",
+  "version": "1.0.0-msec-rc1",
+  "scope": "isolated-mock-only",
+  "mode": "isolated-mock-only",
+  "synthetic": true,
+  "state_dir": "/tmp/msec-demo-jsbo0dwq",
+  "started": "2026-12-06T06:04:34.439Z",
+  "duration_seconds": 0.457,
+  "checks": {
+    "mission-routing": {
+      "pass": true,
+      "detail": {
+        "SEC-01": true,
+        "SEC-02": true,
+        "SEC-03": true,
+        "SEC-04": true
+      }
+    },
+    "no-duplicate-assignments": {
+      "pass": true,
+      "detail": "idempotency key 'sec-01:AQ-SEC01-APIEVAL-001' already used by mission AQ-SEC01-APIEVAL-001"
+    },
+    "cross-department-submit-refused": {
+      "pass": true,
+      "detail": "job kind product.acceptance belongs to SEC-02, submitter is SEC-03"
+    },
+    "shared-resource-coordination": {
+      "pass": true,
+      "detail": {
+        "cycles": 4,
+        "unfinished": 0,
+        "deadline_exceeded": false
+      }
+    },
+    "model-recommendation": {
+      "pass": true,
+      "detail": {
+        "capability": "summarize",
+        "eval_id": "EVAL-AQ-SEC01-APIEVAL-001-1",
+        "model": "beta-coder",
+        "provider": "mock-beta",
+        "score": 0.88
+      }
+    },
+    "write-conflict-prevented": {
+      "pass": true,
+      "detail": {
+        "artifact": "product:spendgate",
+        "owner": "SEC-02",
+        "blocked_claim": "SEC-03",
+        "conflict_id": 1
+      }
+    },
+    "conflict-escalated-to-owner": {
+      "pass": true,
+      "detail": {
+        "pending_approvals": [
+          "knowledge.register",
+          "conflict.resolve"
+        ]
+      }
+    },
+    "permission-isolation": {
+      "pass": true,
+      "detail": {
+        "sec03_propose_knowledge_denied": true,
+        "sec02_resource_allocate_denied": true,
+        "non_operator_estop_clear_denied": true,
+        "sec02_reads_sec04_private_memory_denied": true
+      }
+    },
+    "memory-isolation": {
+      "pass": true,
+      "detail": {
+        "sec04_rows": 1,
+        "sec02_rows": 0
+      }
+    },
+    "knowledge-owner-approval-gated": {
+      "pass": true,
+      "detail": {
+        "counts": {
+          "proposed": 1
+        }
+      }
+    },
+    "knowledge-registered-after-owner-approval": {
+      "pass": true,
+      "detail": {
+        "counts": {
+          "approved": 1
+        }
+      }
+    },
+    "restart_recovery": {
+      "pass": true,
+      "detail": {
+        "requeued": [
+          "AQ-SEC03-DEV-002"
+        ],
+        "completed_after_restart": true
+      }
+    },
+    "emergency-stop": {
+      "pass": true,
+      "detail": {
+        "submit_refused": true,
+        "clear_by_secretary_denied": true,
+        "cleared_by_operator": true
+      }
+    },
+    "evidence-preservation": {
+      "pass": true,
+      "detail": {
+        "evidence_rows": 7,
+        "audit_ok": true,
+        "audit_entries": 30
+      }
+    },
+    "consolidated-report": {
+      "pass": true,
+      "detail": {
+        "report_id": "REP-AQ-SEC00-REPORT-001",
+        "evidence_sha256": "56e2aeb15fcb35ad151e958b796a9cdb327658718a01ee50d000a3b9c253a389"
+      }
+    },
+    "no-unauthorized-cross-department-access": {
+      "pass": true,
+      "detail": [
+        {
+          "principal": "sec-01",
+          "dept": "commercial-product",
+          "denied": true
+        },
+        {
+          "principal": "sec-02",
+          "dept": "api-intelligence",
+          "denied": true
+        },
+        {
+          "principal": "sec-03",
+          "dept": "coordination",
+          "denied": true
+        },
+        {
+          "principal": "sec-04",
+          "dept": "product-development",
+          "denied": true
+        }
+      ]
+    }
+  },
+  "all_passed": true,
+  "audit": {
+    "ok": true,
+    "entries": 32,
+    "head": "b5a126c4bc69f2b38eb2d70a267e05a18c5d3f74ebac7e7a8d8375033c977389"
+  },
+  "evidence_rows": 8
+}

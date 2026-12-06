@@ -1,0 +1,14 @@
+PASS rc2.1 init {"version": "0.29.0-rc2.1"}
+PASS schema_version unchanged by rc2.2 (rollback-safe) {"before": "2", "after": "2"}
+PASS rc2.2 upgrade start {"report": {"requeued": [1, 2], "relabelled_permanent": [3]}, "outbox": [{"state": "pending", "error": "requeued-rc2.2:OperationalError"}, {"state": "pending", "error": "requeued-rc2.2:OSError"}, {"state": "failed", "error": "permanent:ValueError"}], "retry_table": true, "err": ""}
+PASS rc2.2 keys check {"rc": 0}
+PASS rc2.2 verify-audit {"out": "{\n  \"ok\": true,\n  \"entries\": 21,\n  \"head\": \"91a9c06500fa66bb3433b45e0b07297055fba81f0ac8fa5a3f3bd90a0ccfdbd6\"\n}\n"}
+PASS rollback rc2.1 init {"err": ""}
+PASS rollback rc2.1 health {"err": ""}
+PASS rollback rc2.1 verify-audit {"err": ""}
+PASS rollback rc2.1 tick {"err": ""}
+PASS rc2.2 re-upgrade idempotent {"report": {"requeued": [], "relabelled_permanent": []}}
+rc2.1 {'idle_rss_kb_samples_5s': [26372, 27108, 27232, 27256], 'idle_rss_mb_last': 26.6}
+rc2.2 {'idle_rss_kb_samples_5s': [26532, 27264, 27360, 27404], 'idle_rss_mb_last': 26.8}
+replay_5000 {'all_transient_seconds': 8.718, 'retry_counts': {'replayed': 0, 'failed': 0, 'conflicts': 0, 'retry': 5000, 'deferred': 0, 'skipped_backoff': 0, 'available': True}, 'due_check_seconds_after_backoff': 0.0017, 'due_while_backing_off': True, 'recovery_seconds': 8.238, 'recovered': 5000}
+ALL STEPS OK

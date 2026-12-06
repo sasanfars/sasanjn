@@ -1,0 +1,27 @@
+{
+  "_doc": "Multi-Secretary agent allocation seed (mission §5). Schema = aqsec Registry. Every agent is registered with MANUAL/mock channels ONLY: none is assumed operationally connected (aqsec status ladder requires Secretary-computed evidence for >= connected). No credentials.",
+  "agents": [
+    {"agent_id": "arena", "display": "Arena", "kind": "web-agent", "permissions_profile": "worker",
+     "status": "manual-only", "channels": [{"kind": "manual", "name": "owner-relay (mock)"}],
+     "tools": [], "capabilities": ["coding", "planning", "review"], "limits": {"scope": "mock-only"},
+     "notes": "multi-secretary demo channel; not operationally connected"},
+    {"agent_id": "opencode", "display": "OpenCode", "kind": "coding-agent", "permissions_profile": "worker",
+     "status": "registered", "channels": [{"kind": "manual", "name": "owner-relay (mock)"}],
+     "tools": [], "capabilities": ["coding"], "limits": {"scope": "mock-only"},
+     "notes": "existing verified OpenCode P1 channel remains in RC2.3; this seed adds the mock allocation view"},
+    {"agent_id": "gemini", "display": "Gemini", "kind": "desktop-agent", "permissions_profile": "reviewer",
+     "status": "manual-only", "channels": [{"kind": "manual", "name": "owner-relay (mock)"}],
+     "tools": [], "capabilities": ["research"], "limits": {"scope": "mock-only"}, "notes": ""},
+    {"agent_id": "codex", "display": "Codex / ChatGPT Work", "kind": "coding-agent", "permissions_profile": "worker",
+     "status": "blocked", "channels": [{"kind": "manual", "name": "owner-relay (mock)"}],
+     "tools": [], "capabilities": ["code"], "limits": {"quota": "blocked per RC2.3 seed"}, "notes": ""},
+    {"agent_id": "notrack-coder", "display": "NoTrack Coder", "kind": "coding-agent", "permissions_profile": "worker",
+     "status": "unverified", "channels": [{"kind": "manual", "name": "owner-relay (mock)"}],
+     "tools": [], "capabilities": [], "limits": {"scope": "mock-only"}, "notes": "future authorized agent placeholder"},
+    {"agent_id": "api-agent-mock", "display": "Approved API-based agent (mock)", "kind": "api-agent",
+     "permissions_profile": "worker", "status": "unverified",
+     "channels": [{"kind": "manual", "name": "owner-relay (mock)"}],
+     "tools": [], "capabilities": ["synthetic"], "limits": {"scope": "mock-only"},
+     "notes": "stand-in for future approved API agents; real channels require owner authorization"}
+  ]
+}

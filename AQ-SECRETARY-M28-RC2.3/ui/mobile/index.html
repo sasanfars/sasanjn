@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2a38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AQ-PET">
+<link rel="manifest" href="/ui/mobile/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ui/mobile/icon-192.png">
+<link rel="icon" type="image/png" href="/ui/mobile/icon-192.png">
+<link rel="stylesheet" href="/ui/mobile/mobile.css">
+<title>AQ-PET Mobile</title>
+</head>
+<body>
+<header>
+  <div id="pet" class="pet"><span id="pet-face">🫧</span><img id="pet-img" class="hidden" alt="character"></div>
+  <div class="hd">
+    <div class="title">AQ-PET <small id="conn" class="muted">offline</small></div>
+    <div id="pet-label" class="muted">Not paired</div>
+  </div>
+  <button id="estop" class="estop hidden" title="Emergency stop">STOP</button>
+</header>
+
+<section id="pair" class="card hidden">
+  <h2>Pair this device</h2>
+  <p class="muted">On the desktop Secretary open <b>Remote → Pair device</b>, choose the permissions, and type the one-time code here.
+    The device key never leaves this phone and is stored as a non-exportable key.</p>
+  <form id="pair-form">
+    <input id="pair-code" placeholder="XXXX-XXXX-XX" autocomplete="off" autocapitalize="characters" required>
+    <input id="pair-name" placeholder="Device name (e.g. Owner phone)" maxlength="60" required>
+    <button type="submit">Pair</button>
+  </form>
+  <p id="pair-err" class="err"></p>
+  <p id="secure-warn" class="err hidden">This page is not a secure context (HTTPS). Pairing and signing are disabled.</p>
+</section>
+
+<nav id="tabs" class="hidden">
+  <button data-tab="alerts" class="active">Alerts <span id="badge" class="badge hidden"></span></button>
+  <button data-tab="missions">Missions</button>
+  <button data-tab="agents">Agents</button>
+  <button data-tab="approvals">Approve</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<main id="main" class="hidden">
+  <section data-panel="alerts">
+    <div id="intervention"></div>
+    <div id="status" class="card"></div>
+    <h3>Notifications</h3>
+    <ul id="alerts" class="list"></ul>
+    <button id="clear-history" class="ghost">Clear local history</button>
+  </section>
+  <section data-panel="missions" class="hidden"><ul id="missions" class="list"></ul></section>
+  <section data-panel="agents" class="hidden"><ul id="agents" class="list"></ul></section>
+  <section data-panel="approvals" class="hidden"><ul id="approvals" class="list"></ul></section>
+  <section data-panel="settings" class="hidden">
+    <div class="card">
+      <h3>Sound</h3>
+      <label>Normal <select id="snd-normal"></select></label>
+      <label>High <select id="snd-high"></select></label>
+      <label>Critical <select id="snd-critical"></select></label>
+      <button id="snd-test" class="ghost">Test sounds</button>
+    </div>
+    <div class="card">
+      <h3>Sleep mode</h3>
+      <label><input type="checkbox" id="sleep-on"> Enabled (only <b>critical</b> alerts break through)</label>
+      <label>From <input type="time" id="sleep-start" value="23:00"></label>
+      <label>To <input type="time" id="sleep-end" value="07:00"></label>
+      <label>Minimum priority <select id="min-prio"><option>low</option><option>normal</option><option>high</option><option>critical</option></select></label>
+      <button id="save-settings">Save</button> <span id="settings-msg" class="muted"></span>
+    </div>
+    <div class="card">
+      <h3>Character</h3>
+      <label>Built-in <select id="char"><option value="server">Secretary PET (default)</option><option value="🐙">Octopus</option>
+        <option value="🦉">Owl</option><option value="🤖">Robot</option><option value="🐱">Cat</option></select></label>
+      <label>Custom image <input type="file" id="char-file" accept="image/png,image/jpeg,image/webp"></label>
+      <button id="char-reset" class="ghost">Reset character</button>
+    </div>
+    <div class="card">
+      <h3>Device</h3>
+      <div id="device-info" class="muted"></div>
+      <button id="notif-perm" class="ghost">Enable system notifications</button>
+      <button id="install" class="ghost hidden">Install app</button>
+      <button id="unpair" class="danger">Forget this device</button>
+    </div>
+    <p class="muted small">AQ-PET Mobile has no AI model. It only displays Secretary state, relays your decisions, and can trigger the emergency stop.
+      Clearing the emergency stop and pairing/revoking devices are desktop-only.</p>
+  </section>
+</main>
+
+<dialog id="confirm"><form method="dialog"><p id="confirm-text"></p>
+  <menu><button value="cancel" class="ghost">Cancel</button><button value="ok" id="confirm-ok">Confirm</button></menu></form></dialog>
+<script src="/ui/mobile/app.js"></script>
+</body>
+</html>

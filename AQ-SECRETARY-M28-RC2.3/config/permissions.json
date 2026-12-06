@@ -1,0 +1,60 @@
+{
+  "_doc": "Per-agent permission profiles (least privilege). Unknown agent or action => deny. 'operator' is the local human owner. Sensitive actions additionally need a single-use approval (secretary.json security.require_approval). 'system' is the Secretary's own internal principal (unobservable sweep, CAPTCHA escalation) and is limited to mission.human/start/fail. RC2: 'system' additionally holds browser.control (status detection/recovery navigation), browser.estop and ops.enqueue (schedules). Uploads (browser.upload), provider calls and remote pairing stay operator-only and approval-gated.",
+  "profiles": {
+    "operator": [
+      "*"
+    ],
+    "system": [
+      "browser.control",
+      "browser.estop",
+      "mission.fail",
+      "mission.human",
+      "mission.start",
+      "ops.enqueue"
+    ],
+    "worker": [
+      "archive.submit",
+      "browser.control",
+      "browser.event",
+      "defect.report",
+      "mission.complete",
+      "mission.human",
+      "mission.report",
+      "mission.start",
+      "qa.submit"
+    ],
+    "reviewer": [
+      "archive.read",
+      "defect.report",
+      "mission.accept",
+      "mission.evidence",
+      "qa.review",
+      "qa.submit"
+    ],
+    "reviewer-worker": [
+      "archive.read",
+      "archive.submit",
+      "browser.control",
+      "defect.report",
+      "mission.accept",
+      "mission.complete",
+      "mission.evidence",
+      "mission.human",
+      "mission.report",
+      "mission.start",
+      "qa.review",
+      "qa.submit"
+    ],
+    "browser-only": [
+      "archive.submit",
+      "browser.control",
+      "browser.event"
+    ],
+    "courier": [
+      "archive.submit",
+      "archive.read",
+      "transfer.request"
+    ],
+    "none": []
+  }
+}

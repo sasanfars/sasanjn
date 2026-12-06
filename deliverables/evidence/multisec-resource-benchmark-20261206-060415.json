@@ -1,0 +1,103 @@
+{
+  "mission_id": "AQ-M28-MULTI-SECRETARY-FOUNDATION-20261206-V1",
+  "jobs_per_dept": 24,
+  "idle_seconds": 3.0,
+  "runs": [
+    {
+      "n_depts": 1,
+      "jobs_per_dept": 24,
+      "boot": {
+        "cpu_s": 0.0056,
+        "wall_s": 0.0093,
+        "rss_mb": 18.92578125
+      },
+      "idle": {
+        "wall_s": 3.0,
+        "rss_mb": 19.30859375
+      },
+      "submit": {
+        "wall_s": 0.0338
+      },
+      "drain": {
+        "wall_s": 1.2352,
+        "jobs_done": 25,
+        "jobs_failed": 0,
+        "unfinished": 0
+      },
+      "total": {
+        "cpu_s": 0.0884,
+        "peak_rss_mb": 19.35546875,
+        "evidence_rows": 25,
+        "store_connections": 1
+      },
+      "throughput_jobs_per_s": 20.239,
+      "cpu_per_job_ms": 3.537,
+      "measured_at": "2026-12-06T06:04:05Z",
+      "host": "sandbox (Linux)"
+    },
+    {
+      "n_depts": 3,
+      "jobs_per_dept": 24,
+      "boot": {
+        "cpu_s": 0.0058,
+        "wall_s": 0.01,
+        "rss_mb": 19.015625
+      },
+      "idle": {
+        "wall_s": 3.0,
+        "rss_mb": 19.37109375
+      },
+      "submit": {
+        "wall_s": 0.1252
+      },
+      "drain": {
+        "wall_s": 1.2208,
+        "jobs_done": 75,
+        "jobs_failed": 0,
+        "unfinished": 0
+      },
+      "total": {
+        "cpu_s": 0.1679,
+        "peak_rss_mb": 19.53125,
+        "evidence_rows": 27,
+        "store_connections": 1
+      },
+      "throughput_jobs_per_s": 61.435,
+      "cpu_per_job_ms": 2.239,
+      "measured_at": "2026-12-06T06:04:09Z",
+      "host": "sandbox (Linux)"
+    },
+    {
+      "n_depts": 5,
+      "jobs_per_dept": 24,
+      "boot": {
+        "cpu_s": 0.0061,
+        "wall_s": 0.0101,
+        "rss_mb": 18.83203125
+      },
+      "idle": {
+        "wall_s": 3.0,
+        "rss_mb": 19.26953125
+      },
+      "submit": {
+        "wall_s": 0.111
+      },
+      "drain": {
+        "wall_s": 2.4462,
+        "jobs_done": 125,
+        "jobs_failed": 0,
+        "unfinished": 0
+      },
+      "total": {
+        "cpu_s": 0.2319,
+        "peak_rss_mb": 19.64453125,
+        "evidence_rows": 53,
+        "store_connections": 1
+      },
+      "throughput_jobs_per_s": 51.099,
+      "cpu_per_job_ms": 1.855,
+      "measured_at": "2026-12-06T06:04:15Z",
+      "host": "sandbox (Linux)"
+    }
+  ]
+}

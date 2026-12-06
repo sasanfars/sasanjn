@@ -1,0 +1,2 @@
+GET /favicon.ico -> 404
+GET /ui/mobile/icon-192.png -> 200 image/png

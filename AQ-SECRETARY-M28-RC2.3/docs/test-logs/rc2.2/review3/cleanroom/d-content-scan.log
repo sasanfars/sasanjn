@@ -1,0 +1,8 @@
+# archive content scan (Review 3)
+files: 128
+state/secret files present: 0
+private-key blocks: 0
+github/google/aws/openai-style tokens: 0
+symlinks: 0
+absolute sandbox paths (/home/user, /tmp/m28) in shipped files: 1
+  docs/test-logs/ui-smoke.json

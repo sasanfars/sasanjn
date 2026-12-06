@@ -1,0 +1,122 @@
+{
+  "steps": [
+    {
+      "step": "rc2.1 init",
+      "ok": true,
+      "version": "0.29.0-rc2.1"
+    },
+    {
+      "step": "schema_version unchanged by rc2.2 (rollback-safe)",
+      "ok": true,
+      "before": "2",
+      "after": "2"
+    },
+    {
+      "step": "rc2.2 upgrade start",
+      "ok": true,
+      "report": {
+        "requeued": [
+          1,
+          2
+        ],
+        "relabelled_permanent": [
+          3
+        ]
+      },
+      "outbox": [
+        {
+          "state": "pending",
+          "error": "requeued-rc2.2:OperationalError"
+        },
+        {
+          "state": "pending",
+          "error": "requeued-rc2.2:OSError"
+        },
+        {
+          "state": "failed",
+          "error": "permanent:ValueError"
+        }
+      ],
+      "retry_table": true,
+      "err": ""
+    },
+    {
+      "step": "rc2.2 keys check",
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "step": "rc2.2 verify-audit",
+      "ok": true,
+      "out": "{\n  \"ok\": true,\n  \"entries\": 21,\n  \"head\": \"8d29ed7515cef80f078aa05e396e7242b1e7daece42b163cd2538bb47a01991e\"\n}\n"
+    },
+    {
+      "step": "rollback rc2.1 init",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "step": "rollback rc2.1 health",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "step": "rollback rc2.1 verify-audit",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "step": "rollback rc2.1 tick",
+      "ok": true,
+      "err": ""
+    },
+    {
+      "step": "rc2.2 re-upgrade idempotent",
+      "ok": true,
+      "report": {
+        "requeued": [],
+        "relabelled_permanent": []
+      }
+    }
+  ],
+  "schema_version_rc2.1": "2",
+  "schema_version_after_rc2.2": "2",
+  "resources": {
+    "rc2.1": {
+      "idle_rss_kb_samples_5s": [
+        26344,
+        27080,
+        27204,
+        27228
+      ],
+      "idle_rss_mb_last": 26.6
+    },
+    "rc2.2": {
+      "idle_rss_kb_samples_5s": [
+        26316,
+        27048,
+        27144,
+        27188
+      ],
+      "idle_rss_mb_last": 26.6
+    }
+  },
+  "replay_5000": {
+    "all_transient_seconds": 0.015,
+    "retry_counts": {
+      "replayed": 0,
+      "failed": 0,
+      "conflicts": 0,
+      "retry": 1,
+      "deferred": 0,
+      "skipped_backoff": 0,
+      "deferred_after_transient": 4999,
+      "available": true
+    },
+    "due_check_seconds_after_backoff": 0.0,
+    "due_while_backing_off": false,
+    "recovery_seconds": 8.323,
+    "recovered": 5000
+  },
+  "all_steps_ok": true
+}

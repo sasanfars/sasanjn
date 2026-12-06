@@ -1,0 +1,10 @@
+# Real Playwright MCP tests against the installer-installed MCP (clean room RC2.1) - 2026-12-04T22:20:10Z
+# AQ_PLAYWRIGHT_MCP=node /tmp/m28/cleanroom-rc21/AQ-SECRETARY-M28-RC2.1/tools/browser/node_modules/@playwright/mcp/cli.js
+test_real_browser_end_to_end (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_browser_end_to_end) ... ok
+test_real_crash_recovery_persistent_profile (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_crash_recovery_persistent_profile) ... ok
+test_real_redirect_off_allowlist_halts (test_rc2_playwright_real.RealPlaywrightMCPTests.test_real_redirect_off_allowlist_halts) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.208s
+
+OK

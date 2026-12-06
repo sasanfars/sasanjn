@@ -1,0 +1,15 @@
+{
+  "name": "aq-orb-default",
+  "_doc": "Replaceable appearance/sound pack. The engine only selects the state. sound: null | {type:'tone', freq:50-4000, ms:20-3000} | {type:'file', path:'relative/local.wav'}",
+  "states": {
+    "idle":              {"label": "Idle",               "emoji": "🫧", "color": "#5b6b7a", "animation": "breathe", "sound": null},
+    "agent-working":     {"label": "Agent working",      "emoji": "⚙️", "color": "#2f7bd9", "animation": "spin",    "sound": null},
+    "file-received":     {"label": "File received",      "emoji": "📥", "color": "#2aa198", "animation": "bounce",  "sound": {"type": "tone", "freq": 660, "ms": 120}},
+    "archive-verified":  {"label": "Archive verified",   "emoji": "✅", "color": "#3fa34d", "animation": "bounce",  "sound": {"type": "tone", "freq": 880, "ms": 150}},
+    "mission-completed": {"label": "Mission completed",  "emoji": "🏁", "color": "#3fa34d", "animation": "bounce",  "sound": {"type": "tone", "freq": 990, "ms": 250}},
+    "error-disconnect":  {"label": "Error / disconnect", "emoji": "⚠️", "color": "#d98b2f", "animation": "shake",   "sound": {"type": "tone", "freq": 330, "ms": 300}},
+    "human-required":    {"label": "Human required",     "emoji": "🙋", "color": "#c9a227", "animation": "wave",    "sound": {"type": "tone", "freq": 520, "ms": 400}},
+    "captcha":           {"label": "CAPTCHA — your turn","emoji": "🧩", "color": "#b8509b", "animation": "wave",    "sound": {"type": "tone", "freq": 600, "ms": 500}},
+    "critical-defect":   {"label": "Critical defect",    "emoji": "🛑", "color": "#c0392b", "animation": "shake",   "sound": {"type": "tone", "freq": 220, "ms": 700}}
+  }
+}

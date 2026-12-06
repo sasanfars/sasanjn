@@ -1,0 +1,37 @@
+Created secretary.json from template - edit it before enabling RC2 features (all OFF by default).
+
+added 3 packages in 425ms
+Version 0.0.86
+{
+  "initialized": true,
+  "state": "/tmp/m28/cleanroom/AQ-SECRETARY-M28/state",
+  "recovery": {
+    "at": "2026-12-04T21:19:57.258912Z",
+    "version": "0.29.0-rc2",
+    "previous_shutdown": "clean",
+    "db_integrity": "ok",
+    "audit": {
+      "ok": true,
+      "entries": 0,
+      "head": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "agents_seeded": 11,
+    "defects_seeded": 5,
+    "memory_outbox": {
+      "replayed": 0,
+      "available": false
+    },
+    "unobservable": [],
+    "rc2_recovery": [],
+    "schema": {
+      "version": "2",
+      "migrated_from": null
+    }
+  }
+}
+.
+----------------------------------------------------------------------
+Ran 185 tests in 23.509s
+
+OK (skipped=26)
+Installed AQ-Secretary 0.29.0-rc2. Start with: scripts/start.sh

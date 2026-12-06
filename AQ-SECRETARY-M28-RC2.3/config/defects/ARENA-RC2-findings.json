@@ -1,0 +1,50 @@
+{
+  "_doc": "Arena RC2 engineering findings in the defect-register import format (POST /api/defects/import, source=arena). Fixes are implemented in RC2 source with regression tests; status 'fix-verified' needs an independent verifier (not the reporter).",
+  "source": "arena",
+  "defects": [
+    {
+      "defect_id": "ARENA-RC2-001",
+      "title": "Restart recovery re-queued in-progress uploads without remote readback (possible duplicate upload)",
+      "severity": "S2-major",
+      "scope": "major",
+      "component": "archive.transfers / recovery",
+      "reproduction": "RC1 0.28.0-rc1: start an upload (state in-progress), kill the process before the readback completes, restart. TransferManager.recover() sets state back to 'queued' and the next processing pass uploads again although the first attempt may have reached Drive.",
+      "root_cause": "RC1 recover() treated an interrupted attempt as 'not happened'. The outcome of an interrupted irreversible external write is UNKNOWN.",
+      "proposed_correction": "recover() marks such transfers 'unknown'; module Q verifies an existing remote copy first (verify by md5/size before any re-upload); manual routes require a human readback; corrupt remote copies are re-uploaded only after a mismatch is proven.",
+      "regression_tests": [
+        "tests/test_rc2_ops_recovery.py::test_transfer_readback_first_no_reupload",
+        "tests/test_rc2_ops_recovery.py::test_manual_route_unknown_upload_requires_human",
+        "tests/test_rc2_ops_recovery.py::test_corrupt_remote_copy_is_reuploaded",
+        "tests/test_archive_transfers.py (recovery_report transfers_reset)"
+      ]
+    },
+    {
+      "defect_id": "ARENA-RC2-002",
+      "title": "Mobile PWA opened two remote sessions concurrently; first signed call failed with 401",
+      "severity": "S4-minor",
+      "scope": "minor",
+      "component": "ui/mobile/app.js",
+      "reproduction": "Pair a phone, observe server log: POST /api/remote/call -> 401 immediately after pairing, then two POST /api/remote/session 11 ms apart (found by tests/ui/ui-smoke.js in headless Chromium).",
+      "root_cause": "call() was issued before a session existed and the poll loop opened a session in parallel; a newer session supersedes older ones, so one in-flight call carried a stale/absent session id.",
+      "proposed_correction": "openSession() is single-flight (shared promise); call() opens a session before the first request and waits for an in-flight open on invalid-session.",
+      "regression_tests": [
+        "tests/ui/ui-smoke.js (problems must be empty)",
+        "tests/test_rc2_remote_gateway.py::test_mobile_entry_redirects_into_sw_scope (static check)"
+      ]
+    },
+    {
+      "defect_id": "ARENA-RC2-003",
+      "title": "/mobile entry page served outside the service-worker scope (PWA never SW-controlled)",
+      "severity": "S3-moderate",
+      "scope": "minor",
+      "component": "aqsec/server.py static routing",
+      "reproduction": "Open https://<host>/mobile/ : navigator.serviceWorker.getRegistration() is undefined because sw.js is registered with scope /ui/mobile/; offline shell and SW notifications do not work for users who bookmark /mobile.",
+      "root_cause": "/mobile was served in place (200) instead of redirecting into the manifest scope.",
+      "proposed_correction": "/mobile, /mobile/ and /ui/mobile/ answer 302 -> /ui/mobile/index.html (manifest start_url, inside scope).",
+      "regression_tests": [
+        "tests/test_rc2_remote_gateway.py::test_mobile_entry_redirects_into_sw_scope",
+        "tests/ui/ui-smoke.js (sw_controlled must be true)"
+      ]
+    }
+  ]
+}

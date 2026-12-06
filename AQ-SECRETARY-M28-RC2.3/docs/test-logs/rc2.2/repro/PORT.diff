@@ -1,0 +1,12 @@
+14c14
+< SRC = ROOT / "candidate/AQ-SECRETARY-M28-RC2.1"
+---
+> SRC = Path(os.environ["AQ_SRC"]).resolve()
+21c21
+< AM = ROOT / "scratch/components/AQ-UAF-P0-20261202-V1-components/Agent-Memory"
+---
+> AM = Path(os.environ["AQ_AM"]).resolve()
+19c19
+< SRC = ROOT / "candidate/AQ-SECRETARY-M28-RC2.1"
+---
+> SRC = Path(os.environ["AQ_SRC"]).resolve()

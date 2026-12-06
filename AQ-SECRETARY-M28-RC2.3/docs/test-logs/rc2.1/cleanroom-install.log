@@ -1,0 +1,63 @@
+# Clean-room: scripts/install.sh --with-browser --self-test on a fresh copy of the 0.29.0-rc2.1 tree (2026-12-04T22:20:25Z); test-server chatter filtered
+Created secretary.json from template - edit it before enabling RC2 features (all OFF by default).
+
+added 3 packages in 474ms
+Version 0.0.86
+{
+  "initialized": true,
+  "state": "/tmp/m28/cleanroom-rc21/AQ-SECRETARY-M28-RC2.1/state",
+  "recovery": {
+    "at": "2026-12-04T22:19:06.355965Z",
+    "version": "0.29.0-rc2.1",
+    "previous_shutdown": "clean",
+    "db_integrity": "ok",
+    "audit": {
+      "ok": true,
+      "entries": 0,
+      "head": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "agents_seeded": 11,
+    "defects_seeded": 5,
+    "memory_outbox": {
+      "replayed": 0,
+      "available": false
+    },
+    "unobservable": [],
+    "rc2_recovery": [],
+    "schema": {
+      "version": "2",
+      "migrated_from": null
+    }
+  },
+  "key_privacy": {
+    "private": true,
+    "files": {},
+    "remediation": null
+  }
+}
+.....................................ssssssssssssssssssssss............................................................................s.......................sss.AQ-Secretary listening on https://127.0.0.1:37037/  (state: /tmp/aqsec-test-trxa8i80/state)
+............AQ-Secretary listening on http://127.0.0.1:41577/  (state: /tmp/aqsec-test-ejlnffhb/state)
+.AQ-Secretary listening on http://127.0.0.1:41659/  (state: /tmp/aqsec-test-rn958atz/state)
+.AQ-Secretary listening on http://127.0.0.1:39291/  (state: /tmp/aqsec-test-az4qfbnn/state)
+.AQ-Secretary listening on http://127.0.0.1:35383/  (state: /tmp/aqsec-test-81mzzujr/state)
+.AQ-Secretary listening on http://127.0.0.1:46629/  (state: /tmp/aqsec-test-igs59jtq/state)
+.AQ-Secretary listening on http://127.0.0.1:37467/  (state: /tmp/aqsec-test-5e5_orei/state)
+.AQ-Secretary listening on http://127.0.0.1:43839/  (state: /tmp/aqsec-test-wn3tucua/state)
+.AQ-Secretary listening on http://127.0.0.1:38451/  (state: /tmp/aqsec-test-2pekg3at/state)
+................................AQ-Secretary listening on http://127.0.0.1:45291/  (state: /tmp/aqsec-test-egxyu_tk/state)
+.AQ-Secretary listening on http://127.0.0.1:39763/  (state: /tmp/aqsec-test-vhzv1acj/state)
+.AQ-Secretary listening on http://127.0.0.1:35663/  (state: /tmp/aqsec-test-xnqhjww_/state)
+.AQ-Secretary listening on http://127.0.0.1:36343/  (state: /tmp/aqsec-test-dlsprx4h/state)
+.AQ-Secretary listening on http://127.0.0.1:34975/  (state: /tmp/aqsec-test-c8n7rlen/state)
+.AQ-Secretary listening on http://127.0.0.1:39657/  (state: /tmp/aqsec-test-025ijvo9/state)
+.AQ-Secretary listening on http://127.0.0.1:32785/  (state: /tmp/aqsec-test-_469mjwe/state)
+.AQ-Secretary listening on http://127.0.0.1:38547/  (state: /tmp/aqsec-test-na550z96/state)
+.AQ-Secretary listening on http://127.0.0.1:33283/  (state: /tmp/aqsec-test-ghv11kre/state)
+.AQ-Secretary listening on http://127.0.0.1:44387/  (state: /tmp/aqsec-test-7_q02v7_/state)
+.AQ-Secretary listening on http://127.0.0.1:41615/  (state: /tmp/aqsec-test-6278gj6n/state)
+.AQ-Secretary listening on http://127.0.0.1:34019/  (state: /tmp/aqsec-test-qy_s88lq/state)
+----------------------------------------------------------------------
+Ran 229 tests in 28.327s
+
+OK (skipped=26)
+Installed AQ-Secretary 0.29.0-rc2.1. Start with: scripts/start.sh

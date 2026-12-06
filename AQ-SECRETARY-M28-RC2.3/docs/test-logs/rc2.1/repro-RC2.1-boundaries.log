@@ -1,0 +1,14 @@
+# OpenCode test_rc2_boundaries.py (ported: SRC path, tmp runtime, POSIX symlink for junction) against RC2.1 - 2026-12-04T22:15:52Z
+test_archive_destination_junction_refused (test_oc_boundaries_port.RC2Boundaries.test_archive_destination_junction_refused) ... ok
+test_connected_memory_failure_is_durably_queued (test_oc_boundaries_port.RC2Boundaries.test_connected_memory_failure_is_durably_queued) ... ok
+test_external_approval_is_consumed (test_oc_boundaries_port.RC2Boundaries.test_external_approval_is_consumed) ... ok
+test_outside_inbox_ancestor_junction_is_rejected (test_oc_boundaries_port.RC2Boundaries.test_outside_inbox_ancestor_junction_is_rejected) ... ok
+test_unknown_principal_cannot_request_transfer (test_oc_boundaries_port.RC2Boundaries.test_unknown_principal_cannot_request_transfer) ... ok
+test_unknown_route_cannot_bypass_approval (test_oc_boundaries_port.RC2Boundaries.test_unknown_route_cannot_bypass_approval) ... ok
+test_unlisted_run_json_cannot_produce_verified_pass (test_oc_boundaries_port.RC2Boundaries.test_unlisted_run_json_cannot_produce_verified_pass) ... ok
+test_zip_crc_failure_cannot_be_stored (test_oc_boundaries_port.RC2Boundaries.test_zip_crc_failure_cannot_be_stored) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.535s
+
+OK
