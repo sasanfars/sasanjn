@@ -177,7 +177,29 @@ def analyse(version_dir: str):
     rec["dispatch"] = {f"0x{k:02X}": {"name": n, "handler_vaddr": h}
                        for k, (n, h) in sorted(DISPATCH.items())}
 
-    # RNDIS INITIALIZE_CMPLT: recover the immediates the builder stores
+    # RNDIS INITIALIZE reply: locate the handler by its 0x4000 + 0x34 pair
+    init_sites = []
+    for i in range(0, len(d) - 4, 4):
+        if d[i:i + 4] != bytes.fromhex("34034000"):  # ori $v1,$zero,0x4000
+            continue
+        for j in range(1, 48):  # 30 instructions separate the two immediates
+            if i + j * 4 + 4 > len(d):
+                break
+            w = struct.unpack_from(">I", d, i + j * 4)[0]
+            if w >> 26 != 0x0D or ((w >> 21) & 0x1F) != 0:
+                continue
+            if (w & 0xFFFF) == 0x34:
+                init_sites.append({
+                    "x4000_immediate_vaddr": f"0x{BASE + i:08X}",
+                    "x34_length_immediate_vaddr": f"0x{BASE + i + j * 4:08X}",
+                    "distance": f"0x{j * 4:X}",
+                })
+                break
+        if init_sites:
+            break
+    # prefer an occurrence inside the RNDIS window
+    rec["initialize_reply"] = (init_sites[0] if init_sites else None)
+
     rec["initialize_cmplt"] = {
         "medium": 0,
         "status": 0,

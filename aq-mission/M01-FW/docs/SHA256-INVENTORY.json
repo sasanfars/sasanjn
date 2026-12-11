@@ -1,0 +1,167 @@
+{
+  "originals": [
+    {
+      "name": "TD-8817_V7_110826.zip",
+      "path": "google_drive/TD-8817_V7_110826.zip",
+      "size": 1163233,
+      "sha256": "f2a023edd6ecc312859195fae2840aecf83783a35b15d1c412182cb6740451a2",
+      "matches_published": true
+    },
+    {
+      "name": "TD-8817_v7_120509.zip",
+      "path": "google_drive/TD-8817_v7_120509.zip",
+      "size": 1197734,
+      "sha256": "9c268a5ee61f479f2ec34ac80ce4a03f48f950dee166a318459ee3da0c2bc04a",
+      "matches_published": true
+    },
+    {
+      "name": "TD-8817_V7_130217.zip",
+      "path": "google_drive/TD-8817_V7_130217.zip",
+      "size": 1198891,
+      "sha256": "0952ca50fa16baff0fb5e8809048eea5edd1816b1ec728b11ae1999b277331b6",
+      "matches_published": true
+    }
+  ],
+  "sections": [
+    {
+      "path": "extract/TD-8817_V7_110826/How to upgrade TP-LINK ADSL Modem Router (TrendChip Solution).pdf",
+      "size": 135010,
+      "sha256": "5e6de879ff5e2eabb7f6e47eb7eb67530eeba6d14ebcf88680bb965ebc654e0b"
+    },
+    {
+      "path": "extract/TD-8817_V7_110826/ras",
+      "size": 1319566,
+      "sha256": "fc3af1b5ba88ee19662a586542cdfdf178a9591c41d70efe77a686609eb79e41"
+    },
+    {
+      "path": "extract/TD-8817_V7_110826/unpacked/A-055800.bin",
+      "size": 209072,
+      "sha256": "cecec5584f625048c2a18458fa9bdfd13a6366f6f91e983e40a190f659e20926"
+    },
+    {
+      "path": "extract/TD-8817_V7_110826/unpacked/TC_V_0.05-014C00.bin",
+      "size": 66696,
+      "sha256": "02f30a63dbe27aed5e4ca1394a3b4fcaaf4f672a6f274e5d7fde70cc86c5710f"
+    },
+    {
+      "path": "extract/TD-8817_V7_110826/unpacked/_ATU-R-065800.bin",
+      "size": 3896084,
+      "sha256": "06a83adffb916dec7a84e251e17f8692ab207ed391dd4267397f2183b61ed3e8"
+    },
+    {
+      "path": "extract/TD-8817_V7_110826/unpacked/main-code.bin",
+      "size": 1319518,
+      "sha256": "8269d5f42778187e52ee4a1fa0cd43a1ab607e836146e975bd51cf4cd37de284"
+    },
+    {
+      "path": "extract/TD-8817_V7_130217/How to upgrade TP-LINK ADSL Modem Router (TrendChip Solution).pdf",
+      "size": 135010,
+      "sha256": "5e6de879ff5e2eabb7f6e47eb7eb67530eeba6d14ebcf88680bb965ebc654e0b"
+    },
+    {
+      "path": "extract/TD-8817_V7_130217/ras",
+      "size": 1356104,
+      "sha256": "4de350f307dc558f343f5f55f0606ac51aa1c566df1fc29d310f21f6127608dd"
+    },
+    {
+      "path": "extract/TD-8817_V7_130217/unpacked/A-055800.bin",
+      "size": 237312,
+      "sha256": "b01ba84701e1a4c89743d59c571be6f6d29f17d8f923b1186d53a602e82b7360"
+    },
+    {
+      "path": "extract/TD-8817_V7_130217/unpacked/TC_V_0.05-014C00.bin",
+      "size": 66696,
+      "sha256": "02f30a63dbe27aed5e4ca1394a3b4fcaaf4f672a6f274e5d7fde70cc86c5710f"
+    },
+    {
+      "path": "extract/TD-8817_V7_130217/unpacked/_ATU-R-065800.bin",
+      "size": 4121356,
+      "sha256": "a8ad99583951a6cee5ff7eeecc3c7cbae3a7119f6560d9023b4b4719cf75df40"
+    },
+    {
+      "path": "extract/TD-8817_V7_130217/unpacked/main-code.bin",
+      "size": 1356056,
+      "sha256": "046199f7f11740b47b7e55da7125ed8422bdaf2a2ec2d7dbd7c4f7ded520f3a7"
+    },
+    {
+      "path": "extract/TD-8817_v7_120509/How to upgrade TP-LINK ADSL Modem Router (TrendChip Solution).pdf",
+      "size": 135010,
+      "sha256": "5e6de879ff5e2eabb7f6e47eb7eb67530eeba6d14ebcf88680bb965ebc654e0b"
+    },
+    {
+      "path": "extract/TD-8817_v7_120509/ras",
+      "size": 1350842,
+      "sha256": "00771c8b7a5d48e3ac92106f8dc4741e9a0df88a7db57f8bf6118da6909d18cf"
+    },
+    {
+      "path": "extract/TD-8817_v7_120509/unpacked/A-055800.bin",
+      "size": 219616,
+      "sha256": "046354239266016ebcdd8876839db65814efb16ecae363a6805de9ff03173343"
+    },
+    {
+      "path": "extract/TD-8817_v7_120509/unpacked/TC_V_0.05-014C00.bin",
+      "size": 66696,
+      "sha256": "02f30a63dbe27aed5e4ca1394a3b4fcaaf4f672a6f274e5d7fde70cc86c5710f"
+    },
+    {
+      "path": "extract/TD-8817_v7_120509/unpacked/_ATU-R-065800.bin",
+      "size": 4073728,
+      "sha256": "7d566f9791171a28b2b0935038175c25b4728207c9679da4b6b6386d1e30296d"
+    },
+    {
+      "path": "extract/TD-8817_v7_120509/unpacked/main-code.bin",
+      "size": 1350794,
+      "sha256": "fab704743c6f3966bafb8cf9f84b888cd6205724b4496233215f6df80387e3a7"
+    }
+  ],
+  "tools": [
+    {
+      "path": "tools/cross_version.py",
+      "size": 9098,
+      "sha256": "9902ab65551607678d9fe9c486387721f8d0245b11d66e59a3cb36b7cab6105f"
+    },
+    {
+      "path": "tools/disasm_range.py",
+      "size": 904,
+      "sha256": "3fbceeab904af3b1c3964bbfe947a48fa95f360ba5797ce9df6b84a4d527b6af"
+    },
+    {
+      "path": "tools/find_string_xrefs.py",
+      "size": 2733,
+      "sha256": "8adfcaf81055e16e9fe192c36a15957d765ea133d01db6a8dda5d5bc6a74dfe3"
+    },
+    {
+      "path": "tools/gp_xref.py",
+      "size": 7373,
+      "sha256": "6c4fdb63908b82c87442d7542ba10d2886ab75c4b653b1dbcf0358c0ac03f02f"
+    },
+    {
+      "path": "tools/make_inventory.py",
+      "size": 4008,
+      "sha256": "5e0e895b3bb884416eb150e67c373c123e540704514c2d976b3f52ed4c8f70c2"
+    },
+    {
+      "path": "tools/mips_xref.py",
+      "size": 4914,
+      "sha256": "5ac96e0af3f2a55a5c304682d4c35336fc1e3da9dffc1efb4ed7aa6c46e12dbb"
+    },
+    {
+      "path": "tools/parse_usb_descriptors.py",
+      "size": 6169,
+      "sha256": "f1577c792e2f6577bc7325dd46fe05c2345f8d805b994ab5b453ee49ebfce4bd"
+    },
+    {
+      "path": "tools/unpack_ras.py",
+      "size": 5808,
+      "sha256": "8b3e0d5f5e9c49fac35c06ca5d1d1e89582088c44ab3fdaeaa526c2f74dea464"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/cross-version.json",
+      "size": 22744,
+      "sha256": "8009bf2fb0a226f76e4ae4ca827658fc0912bbde7f97b3242313d3d726b631c6"
+    }
+  ],
+  "originals_verified": true
+}

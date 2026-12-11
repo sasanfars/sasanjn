@@ -247,6 +247,11 @@
           "handler_vaddr": "0x80266a40"
         }
       },
+      "initialize_reply": {
+        "x4000_immediate_vaddr": "0x80247810",
+        "x34_length_immediate_vaddr": "0x80247888",
+        "distance": "0x78"
+      },
       "initialize_cmplt": {
         "medium": 0,
         "status": 0,
@@ -503,6 +508,11 @@
           "handler_vaddr": "0x80266a40"
         }
       },
+      "initialize_reply": {
+        "x4000_immediate_vaddr": "0x802649EC",
+        "x34_length_immediate_vaddr": "0x80264A64",
+        "distance": "0x78"
+      },
       "initialize_cmplt": {
         "medium": 0,
         "status": 0,
@@ -758,6 +768,11 @@
           "name": "ETHOUSB (vendor)",
           "handler_vaddr": "0x80266a40"
         }
+      },
+      "initialize_reply": {
+        "x4000_immediate_vaddr": "0x802619B4",
+        "x34_length_immediate_vaddr": "0x80261A2C",
+        "distance": "0x78"
       },
       "initialize_cmplt": {
         "medium": 0,
