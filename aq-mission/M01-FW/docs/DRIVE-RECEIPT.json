@@ -1,0 +1,49 @@
+{
+  "mission": "AQ-INFRA-USB-FIRMWARE-M01",
+  "utc": "2026-12-11T18:04:30Z",
+  "drive_folder_id": "1Qux38soCwZLmBZQZy6tQ1EXXQlnhp3n6",
+  "artifacts": [
+    {
+      "role": "evidence package",
+      "name": "AQ-INFRA-USB-FIRMWARE-M01.zip",
+      "drive_file_id": "1T3xgG19JJWJP6DSZJe3HqjweM6Adme5e",
+      "web_view_link": "https://drive.google.com/file/d/1T3xgG19JJWJP6DSZJe3HqjweM6Adme5e/view",
+      "size_bytes": 7390090,
+      "entries": 26,
+      "bytes_uncompressed": 17104982,
+      "local_sha256": "2a42fcd547267d0197a6470c848251708025844e850e7e001f82661b24578897",
+      "drive_sha256": "2a42fcd547267d0197a6470c848251708025844e850e7e001f82661b24578897",
+      "sha256_match": true,
+      "drive_md5": "20fa088a3ff3085d97ffee2c0195cae4",
+      "integrity": "unzip -t clean; sha256sum -c OK"
+    },
+    {
+      "role": "Persian report (standalone copy)",
+      "name": "AQ-INFRA-USB-FIRMWARE-M01-REPORT-FA.md",
+      "drive_file_id": "1ayVRZFRfEimyoY0x0CnQcAxArbuslzeq",
+      "web_view_link": "https://drive.google.com/file/d/1ayVRZFRfEimyoY0x0CnQcAxArbuslzeq/view",
+      "size_bytes": 25310,
+      "note": "identical to REPORT-FA.md inside the ZIP; Drive converted it to a Google Doc on upload"
+    }
+  ],
+  "originals_untouched": {
+    "verified": true,
+    "note": "The three firmware archives in google_drive/ were re-hashed and match the digests published on Drive. They were read only; no archive was modified, repacked or shipped.",
+    "digests": {
+      "TD-8817_V7_110826.zip": "f2a023edd6ecc312859195fae2840aecf83783a35b15d1c412182cb6740451a2",
+      "TD-8817_v7_120509.zip": "9c268a5ee61f479f2ec34ac80ce4a03f48f950dee166a318459ee3da0c2bc04a",
+      "TD-8817_V7_130217.zip": "0952ca50fa16baff0fb5e8809048eea5edd1816b1ec728b11ae1999b277331b6"
+    }
+  },
+  "scope_attestation": {
+    "firmware_flashed": false,
+    "firmware_modified": false,
+    "firmware_executed": false,
+    "host_security_changed": false,
+    "paid_tools_used": false,
+    "physical_r6_steps_executed": false,
+    "method": "static, offline, read-only binary analysis"
+  },
+  "verdict": "standard Microsoft RNDIS over CDC-ACM, implemented at the message level in firmware, with one documented deviation: seven vendor OIDs are advertised in the supported-OID list but have no handler or backing data and fall through to a SUCCESS-with-zero QUERY reply.",
+  "version_dependence": "none found; USB descriptors, the 22-entry OID array, the 52-instruction dispatcher and the 0x4000 INITIALIZE constant are identical across all three builds. Only link addresses and $gp-relative data layout differ."
+}
