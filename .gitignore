@@ -10,3 +10,8 @@ work/
 # archives (which live in the untracked google_drive/ tree). Keep them out of
 # git and ship them via the Drive evidence package instead.
 aq-mission/M01-FW/extract/
+
+# Deliverable ZIPs are distributed via the Drive folder, not git. The package is
+# reproducible with tools/build_package.py from the tools/ sources plus the
+# original archives; only its digest is recorded in git.
+aq-mission/dist/*.zip
