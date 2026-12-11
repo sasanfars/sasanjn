@@ -1,0 +1,83 @@
+; Sample fixture that mirrors the layout of a legacy TP-LINK USB ADSL driver
+; (TD-8817 V7 style: Win2000/XP/Vista/7, USB\VID..ID, co-installer, WHQL cat).
+
+[Version]
+Signature           = "$Windows NT$"
+Class               = Ports
+ClassGUID           = {4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider            = %TPLINK%
+CatalogFile         = tplink_adsl.cat
+DriverVer           = 11/04/2011,1.0.0.7
+PnpLockdown         = 1
+
+[Manufacturer]
+%TPLINK%            = TPLINK,NTx86,NTamd64
+
+[TPLINK.NTx86]
+%ADSL.DeviceDesc%  = ADSL_Install, USB\VID_0BDA&PID_0102
+
+[TPLINK.NTamd64]
+%ADSL.DeviceDesc%  = ADSL_Install, USB\VID_0BDA&PID_0102
+
+[ADSL_Install.NT]
+Include             = mdmcpq.inf
+Needs               = FakesModem
+CopyFiles           = ADSL.CopyFiles
+AddReg              = ADSL.AddReg
+
+[ADSL_Install.NT.HW]
+AddReg              = ADSL.HW.AddReg
+
+[ADSL_Install.NT.Services]
+AddService          = ADSL, 2, ADSL.Service, ADSL.EventLog
+
+[ADSL_Install.NT.CoInstallers]
+AddReg              = CoInst.AddReg
+CopyFiles           = CoInst.CopyFiles
+
+[CoInst.AddReg]
+HKR,,CoInstallers32,0x00010000,"tplinkcoinst.dll,TPLinkCoInstall"
+
+[CoInst.CopyFiles]
+tplinkcoinst.dll,,,0x00000020
+
+[ADSL.CopyFiles]
+adslbus.sys,,,0x00000020
+
+[ADSL.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,adslbus.sys
+HKR,,EnumPropPages32,,"msports.dll,PortsPropPageProvider"
+
+[ADSL.HW.AddReg]
+HKR,,UpperFilters,0x00010008,adslflt
+
+[ADSL.Service]
+DisplayName         = %ADSL.SvcDesc%
+ServiceType         = 1
+StartType           = 3
+ErrorControl        = 1
+ServiceBinary       = %12%\adslbus.sys
+
+[ADSL.EventLog]
+AddReg              = ADSL.EventLog.AddReg
+
+[ADSL.EventLog.AddReg]
+HKR,,EventMessageFile,0x00020000,"%SystemRoot%\System32\IoLogMsg.dll"
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+adslbus.sys = 1,,
+tplinkcoinst.dll = 1,,
+
+[DestinationDirs]
+ADSL.CopyFiles = 12
+CoInst.CopyFiles = 11
+
+[Strings]
+TPLINK = "TP-LINK"
+ADSL.DeviceDesc = "TP-LINK USB ADSL Modem"
+ADSL.SvcDesc = "TP-LINK ADSL USB Bus Enumerator"
+DiskName = "TD-8817 V7 USB Driver Disk"
