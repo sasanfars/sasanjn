@@ -1,0 +1,27 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R3",
+  "revision": "R3-PHYSICAL-PREP-1",
+  "commit": "1c0f430",
+  "preserves_commit": "b15e613",
+  "destination_folder": {
+    "name": "05 - Software Packages",
+    "id": "1Qux38soCwZLmBZQZy6tQ1EXXQlnhp3n6"
+  },
+  "file": {
+    "name": "AQ-INFRA-USB-DRIVER-M01-R3-20261211.zip",
+    "id": "1G7XNEdAi33R8vXg-mGVotegbcIAkgs-U",
+    "size": 91318,
+    "sha256": "3d7c915b7caa317ca39d1c58ac4b63880e976ce96b232b9437ccfecbf9dd63ed",
+    "md5_local": "f64edb5ad85b7460786425c94082e4fa",
+    "md5_drive": "f64edb5ad85b7460786425c94082e4fa",
+    "web_view_link": "https://drive.google.com/file/d/1G7XNEdAi33R8vXg-mGVotegbcIAkgs-U/view"
+  },
+  "verification": {
+    "md5_match": true,
+    "roundtrip_sha256_match": true,
+    "extracted_copy_selftest": "48/48 executed checks passed, 1 skipped",
+    "inner_manifest": "32 files, 0 mismatches",
+    "archive_integrity": "ok"
+  },
+  "note": "Verified by downloading the file back from Drive and comparing SHA-256 with the local build, then extracting that downloaded copy and running its own test suite."
+}
