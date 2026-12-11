@@ -1,6 +1,6 @@
 {
   "mission": "AQ-INFRA-USB-DRIVER-M01-R5",
-  "generated": "2026-12-11T17:31:22+00:00",
+  "generated": "2026-12-11T17:31:51+00:00",
   "file_count": 52,
   "files": [
     {
@@ -46,7 +46,7 @@
     {
       "path": "evidence/selftest-results.json",
       "size": 13510,
-      "sha256": "dad7fa0a59b5146b937afb3492ec3949dce51f6dc2db93d638d93257cf24d9ce"
+      "sha256": "d469d17ac533628e945c387d5dc39238f265c6c1d446b43ce178337218b9e520"
     },
     {
       "path": "launcher/aq-active.cmd",
@@ -240,8 +240,8 @@
     },
     {
       "path": "src/tests/run_selftest.py",
-      "size": 44999,
-      "sha256": "b80bfacae0881787f64a8bce821c0be5c4842513a584eae00588737dc3e55c1b"
+      "size": 45360,
+      "sha256": "4db8480f91f7a3e373674e79ba82215036df3cadc142c0876e97e518aa8bf96c"
     },
     {
       "path": "tools/abi_verify.py",

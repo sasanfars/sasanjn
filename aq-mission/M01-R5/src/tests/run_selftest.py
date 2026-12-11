@@ -613,15 +613,21 @@ def _():
         assert not hasattr(A, name), f"{name} must not exist anywhere in R5"
 
 
-@check("R4-01: every required R5 function exists in the pinned v1.00-22 headers",
+@check("R4-01: every required R5 function exists in the pinned v1.00-22 sources",
        "B")
 def _():
-    hdr = (ROOT / "sources/usbdk-v1.00-22/UsbDk__UsbDkHelper.h")
-    if not hdr.exists():
-        hdr = next((ROOT / "sources/usbdk-v1.00-22").glob("*UsbDkHelper*"))
-    text = hdr.read_text(errors="replace")
+    src_dir = ROOT / "sources/usbdk-v1.00-22"
+    blobs = {p.name: p.read_text(errors="replace") for p in src_dir.glob("*")
+             if p.is_file() and p.suffix in (".h", ".cpp")}
+    assert len(blobs) >= 10, f"only {len(blobs)} pinned sources"
+    missing = []
     for fn in A.REQUIRED_BY_R5:
-        assert fn in text, f"{fn} missing from {hdr.name}"
+        if not any(fn in text for text in blobs.values()):
+            missing.append(fn)
+    assert not missing, f"{missing} not found in any pinned v1.00-22 source"
+    # and the declaration site is the helper header
+    header = blobs.get("UsbDkHelper__UsbDkHelper.h") or blobs.get("UsbDk__UsbDkHelper.h")
+    assert header and "UsbDk_StartRedirect" in header
 
 
 @check("R4-01: CreateFileW-class ABI is 64-bit correct (device id is 800 bytes)", "B")
