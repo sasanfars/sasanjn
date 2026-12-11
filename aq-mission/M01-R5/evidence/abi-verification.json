@@ -1,0 +1,403 @@
+{
+  "sources": {
+    "UsbDkHelper/UsbDkHelper.h": {
+      "sha256": "09cad2056278cd9dd5d74e66ec0115569662b6643ebc28660eeab3f089a0020c",
+      "bytes": 6725,
+      "local": "UsbDkHelper__UsbDkHelper.h"
+    },
+    "UsbDkHelper/UsbDkHelper.cpp": {
+      "sha256": "6790c5a9a67c7f64164198511cd855c1c7054d80850a86d7713831f5ed4b5350",
+      "bytes": 11319,
+      "local": "UsbDkHelper__UsbDkHelper.cpp"
+    },
+    "UsbDkHelper/RedirectorAccess.cpp": {
+      "sha256": "84380ddac1e03a1f73e3ee95a5915d0702fe337a0e40e6bab5004ce44d78138c",
+      "bytes": 3815,
+      "local": "UsbDkHelper__RedirectorAccess.cpp"
+    },
+    "UsbDkHelper/RedirectorAccess.h": {
+      "sha256": "5ebfc813cd984bfd1eb29a5c97780c7412e660a692b33daf0831191b9ada0b84",
+      "bytes": 2894,
+      "local": "UsbDkHelper__RedirectorAccess.h"
+    },
+    "UsbDkHelper/DeviceMgr.cpp": {
+      "sha256": "db34b8befdfe4a624fa6df467f59c0635a14f0ab0934f8b0b452f4628069911b",
+      "bytes": 2508,
+      "local": "UsbDkHelper__DeviceMgr.cpp"
+    },
+    "UsbDkHelper/DriverAccess.cpp": {
+      "sha256": "b5f92dfa6b3d0c5d8820f39d5521d3ac4f2347119b7d57c3b18c2a25e15bec52",
+      "bytes": 3216,
+      "local": "UsbDkHelper__DriverAccess.cpp"
+    },
+    "UsbDk/UsbDkData.h": {
+      "sha256": "8f0a0f4f10d2d6fb371e48c7c9e82af890ca75601ec4e5143949a42402d8cb83",
+      "bytes": 2879,
+      "local": "UsbDk__UsbDkData.h"
+    },
+    "UsbDk/Public.h": {
+      "sha256": "cef222786ac92fa606c4fde4a9febb5a87b4a40533478b4a7ae9d289619ad60f",
+      "bytes": 2971,
+      "local": "UsbDk__Public.h"
+    },
+    "UsbDk/RedirectorStrategy.cpp": {
+      "sha256": "21bfc6522d18301435f5060fe00990d85652ffe62a0b67b9d8760ff283fc9e81",
+      "bytes": 26036,
+      "local": "UsbDk__RedirectorStrategy.cpp"
+    },
+    "UsbDkController/UsbDkController.cpp": {
+      "sha256": "ab8b214043399b20c6b0a87190c9575773204239fdf9ef405c5157225e7048cb",
+      "bytes": 14580,
+      "local": "UsbDkController__UsbDkController.cpp"
+    },
+    "UsbDkInstHelper/UsbDkInstHelper.cpp": {
+      "sha256": "b8a06ebe63a8de925b9fa4e04ed3a071f334f6e43389406be5a2cf719d60c553",
+      "bytes": 3994,
+      "local": "UsbDkInstHelper__UsbDkInstHelper.cpp"
+    }
+  },
+  "structures": {
+    "USB_DK_DEVICE_ID": {
+      "in_header": true,
+      "header_fields": [
+        "DeviceID",
+        "InstanceID"
+      ],
+      "model_fields": [
+        "DeviceID",
+        "InstanceID"
+      ],
+      "field_widths": {
+        "DeviceID": {
+          "c_type": "WCHAR[MAX_DEVICE_ID_LEN]",
+          "c_bytes": 400
+        },
+        "InstanceID": {
+          "c_type": "WCHAR[MAX_DEVICE_ID_LEN]",
+          "c_bytes": 400
+        }
+      }
+    },
+    "USB_DK_DEVICE_INFO": {
+      "in_header": true,
+      "header_fields": [
+        "ID",
+        "FilterID",
+        "Port",
+        "Speed",
+        "DeviceDescriptor"
+      ],
+      "model_fields": [
+        "ID",
+        "FilterID",
+        "Port",
+        "Speed",
+        "DeviceDescriptor"
+      ],
+      "field_widths": {
+        "FilterID": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "Port": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "Speed": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        }
+      }
+    },
+    "USB_DK_CONFIG_DESCRIPTOR_REQUEST": {
+      "in_header": true,
+      "header_fields": [
+        "ID",
+        "Index"
+      ],
+      "model_fields": [
+        "ID",
+        "Index"
+      ],
+      "field_widths": {
+        "Index": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        }
+      }
+    },
+    "USB_DK_ISO_TRANSFER_RESULT": {
+      "in_header": true,
+      "header_fields": [
+        "ActualLength",
+        "TransferResult"
+      ],
+      "model_fields": [
+        "ActualLength",
+        "TransferResult"
+      ],
+      "field_widths": {
+        "ActualLength": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "TransferResult": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        }
+      }
+    },
+    "USB_DK_GEN_TRANSFER_RESULT": {
+      "in_header": true,
+      "header_fields": [
+        "BytesTransferred",
+        "UsbdStatus"
+      ],
+      "model_fields": [
+        "BytesTransferred",
+        "UsbdStatus"
+      ],
+      "field_widths": {
+        "BytesTransferred": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "UsbdStatus": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        }
+      }
+    },
+    "USB_DK_TRANSFER_RESULT": {
+      "in_header": true,
+      "header_fields": [
+        "GenResult",
+        "IsochronousResultsArray"
+      ],
+      "model_fields": [
+        "GenResult",
+        "IsochronousResultsArray"
+      ],
+      "field_widths": {
+        "IsochronousResultsArray": {
+          "c_type": "PVOID64",
+          "c_bytes": 8
+        }
+      }
+    },
+    "USB_DK_TRANSFER_REQUEST": {
+      "in_header": true,
+      "header_fields": [
+        "EndpointAddress",
+        "Buffer",
+        "BufferLength",
+        "TransferType",
+        "IsochronousPacketsArraySize",
+        "IsochronousPacketsArray",
+        "Result"
+      ],
+      "model_fields": [
+        "EndpointAddress",
+        "Buffer",
+        "BufferLength",
+        "TransferType",
+        "IsochronousPacketsArraySize",
+        "IsochronousPacketsArray",
+        "Result"
+      ],
+      "field_widths": {
+        "EndpointAddress": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "Buffer": {
+          "c_type": "PVOID64",
+          "c_bytes": 8
+        },
+        "BufferLength": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "TransferType": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "IsochronousPacketsArraySize": {
+          "c_type": "ULONG64",
+          "c_bytes": 8
+        },
+        "IsochronousPacketsArray": {
+          "c_type": "PVOID64",
+          "c_bytes": 8
+        }
+      }
+    }
+  },
+  "functions": {
+    "UsbDk_InstallDriver": {
+      "declared": true,
+      "header_signature": "void",
+      "pointers_header": 0,
+      "pointers_model": 0
+    },
+    "UsbDk_UninstallDriver": {
+      "declared": true,
+      "header_signature": "void",
+      "pointers_header": 0,
+      "pointers_model": 0
+    },
+    "UsbDk_GetDevicesList": {
+      "declared": true,
+      "header_signature": "PUSB_DK_DEVICE_INFO *DevicesArray, PULONG NumberDevices",
+      "pointers_header": 1,
+      "pointers_model": 4
+    },
+    "UsbDk_ReleaseDevicesList": {
+      "declared": true,
+      "header_signature": "PUSB_DK_DEVICE_INFO DevicesArray",
+      "pointers_header": 0,
+      "pointers_model": 1
+    },
+    "UsbDk_GetConfigurationDescriptor": {
+      "declared": true,
+      "header_signature": "PUSB_DK_CONFIG_DESCRIPTOR_REQUEST Request, PUSB_CONFIGURATION_DESCRIPTOR *Descriptor, PULONG Length",
+      "pointers_header": 1,
+      "pointers_model": 6
+    },
+    "UsbDk_ReleaseConfigurationDescriptor": {
+      "declared": true,
+      "header_signature": "PUSB_CONFIGURATION_DESCRIPTOR Descriptor",
+      "pointers_header": 0,
+      "pointers_model": 1
+    },
+    "UsbDk_StartRedirect": {
+      "declared": true,
+      "header_signature": "PUSB_DK_DEVICE_ID DeviceID",
+      "pointers_header": 0,
+      "pointers_model": 1
+    },
+    "UsbDk_StopRedirect": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle",
+      "pointers_header": 0,
+      "pointers_model": 1
+    },
+    "UsbDk_WritePipe": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle, PUSB_DK_TRANSFER_REQUEST Request, LPOVERLAPPED Overlapped",
+      "pointers_header": 0,
+      "pointers_model": 3
+    },
+    "UsbDk_ReadPipe": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle, PUSB_DK_TRANSFER_REQUEST Request, LPOVERLAPPED Overlapped",
+      "pointers_header": 0,
+      "pointers_model": 3
+    },
+    "UsbDk_AbortPipe": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle, ULONG64 PipeAddress",
+      "pointers_header": 0,
+      "pointers_model": 2
+    },
+    "UsbDk_ResetPipe": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle, ULONG64 PipeAddress",
+      "pointers_header": 0,
+      "pointers_model": 2
+    },
+    "UsbDk_SetAltsetting": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle, ULONG64 InterfaceIdx, ULONG64 AltSettingIdx",
+      "pointers_header": 0,
+      "pointers_model": 3
+    },
+    "UsbDk_ResetDevice": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle",
+      "pointers_header": 0,
+      "pointers_model": 1
+    },
+    "UsbDk_GetRedirectorSystemHandle": {
+      "declared": true,
+      "header_signature": "HANDLE DeviceHandle",
+      "pointers_header": 0,
+      "pointers_model": 1
+    }
+  },
+  "forbidden_symbols": {
+    "UsbDk_Initialize": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    },
+    "UsbDk_OpenDevice": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    },
+    "UsbDk_CloseDevice": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    },
+    "UsbDk_ControlTransfer": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    },
+    "UsbDk_InterruptTransfer": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    },
+    "UsbDk_BulkTransfer": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    },
+    "UsbDk_FreeDevicesList": {
+      "declared_in_helper_header": false,
+      "required_by_r5": false
+    }
+  },
+  "framing": {
+    "setup_packet_is_buffer_prefix": true,
+    "payload_length_excludes_setup_packet": true,
+    "direction_from_bmRequestType_bit7": true,
+    "both_read_and_write_dispatch_control": true,
+    "model_setup_packet_bytes": 8
+  },
+  "problems": [],
+  "layout": {
+    "sizes": {
+      "USB_DEVICE_DESCRIPTOR": 18,
+      "USB_DK_DEVICE_ID": 800,
+      "USB_DK_DEVICE_INFO": 848,
+      "USB_DK_GEN_TRANSFER_RESULT": 16,
+      "USB_DK_TRANSFER_RESULT": 24,
+      "USB_DK_TRANSFER_REQUEST": 72,
+      "WDF_USB_CONTROL_SETUP_PACKET": 8,
+      "USBDK_ALTSETTINGS_IDXS": 16,
+      "OVERLAPPED": 32
+    },
+    "offsets": {
+      "USB_DK_DEVICE_INFO.ID": 0,
+      "USB_DK_DEVICE_INFO.FilterID": 800,
+      "USB_DK_DEVICE_INFO.Port": 808,
+      "USB_DK_DEVICE_INFO.Speed": 816,
+      "USB_DK_DEVICE_INFO.DeviceDescriptor": 824,
+      "USB_DK_TRANSFER_REQUEST.EndpointAddress": 0,
+      "USB_DK_TRANSFER_REQUEST.Buffer": 8,
+      "USB_DK_TRANSFER_REQUEST.BufferLength": 16,
+      "USB_DK_TRANSFER_REQUEST.TransferType": 24,
+      "USB_DK_TRANSFER_REQUEST.IsochronousPacketsArraySize": 32,
+      "USB_DK_TRANSFER_REQUEST.IsochronousPacketsArray": 40,
+      "USB_DK_TRANSFER_REQUEST.Result": 48
+    },
+    "problems": [],
+    "pointer_bits": 64,
+    "setup_packet_body_prefix_bytes": 8
+  },
+  "SUMMARY": {
+    "structures_checked": 7,
+    "functions_checked": 15,
+    "problems": 0,
+    "verdict": "ABI-CONSISTENT-WITH-HEADERS",
+    "scope_caveat": "This proves the Python bindings match the pinned C sources. It does NOT prove the DLL loads on the target Windows host, that the service is running, or that callbacks behave identically at runtime \u2014 those remain UNVERIFIED (no native Windows execution available here)."
+  }
+}

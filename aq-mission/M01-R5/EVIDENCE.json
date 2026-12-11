@@ -1,0 +1,69 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R5",
+  "generated": "2026-12-11",
+  "principle": "Every claim points at a file in this package or at a Drive artefact with a SHA-256. Nothing here was produced by running the code on Windows.",
+  "evidence": [
+    {
+      "id": "EV-ABI",
+      "claim": "The Python bindings match the pinned UsbDk v1.00-22 headers: 7 structs, 15 prototypes, 0 problems.",
+      "kind": "machine-generated",
+      "path": "evidence/abi-verification.json",
+      "reproduce": "python3 tools/abi_verify.py",
+      "scope": "Static cross-check against sources/usbdk-v1.00-22/. Does NOT prove the DLL loads."
+    },
+    {
+      "id": "EV-TESTS",
+      "claim": "91 checks executed, 85 passed, 0 failed, 1 skipped (hardware capture replay).",
+      "kind": "machine-generated",
+      "path": "evidence/selftest-results.json",
+      "reproduce": "cd src && python -m tests.run_selftest",
+      "scope": "Runs anywhere. Proves the implementation, not the hardware."
+    },
+    {
+      "id": "EV-UPSTREAM",
+      "claim": "The headers used for the ABI check are the real v1.00-22 sources, pinned by hash.",
+      "kind": "provenance",
+      "path": "sources/usbdk-v1.00-22/INDEX.json",
+      "reproduce": "python3 tools/fetch_usbdk_src.py",
+      "scope": "11 files fetched from tag v1.00-22; per-file SHA-256 recorded."
+    },
+    {
+      "id": "EV-R4REPORT",
+      "claim": "The seven phantom symbols, the COM7 bypass, the RequestId false positive and the missing OVERLAPPED are confirmed defects of R3.1.",
+      "kind": "external",
+      "drive_id": "1a63wIjlQD1imaJHQnYhZjSw_ufzrgPGA",
+      "path": "google_drive/AQ-INFRA-USB-DRIVER-M01-R4-REPORT-FA.md",
+      "scope": "Produced by the R4 forensic task; this package corrects what it found.",
+      "external": true
+    },
+    {
+      "id": "EV-R4EVIDENCE",
+      "claim": "The R4 evidence archive contains the sanitised JSONs behind those findings.",
+      "kind": "external",
+      "drive_id": "13P05DuVQF-zV6ECM7KiA_1Q3CkMdntex",
+      "path": "google_drive/AQ-INFRA-USB-DRIVER-M01-R4-EVIDENCE.zip",
+      "scope": "Kept as received; not modified.",
+      "external": true
+    },
+    {
+      "id": "EV-MSI",
+      "claim": "The UsbDk installer proposed for step 2 is the verified Red Hat-signed v1.00-22 package.",
+      "kind": "hash-only",
+      "sha256": "91f6f695e1e13c656024e6d3b55620bf08d8835ef05ee0496935ba6bb62466a5",
+      "bytes": 6348800,
+      "scope": "The MSI itself is NOT redistributed here. The owner obtains it and checks the hash."
+    },
+    {
+      "id": "EV-PHYSICAL",
+      "claim": "No physical acceptance step has been executed.",
+      "kind": "negative",
+      "path": "REPORT-FA.md",
+      "scope": "Steps 1-8 remain unexecuted. Any future run writes evidence/active-session.json."
+    }
+  ],
+  "not_evidence": [
+    "The simulator (src/compat/simulator.py) is a model of the host-visible protocol, not of the TD-8817.",
+    "The 91 passing checks say nothing about whether the modem's firmware speaks RNDIS.",
+    "pe-exports.json is R4's capture of the real export table; it confirms absence of the phantom API but is not a runtime test."
+  ]
+}

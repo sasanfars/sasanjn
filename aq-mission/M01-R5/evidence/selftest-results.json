@@ -1,0 +1,494 @@
+{
+  "total_executed": 91,
+  "passed": 91,
+  "failed": 0,
+  "skipped": 1,
+  "by_part": {
+    "A": {
+      "passed": 49,
+      "failed": 0
+    },
+    "B": {
+      "passed": 10,
+      "failed": 0
+    },
+    "C": {
+      "passed": 8,
+      "failed": 0
+    },
+    "D": {
+      "passed": 8,
+      "failed": 0
+    },
+    "E": {
+      "passed": 11,
+      "failed": 0
+    },
+    "F": {
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "[A] INITIALIZE_MSG encodes to 24 bytes, little-endian, spec field order",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] QUERY_MSG data offset is header+payload rounded to 4 bytes",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] QUERY_MSG with a buffer places it at the declared offset",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] PACKET_MSG header is 48 bytes and payload offset honours alignment 4",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] PACKET_MSG alignment 3 pads the payload offset to a multiple of 8",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] split_transfers never exceeds the negotiated MaxTransferSize",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] parse_message returns None on a partial message (no false negatives)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] parse_message rejects an implausible length instead of looping forever",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] status_name never invents a name for an unknown code",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] handshake + OID sweep against the simulator yields a complete fact set",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] an unsupported OID is reported as an error, not as data",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] SET OID packet filter is accepted and reaches the device verbatim",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a device that never answers raises Timeout (bounded, no hang)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a garbage reply is rejected, not accepted as a handshake",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] keepalive from the device is acknowledged automatically",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] RESET is honoured and clears the session state",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a 1500-byte frame round-trips byte-identically (SHA-256 match)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] an oversize payload is split across transfers, never rejected",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] device -> host frames are parsed and forwarded in order",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a PACKET_MSG whose length field lies past the message is rejected",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a truncated message is treated as incomplete, never as a short frame",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] pipelined messages are not lost between calls (stream reassembly)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] link-down indication is surfaced as an event, not dropped",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] bridge moves frames both directions and keeps matching hashes",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] bridge drops runt frames instead of pushing them at the modem",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] bridge survives a transport that dies mid-run",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] RNDIS configuration descriptor is recognised from a synthetic layout",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a CDC-ECM descriptor set is NOT mistaken for RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a configuration with no data interface is not RNDIS and not ECM",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] Ethernet functional descriptor parses to int/bcd fields",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] ARP request built by the test helper is a valid 802.3 frame",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] ICMP echo request has both IP and ICMP checksums that verify to zero",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] pcap parser survives an empty/minimal file instead of crashing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] pcap parser finds an RNDIS INITIALIZE inside a synthetic USBPcap frame",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] capture availability check fails closed with an instruction, not a crash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] INITIALIZE_MSG is mapped to the CONTROL channel, PACKET_MSG to DATA",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] COM port capability does NOT include the control channel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] only UsbDk-class transports are allowed to return a firmware verdict",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a silent COM probe classifies as TRANSPORT_UNSUPPORTED, never NOT_RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] no COM-port outcome can ever prove the firmware lacks RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] control channel: valid INITIALIZE_CMPLT -> CONFIRMED_RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] control channel: silence -> TIMEOUT, not PROTOCOL_INCOMPATIBLE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] control channel: unparseable bytes -> INCONCLUSIVE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] control channel: well-formed but wrong RNDIS reply -> INCONCLUSIVE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] control channel: non-RNDIS answer on a working channel -> PROTOCOL_INCOMPATIBLE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] UsbDk backend refuses to run when the DLL is absent, with a clear reason",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] ControlTransport polls the interrupt endpoint before GET_ENCAPSULATED_RESPONSE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] a spec-defined 0x00 single-byte response is normalised to 'no data'",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[A] environment enumeration never reports an uninstalled transport as available",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: the seven phantom symbols are absent from the binding surface",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: every required R5 function exists in the pinned v1.00-22 headers",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: CreateFileW-class ABI is 64-bit correct (device id is 800 bytes)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: control transfer framing is [8-byte setup][payload]",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: direction comes from bmRequestType bit 7, not from the entry point",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: GetDevicesList signature is BOOL(PPTR, PULONG) \u2014 not size_t",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: an offline run of the header verifier reports no mismatches",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: a DLL exposing a phantom symbol is noticed, not trusted",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: OVERLAPPED is 32 bytes and hEvent sits at offset 24",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[B] R4-01: STALL is swallowed by UsbDk, so success must be inferred from UsbdStatus",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: the read-only launcher contains no active operation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: the read-only launcher never requests -ExecutionPolicy Bypass",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: no read-only entry point imports the UsbDk backend or a serial port",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: active operations refuse to start without the exact consent token",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: a wrong or partial token is still refused",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: the exact token authorises exactly the executable steps 3-7",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: the five-step sequence never claims install or rollback as verified",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[C] R4-02: the diagnostics script audit rejects a mutating line",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: INITIALIZE_CMPLT with the wrong RequestId is rejected",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: a failure-status INITIALIZE_CMPLT is NOT a confirmation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: the four facts are independent, so a partial match is visible",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: a stale reply arriving before the real one is not consumed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: a truncated INITIALIZE_CMPLT is rejected on length",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: QUERY_CMPLT about a different OID is rejected",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: recognition and success are separate words in the evidence",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[D] R4-03: network acceptance is a separate stage from protocol confirmation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: OVERLAPPED is defined locally, not imported from ctypes.wintypes",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: OVERLAPPED union member places hEvent at offset 24",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: the two COM ports cannot be used to initialise RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: the bridge module contains no COM/serial reference at all",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: DataPath cannot send a control-channel message",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: adapter selection refuses the OpenVPN TAP by default",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: choosing an adapter never falls back to 'the first one found'",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: every native exchange carries a bounded timeout",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: close() releases the event, the pending I/O and the redirect",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: control transfer buffer is setup-packet-prefixed, 9th byte differs",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[E] R4-04: a frame smaller than the Ethernet minimum is dropped",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[F] R4-05: no shipped document instructs a COM7 RNDIS initialisation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[F] R4-05: every evidence file named by EVIDENCE.json exists",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[F] R4-05: the internal manifest lists every shipped file with a hash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[F] R4-05: DEPENDENCIES-FA.md documents the real dependency set",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "[F] R4-05: the report states the unverified native runtime explicitly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "real-hardware capture replay (needs evidence/capture.json from the owner's PC)",
+      "status": "skipped",
+      "detail": "not produced yet -> hardware behaviour remains UNVERIFIED"
+    }
+  ]
+}

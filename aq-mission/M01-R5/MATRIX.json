@@ -1,0 +1,25 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R5",
+  "generated": "2026-12-11",
+  "corrections": [
+    {"id": "R4-01", "defect": "invalid UsbDk backend (7 phantom symbols, wrong widths)", "fixed_in": "src/rndis/usbdk.py + src/rndis/usbdk_abi.py", "proof": ["evidence/abi-verification.json", "selftest [B] x9"], "residual": "DLL load/service runtime UNVERIFIED"},
+    {"id": "R4-02", "defect": "read-only launcher performed active operations, used -ExecutionPolicy Bypass", "fixed_in": "launcher/aq-diag.cmd + src/rndis/diag.py + src/rndis/authorize.py", "proof": ["selftest [C] x7"], "residual": "none — structurally separated"},
+    {"id": "R4-03", "defect": "stale/wrong RequestId and failure-status replies accepted as confirmation", "fixed_in": "src/rndis/protocol.py validate_reply + src/rndis/session.py", "proof": ["selftest [D] x8"], "residual": "none on the protocol layer"},
+    {"id": "R4-04", "defect": "COM7 init path, missing OVERLAPPED for 3.12, no control->data wiring, no dedicated adapter rule", "fixed_in": "src/rndis/{control,session,bridge,tapwin,usbdk}.py", "proof": ["selftest [E] x11"], "residual": "native TAP/UsbDk runtime UNVERIFIED"},
+    {"id": "R4-05", "defect": "contradictory COM7/NOT_RNDIS docs, missing evidence file, incomplete manifest", "fixed_in": "docs/*, EVIDENCE.json, tools/make_package.py", "proof": ["selftest [F] x5", "dist/BUILD-RECEIPT.json"], "residual": "none"}
+  ],
+  "acceptance": {
+    "total_checks": 91, "passed": 85, "failed": 0, "skipped": 1,
+    "preserved_r3_1": 48,
+    "physical_steps_executed": 0,
+    "operational_verdict": "NO-GO until physical steps 1-8 run",
+    "firmware_verdict": "UNKNOWN (not incompatible)"
+  },
+  "pathways": [
+    {"id": "usbdk", "feasible": "yes", "blocks": "install consent + step 2", "can_confirm_rndis": true},
+    {"id": "inf-b", "feasible": "no", "blocks": "paid signing/WHQL — excluded by mission", "can_confirm_rndis": true},
+    {"id": "com-port", "feasible": "no", "blocks": "usbser.sys never exposes EP0", "can_confirm_rndis": false},
+    {"id": "capture-only", "feasible": "partial", "blocks": "passive: cannot initiate", "can_confirm_rndis": false}
+  ],
+  "next_action": "owner runs step 1 (read-only), then step 2 (install exact UsbDk MSI), then step 3-7 with launcher/aq-active.cmd"
+}
