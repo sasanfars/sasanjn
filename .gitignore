@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 google_drive/
 work/
+
+# Derived firmware extraction output: the unpacked images are ~21 MB of
+# reproducible artifacts produced by tools/unpack_ras.py from the original
+# archives (which live in the untracked google_drive/ tree). Keep them out of
+# git and ship them via the Drive evidence package instead.
+aq-mission/M01-FW/extract/
