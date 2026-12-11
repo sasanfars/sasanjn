@@ -1,0 +1,773 @@
+{
+  "generated_utc": null,
+  "versions": {
+    "TD-8817_V7_110826": {
+      "adsl_image": "extract/TD-8817_V7_110826/unpacked/_ATU-R-065800.bin",
+      "adsl_size": 3896084,
+      "adsl_sha256": "06a83adffb916dec7a84e251e17f8692ab207ed391dd4267397f2183b61ed3e8",
+      "link_base": "0x80020000",
+      "device_descriptor_offset": "0x3B6460",
+      "usb": {
+        "device": {
+          "bLength": 18,
+          "bDescriptorType": 1,
+          "bcdUSB": "0x0200",
+          "bDeviceClass": "0x02",
+          "bDeviceSubClass": "0x00",
+          "bDeviceProtocol": "0x00",
+          "bMaxPacketSize0": 64,
+          "idVendor": "0x12A7",
+          "idProduct": "0x3160",
+          "bcdDevice": "0x0220",
+          "bNumConfigurations": 1
+        },
+        "configs": [
+          {
+            "wTotalLength": 67,
+            "bNumInterfaces": 2,
+            "bConfigurationValue": 1,
+            "bmAttributes": "0xC0",
+            "bMaxPower_mA": 100,
+            "interfaces": [
+              {
+                "bInterfaceNumber": 0,
+                "bAlternateSetting": 0,
+                "bNumEndpoints": 1,
+                "bInterfaceClass": "0x02",
+                "bInterfaceSubClass": "0x02",
+                "bInterfaceProtocol": "0xFF",
+                "endpoints": [
+                  {
+                    "bEndpointAddress": "0x83",
+                    "bmAttributes": "0x03",
+                    "wMaxPacketSize": 16,
+                    "bInterval": 9
+                  }
+                ],
+                "cdc_functional": [
+                  {
+                    "bDescriptorSubtype": "0x00",
+                    "bLength": 5,
+                    "raw": "0524001001"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x01",
+                    "bLength": 5,
+                    "raw": "0524010000"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x02",
+                    "bLength": 4,
+                    "raw": "04240200"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x06",
+                    "bLength": 5,
+                    "raw": "0524060001"
+                  }
+                ]
+              },
+              {
+                "bInterfaceNumber": 1,
+                "bAlternateSetting": 0,
+                "bNumEndpoints": 2,
+                "bInterfaceClass": "0x0A",
+                "bInterfaceSubClass": "0x00",
+                "bInterfaceProtocol": "0x00",
+                "endpoints": [
+                  {
+                    "bEndpointAddress": "0x81",
+                    "bmAttributes": "0x02",
+                    "wMaxPacketSize": 512,
+                    "bInterval": 0
+                  },
+                  {
+                    "bEndpointAddress": "0x02",
+                    "bmAttributes": "0x02",
+                    "wMaxPacketSize": 512,
+                    "bInterval": 0
+                  }
+                ],
+                "cdc_functional": []
+              }
+            ]
+          }
+        ]
+      },
+      "gp": "0x803D9640",
+      "gp_prologue_offset": "0x000040",
+      "oid_array_vaddr": "0x803D7124",
+      "oid_count": 22,
+      "oids": [
+        {
+          "value": "0x00010101",
+          "name": "OID_GEN_SUPPORTED_LIST",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010102",
+          "name": "OID_GEN_HARDWARE_STATUS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010103",
+          "name": "OID_GEN_MEDIA_SUPPORTED",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010104",
+          "name": "OID_GEN_MEDIA_IN_USE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010106",
+          "name": "OID_GEN_MAXIMUM_FRAME_SIZE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010107",
+          "name": "OID_GEN_LINK_SPEED",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x0001010A",
+          "name": "OID_GEN_TRANSMIT_BLOCK_SIZE",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010B",
+          "name": "OID_GEN_RECEIVE_BLOCK_SIZE",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010D",
+          "name": "OID_GEN_VENDOR_DESCRIPTION",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010E",
+          "name": "OID_GEN_CURRENT_PACKET_FILTER",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010114",
+          "name": "OID_GEN_MEDIA_CONNECT_STATUS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00020103",
+          "name": "VENDOR/OEM 0x00020103",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x00020104",
+          "name": "VENDOR/OEM 0x00020104",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x00020105",
+          "name": "VENDOR/OEM 0x00020105",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01010101",
+          "name": "OID_802_3_PERMANENT_ADDRESS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010102",
+          "name": "OID_802_3_CURRENT_ADDRESS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010103",
+          "name": "OID_802_3_MULTICAST_LIST",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010104",
+          "name": "OID_802_3_MAXIMUM_LIST_SIZE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01020101",
+          "name": "VENDOR/OEM 0x01020101",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01020102",
+          "name": "VENDOR/OEM 0x01020102",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01020103",
+          "name": "VENDOR/OEM 0x01020103",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001021B",
+          "name": "OID_GEN_VENDOR_ID? (unresolved)",
+          "in_r5_baseline": false
+        }
+      ],
+      "oid_array_gp_displacement": "-0x251c",
+      "oid_array_gp_ref_sites": [
+        "0x227BFC",
+        "0x227C3C",
+        "0x227C94"
+      ],
+      "oid_array_reached_via_gp": true,
+      "dispatch": {
+        "0x02": {
+          "name": "INITIALIZE",
+          "handler_vaddr": "0x802648c0"
+        },
+        "0x03": {
+          "name": "HALT",
+          "handler_vaddr": "0x80264b58"
+        },
+        "0x04": {
+          "name": "QUERY",
+          "handler_vaddr": "0x80264c00"
+        },
+        "0x05": {
+          "name": "RESET",
+          "handler_vaddr": "0x80265e60"
+        },
+        "0x06": {
+          "name": "SET",
+          "handler_vaddr": "0x8026592c"
+        },
+        "0x08": {
+          "name": "KEEPALIVE",
+          "handler_vaddr": "0x80266014"
+        },
+        "0xFF": {
+          "name": "ETHOUSB (vendor)",
+          "handler_vaddr": "0x80266a40"
+        }
+      },
+      "initialize_cmplt": {
+        "medium": 0,
+        "status": 0,
+        "max_transfer_size": 16384,
+        "packet_alignment_factor": 0,
+        "af_list_offset": 0,
+        "af_list_size": 0,
+        "note": "fields stored as LE u32 via the byte-swap helper at 0x80239398; medium/status/max_xfer/align/af_off/af_size are all explicit immediates in the handler"
+      }
+    },
+    "TD-8817_V7_130217": {
+      "adsl_image": "extract/TD-8817_V7_130217/unpacked/_ATU-R-065800.bin",
+      "adsl_size": 4121356,
+      "adsl_sha256": "a8ad99583951a6cee5ff7eeecc3c7cbae3a7119f6560d9023b4b4719cf75df40",
+      "link_base": "0x80020000",
+      "device_descriptor_offset": "0x3ED3B0",
+      "usb": {
+        "device": {
+          "bLength": 18,
+          "bDescriptorType": 1,
+          "bcdUSB": "0x0200",
+          "bDeviceClass": "0x02",
+          "bDeviceSubClass": "0x00",
+          "bDeviceProtocol": "0x00",
+          "bMaxPacketSize0": 64,
+          "idVendor": "0x12A7",
+          "idProduct": "0x3160",
+          "bcdDevice": "0x0220",
+          "bNumConfigurations": 1
+        },
+        "configs": [
+          {
+            "wTotalLength": 67,
+            "bNumInterfaces": 2,
+            "bConfigurationValue": 1,
+            "bmAttributes": "0xC0",
+            "bMaxPower_mA": 100,
+            "interfaces": [
+              {
+                "bInterfaceNumber": 0,
+                "bAlternateSetting": 0,
+                "bNumEndpoints": 1,
+                "bInterfaceClass": "0x02",
+                "bInterfaceSubClass": "0x02",
+                "bInterfaceProtocol": "0xFF",
+                "endpoints": [
+                  {
+                    "bEndpointAddress": "0x83",
+                    "bmAttributes": "0x03",
+                    "wMaxPacketSize": 16,
+                    "bInterval": 9
+                  }
+                ],
+                "cdc_functional": [
+                  {
+                    "bDescriptorSubtype": "0x00",
+                    "bLength": 5,
+                    "raw": "0524001001"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x01",
+                    "bLength": 5,
+                    "raw": "0524010000"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x02",
+                    "bLength": 4,
+                    "raw": "04240200"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x06",
+                    "bLength": 5,
+                    "raw": "0524060001"
+                  }
+                ]
+              },
+              {
+                "bInterfaceNumber": 1,
+                "bAlternateSetting": 0,
+                "bNumEndpoints": 2,
+                "bInterfaceClass": "0x0A",
+                "bInterfaceSubClass": "0x00",
+                "bInterfaceProtocol": "0x00",
+                "endpoints": [
+                  {
+                    "bEndpointAddress": "0x81",
+                    "bmAttributes": "0x02",
+                    "wMaxPacketSize": 512,
+                    "bInterval": 0
+                  },
+                  {
+                    "bEndpointAddress": "0x02",
+                    "bmAttributes": "0x02",
+                    "wMaxPacketSize": 512,
+                    "bInterval": 0
+                  }
+                ],
+                "cdc_functional": []
+              }
+            ]
+          }
+        ]
+      },
+      "gp": "0x8040F050",
+      "gp_prologue_offset": "0x000040",
+      "oid_array_vaddr": "0x8040E11C",
+      "oid_count": 22,
+      "oids": [
+        {
+          "value": "0x00010101",
+          "name": "OID_GEN_SUPPORTED_LIST",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010102",
+          "name": "OID_GEN_HARDWARE_STATUS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010103",
+          "name": "OID_GEN_MEDIA_SUPPORTED",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010104",
+          "name": "OID_GEN_MEDIA_IN_USE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010106",
+          "name": "OID_GEN_MAXIMUM_FRAME_SIZE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010107",
+          "name": "OID_GEN_LINK_SPEED",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x0001010A",
+          "name": "OID_GEN_TRANSMIT_BLOCK_SIZE",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010B",
+          "name": "OID_GEN_RECEIVE_BLOCK_SIZE",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010D",
+          "name": "OID_GEN_VENDOR_DESCRIPTION",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010E",
+          "name": "OID_GEN_CURRENT_PACKET_FILTER",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010114",
+          "name": "OID_GEN_MEDIA_CONNECT_STATUS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00020103",
+          "name": "VENDOR/OEM 0x00020103",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x00020104",
+          "name": "VENDOR/OEM 0x00020104",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x00020105",
+          "name": "VENDOR/OEM 0x00020105",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01010101",
+          "name": "OID_802_3_PERMANENT_ADDRESS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010102",
+          "name": "OID_802_3_CURRENT_ADDRESS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010103",
+          "name": "OID_802_3_MULTICAST_LIST",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010104",
+          "name": "OID_802_3_MAXIMUM_LIST_SIZE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01020101",
+          "name": "VENDOR/OEM 0x01020101",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01020102",
+          "name": "VENDOR/OEM 0x01020102",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01020103",
+          "name": "VENDOR/OEM 0x01020103",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001021B",
+          "name": "OID_GEN_VENDOR_ID? (unresolved)",
+          "in_r5_baseline": false
+        }
+      ],
+      "oid_array_gp_displacement": "-0xf34",
+      "oid_array_gp_ref_sites": [
+        "0x244DD8",
+        "0x244E18",
+        "0x244E70"
+      ],
+      "oid_array_reached_via_gp": true,
+      "dispatch": {
+        "0x02": {
+          "name": "INITIALIZE",
+          "handler_vaddr": "0x802648c0"
+        },
+        "0x03": {
+          "name": "HALT",
+          "handler_vaddr": "0x80264b58"
+        },
+        "0x04": {
+          "name": "QUERY",
+          "handler_vaddr": "0x80264c00"
+        },
+        "0x05": {
+          "name": "RESET",
+          "handler_vaddr": "0x80265e60"
+        },
+        "0x06": {
+          "name": "SET",
+          "handler_vaddr": "0x8026592c"
+        },
+        "0x08": {
+          "name": "KEEPALIVE",
+          "handler_vaddr": "0x80266014"
+        },
+        "0xFF": {
+          "name": "ETHOUSB (vendor)",
+          "handler_vaddr": "0x80266a40"
+        }
+      },
+      "initialize_cmplt": {
+        "medium": 0,
+        "status": 0,
+        "max_transfer_size": 16384,
+        "packet_alignment_factor": 0,
+        "af_list_offset": 0,
+        "af_list_size": 0,
+        "note": "fields stored as LE u32 via the byte-swap helper at 0x80239398; medium/status/max_xfer/align/af_off/af_size are all explicit immediates in the handler"
+      }
+    },
+    "TD-8817_v7_120509": {
+      "adsl_image": "extract/TD-8817_v7_120509/unpacked/_ATU-R-065800.bin",
+      "adsl_size": 4073728,
+      "adsl_sha256": "7d566f9791171a28b2b0935038175c25b4728207c9679da4b6b6386d1e30296d",
+      "link_base": "0x80020000",
+      "device_descriptor_offset": "0x3E1A3C",
+      "usb": {
+        "device": {
+          "bLength": 18,
+          "bDescriptorType": 1,
+          "bcdUSB": "0x0200",
+          "bDeviceClass": "0x02",
+          "bDeviceSubClass": "0x00",
+          "bDeviceProtocol": "0x00",
+          "bMaxPacketSize0": 64,
+          "idVendor": "0x12A7",
+          "idProduct": "0x3160",
+          "bcdDevice": "0x0220",
+          "bNumConfigurations": 1
+        },
+        "configs": [
+          {
+            "wTotalLength": 67,
+            "bNumInterfaces": 2,
+            "bConfigurationValue": 1,
+            "bmAttributes": "0xC0",
+            "bMaxPower_mA": 100,
+            "interfaces": [
+              {
+                "bInterfaceNumber": 0,
+                "bAlternateSetting": 0,
+                "bNumEndpoints": 1,
+                "bInterfaceClass": "0x02",
+                "bInterfaceSubClass": "0x02",
+                "bInterfaceProtocol": "0xFF",
+                "endpoints": [
+                  {
+                    "bEndpointAddress": "0x83",
+                    "bmAttributes": "0x03",
+                    "wMaxPacketSize": 16,
+                    "bInterval": 9
+                  }
+                ],
+                "cdc_functional": [
+                  {
+                    "bDescriptorSubtype": "0x00",
+                    "bLength": 5,
+                    "raw": "0524001001"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x01",
+                    "bLength": 5,
+                    "raw": "0524010000"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x02",
+                    "bLength": 4,
+                    "raw": "04240200"
+                  },
+                  {
+                    "bDescriptorSubtype": "0x06",
+                    "bLength": 5,
+                    "raw": "0524060001"
+                  }
+                ]
+              },
+              {
+                "bInterfaceNumber": 1,
+                "bAlternateSetting": 0,
+                "bNumEndpoints": 2,
+                "bInterfaceClass": "0x0A",
+                "bInterfaceSubClass": "0x00",
+                "bInterfaceProtocol": "0x00",
+                "endpoints": [
+                  {
+                    "bEndpointAddress": "0x81",
+                    "bmAttributes": "0x02",
+                    "wMaxPacketSize": 512,
+                    "bInterval": 0
+                  },
+                  {
+                    "bEndpointAddress": "0x02",
+                    "bmAttributes": "0x02",
+                    "wMaxPacketSize": 512,
+                    "bInterval": 0
+                  }
+                ],
+                "cdc_functional": []
+              }
+            ]
+          }
+        ]
+      },
+      "gp": "0x804036F0",
+      "gp_prologue_offset": "0x000040",
+      "oid_array_vaddr": "0x80402710",
+      "oid_count": 22,
+      "oids": [
+        {
+          "value": "0x00010101",
+          "name": "OID_GEN_SUPPORTED_LIST",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010102",
+          "name": "OID_GEN_HARDWARE_STATUS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010103",
+          "name": "OID_GEN_MEDIA_SUPPORTED",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010104",
+          "name": "OID_GEN_MEDIA_IN_USE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010106",
+          "name": "OID_GEN_MAXIMUM_FRAME_SIZE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010107",
+          "name": "OID_GEN_LINK_SPEED",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x0001010A",
+          "name": "OID_GEN_TRANSMIT_BLOCK_SIZE",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010B",
+          "name": "OID_GEN_RECEIVE_BLOCK_SIZE",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010D",
+          "name": "OID_GEN_VENDOR_DESCRIPTION",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001010E",
+          "name": "OID_GEN_CURRENT_PACKET_FILTER",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00010114",
+          "name": "OID_GEN_MEDIA_CONNECT_STATUS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x00020103",
+          "name": "VENDOR/OEM 0x00020103",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x00020104",
+          "name": "VENDOR/OEM 0x00020104",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x00020105",
+          "name": "VENDOR/OEM 0x00020105",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01010101",
+          "name": "OID_802_3_PERMANENT_ADDRESS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010102",
+          "name": "OID_802_3_CURRENT_ADDRESS",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010103",
+          "name": "OID_802_3_MULTICAST_LIST",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01010104",
+          "name": "OID_802_3_MAXIMUM_LIST_SIZE",
+          "in_r5_baseline": true
+        },
+        {
+          "value": "0x01020101",
+          "name": "VENDOR/OEM 0x01020101",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01020102",
+          "name": "VENDOR/OEM 0x01020102",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x01020103",
+          "name": "VENDOR/OEM 0x01020103",
+          "in_r5_baseline": false
+        },
+        {
+          "value": "0x0001021B",
+          "name": "OID_GEN_VENDOR_ID? (unresolved)",
+          "in_r5_baseline": false
+        }
+      ],
+      "oid_array_gp_displacement": "-0xfe0",
+      "oid_array_gp_ref_sites": [
+        "0x241DA0",
+        "0x241DE0",
+        "0x241E38"
+      ],
+      "oid_array_reached_via_gp": true,
+      "dispatch": {
+        "0x02": {
+          "name": "INITIALIZE",
+          "handler_vaddr": "0x802648c0"
+        },
+        "0x03": {
+          "name": "HALT",
+          "handler_vaddr": "0x80264b58"
+        },
+        "0x04": {
+          "name": "QUERY",
+          "handler_vaddr": "0x80264c00"
+        },
+        "0x05": {
+          "name": "RESET",
+          "handler_vaddr": "0x80265e60"
+        },
+        "0x06": {
+          "name": "SET",
+          "handler_vaddr": "0x8026592c"
+        },
+        "0x08": {
+          "name": "KEEPALIVE",
+          "handler_vaddr": "0x80266014"
+        },
+        "0xFF": {
+          "name": "ETHOUSB (vendor)",
+          "handler_vaddr": "0x80266a40"
+        }
+      },
+      "initialize_cmplt": {
+        "medium": 0,
+        "status": 0,
+        "max_transfer_size": 16384,
+        "packet_alignment_factor": 0,
+        "af_list_offset": 0,
+        "af_list_size": 0,
+        "note": "fields stored as LE u32 via the byte-swap helper at 0x80239398; medium/status/max_xfer/align/af_off/af_size are all explicit immediates in the handler"
+      }
+    }
+  }
+}
