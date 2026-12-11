@@ -1,0 +1,120 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R3",
+  "generated": "2026-12-11",
+  "question_split": {
+    "a_technically_possible": "YES if firmware speaks RNDIS/CDC-ECM \u2014 in-box stack present and signed",
+    "b_can_build_driver": "YES \u2014 INF package B built/linted; no binary needed (borrows usb80236.sys)",
+    "c_can_test_in_isolation": "YES \u2014 34/34 automated checks (simulator); capture replay slot for hardware",
+    "d_installs_under_normal_security": "NO \u2014 catalog cannot chain to a trusted anchor without paid attestation or a managed root",
+    "e_safe_to_deploy_on_owner_pc": "ONLY via Path D (user-mode), which installs no driver; Path B needs isolated VM + explicit approval"
+  },
+  "pathways": [
+    {
+      "id": "A",
+      "name": "in-box RNDIS (netrndis.inf models)",
+      "technically_feasible": "conditional",
+      "why": "netrndis.inf lists only MS_COMP_RNDIS/MS_SUBCOMP_5162001 and Class_EF&SubClass_04&Prot_01; device enumerates 12A7:3160 with 02/02/FF and no MS OS descriptor, so no model matches",
+      "buildable": "n/a",
+      "installable_normal_security": "n/a",
+      "needs_kernel_code": "no",
+      "verdict": "BLOCKED as-is; the *technical difference* that unblocks it is an INF that names the hardware ID itself (that is path B), not re-clicking Device Manager"
+    },
+    {
+      "id": "B",
+      "name": "device-specific INF over in-box RNDIS (NDIS 6.0 needs=)",
+      "technically_feasible": "yes",
+      "why": "official Remote NDIS INF template; ships no binary; PnP ranks device\\vid_12a7&pid_3160 above any compatible-ID candidate",
+      "buildable": "yes (td8817rndis.inf, lint-clean)",
+      "installable_normal_security": "no (catalog chain)",
+      "needs_kernel_code": "no",
+      "verdict": "IMPLEMENTATION READY (isolated test only)"
+    },
+    {
+      "id": "C",
+      "name": "protocol-level RNDIS implementation + harness",
+      "technically_feasible": "yes",
+      "why": "spec-complete message layer, OID sweep, data plane, keepalive, reset",
+      "buildable": "yes",
+      "installable_normal_security": "n/a (user mode)",
+      "needs_kernel_code": "no",
+      "verdict": "IMPLEMENTATION READY; 34/34 checks"
+    },
+    {
+      "id": "D",
+      "name": "user-mode transport + virtual NIC (usbser + TAP)",
+      "technically_feasible": "yes",
+      "why": "no driver installation; works with stock python; TAP is a user-approved optional component",
+      "buildable": "yes",
+      "installable_normal_security": "yes",
+      "needs_kernel_code": "no (TAP is third-party, signed, optional)",
+      "verdict": "CONDITIONAL GO \u2014 needs hardware confirmation"
+    },
+    {
+      "id": "E",
+      "name": "new KMDF/NDIS/NetAdapterCx driver",
+      "technically_feasible": "yes",
+      "why": "a full NDIS miniport is possible but strictly worse than B: same signing wall, far more code, more risk",
+      "buildable": "partially (no WDK here)",
+      "installable_normal_security": "no",
+      "needs_kernel_code": "yes",
+      "verdict": "NOT RECOMMENDED"
+    },
+    {
+      "id": "F",
+      "name": "other architectures",
+      "technically_feasible": "no (better than D)",
+      "why": "USB-over-IP, usbip share, Ethernet bridge, PPPoE, COM redirect all either need new hardware, need the network already working, or are explicitly rejected by the owner",
+      "buildable": "-",
+      "installable_normal_security": "-",
+      "needs_kernel_code": "-",
+      "verdict": "REJECTED"
+    }
+  ],
+  "scores": {
+    "A": {
+      "technical": 2,
+      "implementation": 1,
+      "installability": 0,
+      "risk": 5,
+      "evidence": 4
+    },
+    "B": {
+      "technical": 5,
+      "implementation": 5,
+      "installability": 1,
+      "risk": 2,
+      "evidence": 5
+    },
+    "C": {
+      "technical": 5,
+      "implementation": 5,
+      "installability": 5,
+      "risk": 5,
+      "evidence": 4
+    },
+    "D": {
+      "technical": 5,
+      "implementation": 5,
+      "installability": 5,
+      "risk": 4,
+      "evidence": 3
+    },
+    "E": {
+      "technical": 4,
+      "implementation": 1,
+      "installability": 1,
+      "risk": 1,
+      "evidence": 2
+    },
+    "F": {
+      "technical": 1,
+      "implementation": 0,
+      "installability": 0,
+      "risk": 3,
+      "evidence": 1
+    }
+  },
+  "score_key": "1..5 where 5 is best; risk 5 = safest",
+  "decisive_unknown": "does the firmware answer REMOTE_NDIS_INITIALIZE_MSG?",
+  "next_action": "run  python -m rndis --probe --port COM7 --out probe-COM7.json  (read-only, no elevation)"
+}

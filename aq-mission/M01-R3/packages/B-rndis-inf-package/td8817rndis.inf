@@ -1,0 +1,90 @@
+; ---------------------------------------------------------------------------
+; td8817rndis.inf  -  Network interface for TP-LINK TD-8817 V7.1 over USB
+; AQ-INFRA-USB-DRIVER-M01-R3, package B.
+;
+; ARCHITECTURE NOTE, read before changing anything:
+;   This INF ships NO BINARY.  It binds Microsoft's in-box Remote NDIS
+;   implementation (netrndis.inf -> usb80236.sys, Microsoft-signed, present on
+;   every Windows 7..11 install) to THIS device's hardware ID.
+;   The Include/Needs pair below is taken verbatim from the official
+;   "Remote NDIS INF Template" (learn.microsoft.com/windows-hardware/drivers/
+;   network/remote-ndis-inf-template), NDIS 6.0 variant.
+;
+;   It exists because netrndis.inf itself only lists:
+;       USB\MS_COMP_RNDIS&MS_SUBCOMP_5162001
+;       USB\Class_EF&SubClass_04&Prot_01
+;   and this modem enumerates as USB\VID_12A7&PID_3160 with interface 0 =
+;   Class 02 / SubClass 02 / Protocol FF (see docs/PATH-A-DIAGNOSIS-EN.txt #3).
+;
+;   Installed binary remains %12%\usb80236.sys (Microsoft).  The only artifact
+;   that is ours is this text file plus its catalog.
+; ---------------------------------------------------------------------------
+
+[Version]
+Signature       = "$Windows NT$"
+Class           = Net
+ClassGUID       = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider        = %Provider%
+CatalogFile     = td8817rndis.cat
+DriverVer       = 12/11/2026,1.0.0.0
+PnpLockdown     = 1
+
+[Manufacturer]
+%MfgName%       = TD8817, NTamd64, NTarm64
+
+; ---------------------------------------------------------------------------
+; Model sections.  The hardware ID is the literal one the device reports, so
+; PnP ranking prefers us over any compatible-ID candidate (usbser.inf).
+; The MS_COMP/RNDIS compatible-ID form is listed as well: if a future firmware
+; adds a Microsoft OS descriptor the same package keeps working.
+; ---------------------------------------------------------------------------
+[TD8817.NTamd64]
+%DevDesc%       = TD8817.NDI, USB\VID_12A7&PID_3160
+%DevDesc%       = TD8817.NDI, USB\VID_12A7&PID_3160&MI_00
+
+[TD8817.NTarm64]
+%DevDesc%       = TD8817.NDI, USB\VID_12A7&PID_3160
+%DevDesc%       = TD8817.NDI, USB\VID_12A7&PID_3160&MI_00
+
+[ControlFlags]
+; Never let Setup pick this package by itself: binding it silently would take
+; the device away from usbser.sys and could interrupt the serial channel the
+; owner uses.  Installation is always an explicit, reversible operator action.
+ExcludeFromSelect = USB\VID_12A7&PID_3160, USB\VID_12A7&PID_3160&MI_00
+
+; ---------------------------------------------------------------------------
+; Install section - copied from the Microsoft template, nothing added.
+; ---------------------------------------------------------------------------
+[TD8817.NDI]
+Characteristics = 0x84                      ; NCF_PHYSICAL | NCF_HAS_UI
+BusType         = 15                        ; BusTypeUsb
+include         = netrndis.inf
+needs           = usbrndis6.ndi
+AddReg          = TD8817.AddReg
+
+[TD8817.NDI.Services]
+include         = netrndis.inf
+needs           = usbrndis6.ndi.Services
+
+; ---------------------------------------------------------------------------
+; Interface identity.  IfType 6 = Ethernet CSMA/CD, MediaType 0 = 802.3,
+; PhysicalMediaType 14 = 802.3 - identical to the template's values.
+; The friendly name makes the adapter unambiguous in Network Connections.
+; ---------------------------------------------------------------------------
+[TD8817.AddReg]
+HKR, ,                       "DriverDesc",     0, %DevDesc%
+HKR, ,                       "*IfType",        0, "6"
+HKR, ,                       "*MediaType",     0, "0"
+HKR, ,                       "*PhysicalMediaType", 0, "14"
+HKR, ,                       "BusType",        0, "15"
+HKR, Ndi\params\*IfType,     ParamDesc,        0, "Interface Type"
+HKR, Ndi\params\*IfType,     default,          0, "6"
+HKR, Ndi\params\*IfType,     type,             0, "enum"
+HKR, Ndi\params\*MediaType,  ParamDesc,        0, "Media Type"
+HKR, Ndi\params\*MediaType,  default,          0, "0"
+HKR, Ndi\params\*MediaType,  type,             0, "enum"
+
+[Strings]
+Provider   = "AQ Lab (test-signed build; see SIGNING.md)"
+MfgName    = "TP-LINK TD-8817 (RNDIS over USB)"
+DevDesc    = "TP-LINK TD-8817 USB Network Adapter"

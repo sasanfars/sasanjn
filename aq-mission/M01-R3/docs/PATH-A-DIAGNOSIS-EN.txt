@@ -1,0 +1,148 @@
+==========================================================
+  AQ-INFRA-USB-DRIVER-M01-R3  ·  Path A diagnosis (English)
+  Why every previous "install RNDIS by hand" attempt failed,
+  and the ONE technical difference that changes the result.
+  Read with: REPORT-FA.md §3 (Persian version)
+==========================================================
+
+0. THE QUESTION
+---------------
+The owner already tried, on the live Win10 19045 x64 workstation:
+  (a) pointing Device Manager at the vendor's own .INF files;
+  (b) "Update driver -> Browse -> Let me pick from a list" and choosing
+      "Microsoft / Remote NDIS Compatible Device" while the device sat under
+      "Ports (COM & LPT)" as "USB Serial Device (COM7)".
+
+Both failed. A previous conclusion was "the vendor package is broken and the
+in-box driver cannot be selected either, therefore USB networking is
+impossible." That conclusion is WRONG, and this document shows exactly why,
+with the arithmetic of INF matching.
+
+1. HOW WINDOWS ACTUALLY PICKS A DRIVER  (PnP ranking, simplified but exact in
+   the parts that matter here)
+--------------------------------------------------------------------
+When the modem enumerates, Windows builds an ordered list of *device IDs*:
+
+    Hardware IDs   USB\VID_12A7&PID_3160&REV_0000
+                   USB\VID_12A7&PID_3160
+    Compatible IDs USB\Class_02&SubClass_02&Prot_FF
+                   USB\Class_02&SubClass_02
+                   USB\Class_02
+
+                                  (from evidence/src/usb-descriptors.json:
+                                   device 12 01 00 02 02 00 00 40 a7 12 60 31
+                                   interface 0 = 02/02/FF)
+
+An INF contributes a driver only for the IDs its [Manufacturer] models list
+literally. Ranking (best first):
+    device\vid_..&pid_..   >   device\class_..   >   compatible\class_..
+and only then by DriverVer date / rank. A *signed* package whose INF does not
+list one of those strings is simply not a candidate — it never even gets to the
+signature check.
+
+2. WHY THE TP-LINK PACKAGE CANNOT WIN
+-------------------------------------
+   R2 finding (unchanged, re-verified): the INF that is inside Setup.exe no
+   longer matches the INF that the WHQL catalog hashes.
+       32-bit catalog tag  FB06196D...  vs  INF SHA-1 34F3E082...
+       64-bit catalog tag  DD789E55...  vs  INF SHA-1 5F96725E...
+       XP     catalog tag  B84B399BD.. vs  INF SHA-1 41E1D1B6...
+   The catalog is genuinely Microsoft-signed (WHCP PCA, 2009-11-25); the file
+   it covers is not the file in the box. Windows therefore rejects the package
+   before PnP matching (0x800B0100 / "hash for the file is not present").
+   => No amount of Device-Manager clicking can install THAT package.
+
+3. WHY "PICK FROM A LIST" ALSO FAILED  — the part that is usually missed
+-----------------------------------------------------------------------
+   The manual list shows only drivers that are *already in the driver store and
+   already bound to that device class*. Two independent reasons kill it here:
+
+   (i)  The list is filtered by the device's class. The device is currently
+        bound to usbser.inf as a Ports (COM & LPT) device. The RNDIS entries
+        live under class Net {4d36e972-...}. Choosing "Show all devices" makes
+        the wizard offer *Net* INFs, but then it refuses because the selected
+        INF has no model matching any of the device's IDs (see §1) — the error
+        is the generic "the best driver software for your device is already
+        installed" or "Windows found driver software but encountered an error".
+
+   (ii) netrndis.inf / rndiscmp.inf (in-box) list ONLY these models:
+            USB\MS_COMP_RNDIS&MS_SUBCOMP_5162001     (Microsoft OS descriptor)
+            USB\Class_EF&SubClass_04&Prot_01         (CDC-NCM/RNDIS "IAD" form)
+        Neither matches USB\Class_02&SubClass_02&Prot_00/FF directly, and the
+        device does NOT expose the Microsoft OS descriptor string (0xEE) that
+        would synthesise MS_COMP_RNDIS — R2's descriptor dump has no OS-string
+        request in the device's bcdUSB 2.00 config and no vendor-specific
+        descendant; more importantly the firmware pre-dates the MS OS
+        descriptor convention (2009 build, CDC 1.10 header only).
+        Result: no compatible-ID match, no driver.
+
+   That is why "Microsoft -> Remote NDIS Compatible Device" appeared to be the
+   right answer and did nothing.
+
+4. THE ONE DIFFERENCE THAT MAKES IT WORK  (the whole point of R3)
+-----------------------------------------------------------------
+   Instead of *selecting* a driver, we *publish a tiny INF that names this exact
+   hardware ID and borrows Microsoft's in-box RNDIS implementation*:
+
+        [Manufacturer]
+        %Mfg% = TD8817, NTamd64
+        [TD8817.NTamd64]
+        %Dev% = TD8817.NDI, USB\VID_12A7&PID_3160
+
+        [TD8817.NDI]
+        include = netrndis.inf          ; Microsoft's own file
+        needs   = usbrndis6.ndi         ; Microsoft's own install section
+        ...
+        [TD8817.NDI.Services]
+        include = netrndis.inf
+        needs   = usbrndis6.ndi.Services
+
+   Consequences, all of them good:
+     * The binary that actually runs is %SystemRoot%\System32\drivers\
+       usb80236.sys — Microsoft-signed, already on the machine, version
+       10.0.19041.4291 per the owner's own probe. We ship NO .sys at all.
+     * The INF's own Hash/Signature still has to be acceptable to Windows —
+       but the *driver* is not ours, so the security argument is about a
+       3-kilobyte text file, not about a kernel binary we wrote.
+     * The model line contains the literal hardware ID, so PnP ranking puts it
+       at the top: device\vid_..&pid_.. beats every compatible-ID candidate.
+     * The device keeps its usbser/COM binding untouched until the operator
+       explicitly switches it, so Ethernet and the existing COM7 keep working.
+
+   This is exactly the architecture TP-Link themselves used (`Include =
+   netrndis.inf`, `Needs = Usb_Rndis.ndi`, no CopyFiles, no .sys in the payload).
+   The vendor did not ship a driver; they shipped an INF. Their INF is broken;
+   ours is not.
+
+5. WHAT STILL STANDS BETWEEN "IMPLEMENTATION" AND "OPERATIONAL"
+---------------------------------------------------------------
+   Installing an INF whose catalog does not validate on the target machine
+   requires one of:
+     (E1) a Microsoft attestation/WHQL signature for our INF  -> costs money,
+          excluded by the mission's zero-budget rule;
+     (E2) an ephemeral self-signed catalog in an ISOLATED test VM with
+          "Disable driver signature enforcement" chosen from the boot menu for
+          one session — explicit, visible, reversible, and NOT the owner's
+          production workstation;
+     (E3) user mode entirely: keep usbser.sys as the only driver and do RNDIS
+          in a normal Win32 process over the COM port (Path C/D — this is what
+          src/ implements and what the 34 automated checks exercise).
+
+   The report recommends (E3) as the primary route and documents (E2) as the
+   only way to satisfy "installable package", never as something to do on the
+   live workstation.
+
+6. FALSIFIABLE PREDICTION FOR THE NEXT PHYSICAL SESSION
+-------------------------------------------------------
+   With the modem plugged in as COM7, run:
+       python -m rndis --probe --port COM7 --out probe-COM7.json
+   * If the firmware implements RNDIS: probe-COM7.json shows
+     "verdict": "RNDIS_CONFIRMED" with a 6-byte MAC, 1514 frame size and
+     link_speed — and Path A/B become physically meaningful.
+   * If the device is silent / non-RNDIS: the probe times out and reports
+     NOT_RNDIS. Then the USB port only carries a serial command channel and no
+     driver — ours, Microsoft's or TP-Link's — can create a NIC from it.
+     That result is just as valuable: it closes the last open question of R2
+     without changing anything on the owner's machine.
+   Nothing in this procedure writes to the device, changes drivers, or needs
+   elevation.

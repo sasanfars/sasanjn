@@ -1,0 +1,197 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R3",
+  "generated": "2026-12-11T00:00:00Z",
+  "verdict": {
+    "label": "IMPLEMENTATION READY / CONDITIONAL GO",
+    "operational_pass": false,
+    "reason_operational": "no physical hardware available to Arena; decisive firmware behaviour unverified",
+    "reason_implementation": "34/34 automated checks pass; INF lint-clean; build script reproducible"
+  },
+  "selftest": {
+    "total_executed": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 1,
+    "checks": [
+      {
+        "name": "INITIALIZE_MSG encodes to 24 bytes, little-endian, spec field order",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "QUERY_MSG data offset is header+payload rounded to 4 bytes",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "QUERY_MSG with a buffer places it at the declared offset",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "PACKET_MSG header is 48 bytes and payload offset honours alignment 4",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "PACKET_MSG alignment 3 pads the payload offset to a multiple of 8",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "split_transfers never exceeds the negotiated MaxTransferSize",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "parse_message returns None on a partial message (no false negatives)",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "parse_message rejects an implausible length instead of looping forever",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "status_name never invents a name for an unknown code",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "handshake + OID sweep against the simulator yields a complete fact set",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "an unsupported OID is reported as an error, not as data",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "SET OID packet filter is accepted and reaches the device verbatim",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a device that never answers raises Timeout (bounded, no hang)",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a garbage reply is rejected, not accepted as a handshake",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "keepalive from the device is acknowledged automatically",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "RESET is honoured and clears the session state",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a 1500-byte frame round-trips byte-identically (SHA-256 match)",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "an oversize payload is split across transfers, never rejected",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "device -> host frames are parsed and forwarded in order",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a PACKET_MSG whose length field lies past the message is rejected",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a truncated message is treated as incomplete, never as a short frame",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "pipelined messages are not lost between calls (stream reassembly)",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "link-down indication is surfaced as an event, not dropped",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "bridge moves frames both directions and keeps matching hashes",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "bridge drops runt frames instead of pushing them at the modem",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "bridge survives a transport that dies mid-run",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "02/02/FF interface is classified as RNDIS and NOT as CDC-ECM",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a configuration without an Ethernet functional descriptor is not ECM",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "Ethernet functional descriptor parses to int/bcd fields",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "ARP request built by the test helper is a valid 802.3 frame",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "ICMP echo request has both IP and ICMP checksums that verify to zero",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "pcap parser survives an empty/minimal file instead of crashing",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "pcap parser finds an RNDIS INITIALIZE inside a synthetic USBPcap frame",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "capture availability check fails closed with an instruction, not a crash",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "real-hardware capture replay (needs evidence/capture.json from the owner's PC)",
+        "status": "skipped",
+        "detail": "not produced yet -> hardware behaviour remains UNVERIFIED"
+      }
+    ]
+  },
+  "decisive_unknown": "does TD-8817 firmware answer REMOTE_NDIS_INITIALIZE_MSG?",
+  "next_action": "python -m rndis --probe --port COM7 --out probe.json (read-only, no elevation)",
+  "file_count": 24,
+  "prior_mission": "aq-mission/M01-R2 (commit 791d69e) \u2014 unchanged"
+}
