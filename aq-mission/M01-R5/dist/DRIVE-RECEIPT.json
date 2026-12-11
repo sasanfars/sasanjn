@@ -1,0 +1,28 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R5",
+  "uploaded": "2026-12-11",
+  "folder_id": "1Qux38soCwZLmBZQZy6tQ1EXXQlnhp3n6",
+  "artifact": {
+    "name": "AQ-INFRA-USB-DRIVER-M01-R5-20261211.zip",
+    "drive_id": "1Q_GM8JBPC1iumwSXD2e44VLuDbzA07Ya",
+    "size": 145059,
+    "sha256_local": "39ed23d7073bffee447f90aab1788da171b9a80478c7a4b76e7d65f54f7047b2",
+    "sha256_drive_reported": "39ed23d7073bffee447f90aab1788da171b9a80478c7a4b76e7d65f54f7047b2",
+    "sha256_readback_after_download": "39ed23d7073bffee447f90aab1788da171b9a80478c7a4b76e7d65f54f7047b2",
+    "sha256_match": true,
+    "md5": "ca0c03fe7f7b0047f6902123a9c90083",
+    "direct_url": "https://drive.google.com/file/d/1Q_GM8JBPC1iumwSXD2e44VLuDbzA07Ya/view",
+    "entries": 55,
+    "extracted_selftest": "91/91 executed, 1 skipped"
+  },
+  "sidecar_sha256": {
+    "name": "AQ-INFRA-USB-DRIVER-M01-R5-20261211.zip.sha256",
+    "drive_id": "1eCd35DQKSICvjSKgdwRS_7pUZs5bweK6"
+  },
+  "report": {
+    "name": "AQ-INFRA-USB-DRIVER-M01-R5-REPORT-FA.md",
+    "drive_id": "19k5N_bQws1p6XJ5IKUn7jLgoQa0Qg5_Q"
+  },
+  "commit": "1b3b5b9",
+  "previous_package_still_available": "1G7XNEdAi33R8vXg-mGVotegbcIAkgs-U"
+}
