@@ -1,0 +1,10 @@
+B-01  collect-state.ps1 را در PowerShell Administrator اجرا کنید و device-state.json را نگه دارید.
+B-02  Checkpoint-Computer -Description "BeforeRndisBind" -RestorePointType MODIFY_SETTINGS
+B-03  Device Manager -> USB Serial Device (COM7) -> Update driver
+B-04  Browse my computer for drivers -> Let me pick from a list of available drivers
+B-05  دستهٔ Network adapters را انتخاب کنید.
+B-06  تیک Show compatible hardware را بردارید.
+B-07  Manufacturer = Microsoft ; Model = Remote NDIS Compatible Device -> Next -> Yes
+B-08  اگر شکست خورد، از B-03 تکرار کنید و این بار Remote NDIS based Internet Sharing Device را بزنید.
+B-09  ری‌استارت، سپس verify.ps1
+B-10  در صورت شکست: rollback.ps1 (یا Driver -> Roll Back Driver). هیچ ابزار bypass امضا استفاده نکنید.

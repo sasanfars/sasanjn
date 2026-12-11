@@ -1,0 +1,48 @@
+
+[Version]
+Signature           = "$Windows NT$"
+Class               = Net
+ClassGUID           = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider            = TP-LINK Technologies Corporation
+DriverVer           = 07/14/2009,6.1.7600.16385
+CatalogFile         = TC3160.cat
+
+[Manufacturer]
+TP-LINK Corp.          = TP-LINK ADSL USB Router,NT
+
+[TP-LINK ADSL USB Router.NT]
+TP-LINK ADSL USB Router	= RNDIS, USB\VID_12A7&PID_3160
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+
+
+; Windows Window 7 32bits specific sections -------------------------------
+
+[RNDIS.NT]
+Characteristics = 0x84   ; NCF_PHYSICAL + NCF_HAS_UI
+BusType         = 15
+DriverVer       = 07/14/2009,6.1.7600.16385
+include         = netrndis.inf
+needs           = Usb_Rndis.ndi
+
+; no copyfiles - the files are already in place
+
+[RNDIS.NT.Services]
+include     = netrndis.inf
+needs       = Usb_Rndis.ndi.Services
+
+
+; -------------------------------
+
+;[SourceDisksNames]
+;1=%SourceDisk%,,1
+
+
+[Strings]
+ServiceDisplayName      = "USB Remote NDIS Network Device Driver"
+NetworkAddress          = "Network Address"
+TRENDCHIP		= "TP-LINK Corporation"
+TRENDCHIPDevice		= "TP-LINK USB Remote NDIS Network Device"
+SourceDisk		= "TP-LINK USB Network Driver Install Disk"	

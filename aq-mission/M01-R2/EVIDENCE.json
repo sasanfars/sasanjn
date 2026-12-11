@@ -1,0 +1,177 @@
+{
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R2",
+  "archives": [
+    {
+      "file": "TD-8817_V7_USB_Driver.zip",
+      "size": 3525209,
+      "sha256": "a8bb6a5fb1d18adc1da38e34d8e57b02b117f512dc6a46306581e1be4873f4d3"
+    },
+    {
+      "file": "Vista_WIN7_32_64bit/Setup.exe",
+      "size": 2580564,
+      "sha256": "d7b6d54a354bc026e487e8ee2f740e6e7656e07d0b81d76fe31fe41f8a3577ad"
+    },
+    {
+      "file": "Win2k_XP_32bit/Setup.exe",
+      "size": 2536888,
+      "sha256": "27f5950a41257fb3db3bc0ea4640228e020abf51d9389dc763907da30625628d"
+    },
+    {
+      "file": "AQ-INFRA-USB-DRIVER-M01-EVIDENCE.zip",
+      "size": 63549,
+      "sha256": "eb5d925767c6c5ddf6f7e3bc35b9687334ef36969968619b3ac3af8cb1ba7f57"
+    }
+  ],
+  "extraction": {
+    "method": "independent ISc( v5/v14 reader, tools/aq/is_extract.py; layout cross-checked against twogood/unshield",
+    "vista_win7": {
+      "entries": 33,
+      "files_with_content": 22,
+      "md5_verified": "all"
+    },
+    "win2k_xp": {
+      "entries": 38,
+      "files_with_content": 25,
+      "md5_verified": "all"
+    }
+  },
+  "catalogs": [
+    {
+      "file": "vista-win7/tc3160.x86.cat",
+      "os_attr": "2:6.1",
+      "signed_members": [
+        {
+          "tag": "FB06196DCF696E2A7A2356CEAA98337308F0F5C4",
+          "file": "rndis_usb.inf"
+        }
+      ],
+      "hwid_in_catalog": "usb\\vid_12a7&pid_3160",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "file": "vista-win7/tc3160.x64.cat",
+      "os_attr": "2:6.1",
+      "signed_members": [
+        {
+          "tag": "DD789E552106F9AB719FB878E41A1A10C7951C2F",
+          "file": "rndis_usb.inf"
+        }
+      ],
+      "hwid_in_catalog": "usb\\vid_12a7&pid_3160",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "file": "win2k-xp/tc3160.cat",
+      "os_attr": "2:5.1",
+      "signed_members": [
+        {
+          "tag": "028FC210F1800FEAF6992FB1FE08D51DEBA66FF3",
+          "file": "usb8023k.sys"
+        },
+        {
+          "tag": "84B399BD24EF155DD736D93CBCC2169DC1AB217C",
+          "file": "rndis_usb.inf"
+        },
+        {
+          "tag": "9256A7E36CE51530A235D71602BF3B6E305EA6B0",
+          "file": "rndismpk.sys"
+        }
+      ],
+      "hwid_in_catalog": "USB\\VID_12A7&PID_3160",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher"
+    }
+  ],
+  "membership": [
+    {
+      "package": "vista-win7 x86",
+      "file": "RNDIS_USB.x86.inf",
+      "sha1": "34F3E0824EAC5B4131EF42922798EA5A748920C8",
+      "catalog_tag": "FB06196DCF696E2A7A2356CEAA98337308F0F5C4",
+      "match": false
+    },
+    {
+      "package": "vista-win7 x64",
+      "file": "RNDIS_USB.x64.inf",
+      "sha1": "5F96725ECC6864122FF92DD93F560B2E694BC4E9",
+      "catalog_tag": "DD789E552106F9AB719FB878E41A1A10C7951C2F",
+      "match": false
+    },
+    {
+      "package": "win2k-xp",
+      "file": "RNDIS_USB.inf",
+      "sha1": "41E1D1B6B3BEC85A01ABE28A9F7925A45014FA44",
+      "catalog_tag": "84B399BD24EF155DD736D93CBCC2169DC1AB217C",
+      "match": false
+    },
+    {
+      "package": "win2k-xp",
+      "file": "usb8023k.sys",
+      "sha1": "5F68240DD8F7758D3285D628470EE706C55E7553",
+      "catalog_tag": "028FC210F1800FEAF6992FB1FE08D51DEBA66FF3",
+      "match": false
+    }
+  ],
+  "hypotheses_tested": {
+    "extraction_corruption": "REJECTED - every stored MD5 reproduced",
+    "line_ending_whitespace_bom_variants": "REJECTED - 9 rewrites, no tag hit",
+    "cross_catalog_member_match": "REJECTED - 3 catalogs x 4 INFs, no hit",
+    "inf_replaced_after_signing": "CONFIRMED - only hypothesis consistent with all evidence"
+  },
+  "files": [
+    {
+      "path": "vista-win7/RNDIS_USB.x86.inf",
+      "size": 1262,
+      "sha1": "34F3E0824EAC5B4131EF42922798EA5A748920C8",
+      "sha256": "adec08128b3932b54decad6eda8db034a2505e2d1e3a5dc02e3160dc40d2b4dc"
+    },
+    {
+      "path": "vista-win7/RNDIS_USB.x64.inf",
+      "size": 1275,
+      "sha1": "5F96725ECC6864122FF92DD93F560B2E694BC4E9",
+      "sha256": "6236b8d6c4d7fedfb6e77afa5be00d19f4a2e3e431598ad588e0f9b524e5b155"
+    },
+    {
+      "path": "vista-win7/tc3160.x86.cat",
+      "size": 6993,
+      "sha1": "344EA2DBED9A64FB664F29040005E84A08FF4DA3",
+      "sha256": "b33f732bf95d85263f9250d32f3f3e5f6f2eb5a965d8a9d86d2882bb2b0e15a2"
+    },
+    {
+      "path": "vista-win7/tc3160.x64.cat",
+      "size": 6993,
+      "sha1": "8378266AC577799F9C0E12E2AF33EF7F6F7542C6",
+      "sha256": "79a08b8bd82e1e3285901d4d85e20f7e2dca9c6adcbec2934040ccae52bba5a9"
+    },
+    {
+      "path": "win2k-xp/RNDIS_USB.inf",
+      "size": 5911,
+      "sha1": "41E1D1B6B3BEC85A01ABE28A9F7925A45014FA44",
+      "sha256": "3080bca2c36693a5b770bfc86e3cc134e25c3810a11a307d40b464da41d6e11f"
+    },
+    {
+      "path": "win2k-xp/tc3160.cat",
+      "size": 8233,
+      "sha1": "152CB1973484F2B5AC99586BAFB9760C8DF45C1F",
+      "sha256": "64592b5483ab8ae02d7ddf1c2f612b9ce559193399f6215c96dc171c8d09fd7e"
+    },
+    {
+      "path": "win2k-xp/usb8023k.sys",
+      "size": 11136,
+      "sha1": "5F68240DD8F7758D3285D628470EE706C55E7553",
+      "sha256": "61294056c55712044ec90a20bacc8e2e79920236e82f340f998adb3d02e00067"
+    },
+    {
+      "path": "win2k-xp/rndismpk.sys",
+      "size": 27264,
+      "sha1": "B3DCE8E0DBEEEAC35C859D45103959AA0D36E818",
+      "sha256": "323b8995437a71c39ebbfe98452b143626eb58d1b824a461945c7fd699fe75ca"
+    },
+    {
+      "path": "win2k-xp/tcusbdrv.dll",
+      "size": 5120,
+      "sha1": "F2109A1BA4D50203E6D040398987923BA70B4A5A",
+      "sha256": "f1909960890510aa8a3da11ab92b694448d10d9ab1fe652e043ed1a8baaacc9e"
+    }
+  ],
+  "verdict": "NO-GO for signature-preserving recovery; no legitimate signed reconstruct possible at zero cost"
+}
