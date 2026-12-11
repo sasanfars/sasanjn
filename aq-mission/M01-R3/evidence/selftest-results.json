@@ -1,6 +1,6 @@
 {
-  "total_executed": 34,
-  "passed": 34,
+  "total_executed": 48,
+  "passed": 48,
   "failed": 0,
   "skipped": 1,
   "checks": [
@@ -171,6 +171,76 @@
     },
     {
       "name": "capture availability check fails closed with an instruction, not a crash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "INITIALIZE_MSG is mapped to the CONTROL channel, PACKET_MSG to DATA",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "COM port capability does NOT include the control channel",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "only UsbDk-class transports are allowed to return a firmware verdict",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "a silent COM probe classifies as TRANSPORT_UNSUPPORTED, never NOT_RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "no COM-port outcome can ever prove the firmware lacks RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "control channel: valid INITIALIZE_CMPLT -> CONFIRMED_RNDIS",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "control channel: silence -> TIMEOUT, not PROTOCOL_INCOMPATIBLE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "control channel: unparseable bytes -> INCONCLUSIVE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "control channel: well-formed but wrong RNDIS reply -> INCONCLUSIVE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "control channel: non-RNDIS answer on a working channel -> PROTOCOL_INCOMPATIBLE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "UsbDk backend refuses to run when the DLL is absent, with a clear reason",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "ControlTransport polls the interrupt endpoint before GET_ENCAPSULATED_RESPONSE",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "a spec-defined 0x00 single-byte response is normalised to 'no data'",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "environment enumeration never reports an uninstalled transport as available",
       "status": "pass",
       "detail": ""
     },

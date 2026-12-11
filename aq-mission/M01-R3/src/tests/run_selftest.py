@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parent
 sys.path.insert(0, str(SRC))
 
-from rndis import cdc, protocol as P, tap                      # noqa: E402
+from rndis import cdc, channels, protocol as P, tap           # noqa: E402
 from rndis.bridge import Bridge, MemoryTap                     # noqa: E402
 from rndis.session import RndisSession                         # noqa: E402
 from rndis.simulator import SimulatedDevice                    # noqa: E402
@@ -457,6 +457,144 @@ def _():
     from rndis import npcap
     ok, msg = npcap.available()
     assert isinstance(ok, bool) and msg
+
+
+# --------------------------------------------------------------------------- #
+# 6c. Channel model and the four-way verdict taxonomy
+# --------------------------------------------------------------------------- #
+@check("INITIALIZE_MSG is mapped to the CONTROL channel, PACKET_MSG to DATA")
+def _():
+    assert channels.CHANNEL_OF_MESSAGE["INITIALIZE_MSG"] is channels.Channel.CONTROL
+    assert channels.CHANNEL_OF_MESSAGE["QUERY_MSG"] is channels.Channel.CONTROL
+    assert channels.CHANNEL_OF_MESSAGE["PACKET_MSG"] is channels.Channel.DATA
+
+
+@check("COM port capability does NOT include the control channel")
+def _():
+    com = channels.CAP_BY_NAME["com-port (usbser.sys)"]
+    assert channels.Channel.CONTROL not in com.channels
+    assert com.can_confirm_rndis is False, \
+        "a transport that cannot reach EP0 must never claim a firmware verdict"
+
+
+@check("only UsbDk-class transports are allowed to return a firmware verdict")
+def _():
+    for cap in channels.CAPABILITIES:
+        if cap.can_confirm_rndis:
+            assert channels.Channel.CONTROL in cap.channels, \
+                f"{cap.name} claims a verdict without control-channel access"
+
+
+@check("a silent COM probe classifies as TRANSPORT_UNSUPPORTED, never NOT_RNDIS")
+def _():
+    from rndis import diag
+    out = diag.classify_com_probe(wrote=24, received=b"", timed_out=True)
+    assert out.label == "TRANSPORT_UNSUPPORTED", out.label
+    assert out.proves_firmware_lacks_rndis is False
+    assert "EP0" in out.detail
+
+
+@check("no COM-port outcome can ever prove the firmware lacks RNDIS")
+def _():
+    from rndis import diag
+    for received in (b"", b"\x01\x00", b"\xff" * 32):
+        for timed_out in (True, False):
+            out = diag.classify_com_probe(3, received, timed_out)
+            assert out.proves_firmware_lacks_rndis is False, (received, timed_out)
+
+
+@check("control channel: valid INITIALIZE_CMPLT -> CONFIRMED_RNDIS")
+def _():
+    import struct
+    from rndis import diag
+    reply = (struct.pack("<III", P.INITIALIZE_CMPLT, 52, 1)
+             + struct.pack("<I", 0) + struct.pack("<II", 1, 0)
+             + struct.pack("<I", 0) + struct.pack("<I", 0) + struct.pack("<I", 1)
+             + struct.pack("<I", 0x4000) + struct.pack("<I", 2)
+             + struct.pack("<II", 0x1C, 4))
+    out = diag.classify_control_exchange(P.encode_initialize(1), reply, "usbdk")
+    assert out.label == "CONFIRMED_RNDIS", out.label
+    assert out.evidence["initialize"]["medium"] == 0
+
+
+@check("control channel: silence -> TIMEOUT, not PROTOCOL_INCOMPATIBLE")
+def _():
+    from rndis import diag
+    out = diag.classify_control_exchange(P.encode_initialize(1), b"", "usbdk")
+    assert out.label == "TIMEOUT"
+    assert out.proves_firmware_lacks_rndis is False
+
+
+@check("control channel: unparseable bytes -> INCONCLUSIVE")
+def _():
+    from rndis import diag
+    out = diag.classify_control_exchange(P.encode_initialize(1), b"\xde\xad\xbe\xef" * 4,
+                                         "usbdk")
+    assert out.label == "INCONCLUSIVE"
+
+
+@check("control channel: well-formed but wrong RNDIS reply -> INCONCLUSIVE")
+def _():
+    from rndis import diag
+    out = diag.classify_control_exchange(P.encode_initialize(1), P.encode_halt(9), "usbdk")
+    assert out.label == "INCONCLUSIVE", out.label
+    assert "HALT" in out.detail
+
+
+@check("control channel: non-RNDIS answer on a working channel -> PROTOCOL_INCOMPATIBLE")
+def _():
+    from rndis import diag
+    # a well-formed message type outside the RNDIS set
+    import struct
+    blob = struct.pack("<III", 0x99, 12, 1)
+    out = diag.classify_control_exchange(P.encode_initialize(1), blob, "usbdk")
+    assert out.label == "PROTOCOL_INCOMPATIBLE", out.label
+    assert out.proves_firmware_lacks_rndis is True
+
+
+@check("UsbDk backend refuses to run when the DLL is absent, with a clear reason")
+def _():
+    from rndis.control import ControlUnavailable, UsbDkBackend
+    import sys
+    if sys.platform == "win32":
+        return          # on Windows the message differs; covered by --env
+    try:
+        UsbDkBackend()
+    except ControlUnavailable as exc:
+        assert "Windows" in str(exc)
+        return
+    raise AssertionError("expected ControlUnavailable off Windows")
+
+
+@check("ControlTransport polls the interrupt endpoint before GET_ENCAPSULATED_RESPONSE")
+def _():
+    import struct
+    from rndis.control import MockControlBackend, ControlTransport
+    reply = P.encode_halt(7)
+    b = MockControlBackend(reply=reply, notify=True)
+    tr = ControlTransport(b)
+    tr.write(P.encode_initialize(1))
+    got = tr.read(4096, 300)
+    assert got == reply, got.hex()
+    assert b.sent and len(b.sent[0]) == 24
+
+
+@check("a spec-defined 0x00 single-byte response is normalised to 'no data'")
+def _():
+    from rndis.control import MockControlBackend, ControlTransport
+    b = MockControlBackend(notify=True, reply_one_byte_zero=True)
+    tr = ControlTransport(b)
+    tr.write(P.encode_initialize(1))
+    assert tr.read(4096, 200) == b""
+
+
+@check("environment enumeration never reports an uninstalled transport as available")
+def _():
+    from rndis import diag
+    env = diag.enumerate_environment()
+    usbdk = env["transports"]["usbdk (Red Hat filter driver)"]
+    assert usbdk["available"] is False or "service key present" in usbdk["why"]
+    assert "capability_matrix" in env
 
 
 # --------------------------------------------------------------------------- #

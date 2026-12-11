@@ -274,9 +274,42 @@ class Bridge:
 
 
 def probe(port: str | None, args) -> int:
-    """Handshake + OID sweep.  Writes a JSON report; returns a process exit code."""
+    """Channel-aware diagnosis.
+
+    IMPORTANT: a COM-port probe reaches the RNDIS *data* channel only, and
+    INITIALIZE_MSG travels on the *control* channel. A silent COM probe is
+    therefore TRANSPORT_UNSUPPORTED, never "the device is not RNDIS". The only
+    route that can produce a firmware verdict is --control (UsbDk).
+    """
+    from . import channels, diag
     from .transport import open_serial
     from .session import RndisSession
+
+    report: dict = {
+        "port": port or "simulator",
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "channel_analysis": channels.describe(),
+    }
+
+    if args.control:
+        from .control import ControlUnavailable, UsbDkBackend, probe_control_channel
+        try:
+            backend = UsbDkBackend()
+            backend.capture()
+        except ControlUnavailable as exc:
+            report["outcome"] = {
+                "label": "TRANSPORT_UNSUPPORTED",
+                "status": "transport_unsupported",
+                "channel": "control",
+                "transport": "usbdk",
+                "detail": str(exc),
+                "proves_firmware_lacks_rndis": False,
+            }
+            _emit(report, args)
+            return 3
+        report["outcome"] = probe_control_channel(backend, timeout_ms=args.timeout)
+        _emit(report, args)
+        return 0 if report["outcome"]["label"] == "CONFIRMED_RNDIS" else 2
 
     if port:
         tr = open_serial(port, args.baud)
@@ -284,24 +317,40 @@ def probe(port: str | None, args) -> int:
         from .simulator import SimulatedDevice
         from .transport import MockTransport
         tr = MockTransport(SimulatedDevice())
+
     session = RndisSession(tr, timeout_ms=args.timeout, verbose=args.verbose)
-    report: dict = {"port": port or "simulator", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S")}
     try:
         init = session.initialize()
-        report["initialize"] = {"status": "ok", "major": init.major, "minor": init.minor,
-                                "medium": init.media_name,
-                                "max_transfer_size": init.max_transfer_size,
-                                "packet_alignment": init.packet_alignment}
+        report["outcome"] = {
+            "label": "CONFIRMED_RNDIS", "status": "confirmed", "channel": "data",
+            "transport": "com-port (usbser.sys)",
+            "detail": "handshake completed on the data channel (simulator or a "
+                      "device that answers bulk-only)",
+            "proves_firmware_lacks_rndis": False,
+            "initialize": {"major": init.major, "minor": init.minor,
+                           "medium": init.medium,
+                           "max_transfer_size": init.max_transfer_size,
+                           "packet_alignment": init.packet_alignment},
+        }
+        report["facts"] = session.probe()
+        rc = 0
+    except P.Timeout as exc:
+        outcome = diag.classify_com_probe(len("".encode()), b"", True)
+        report["outcome"] = outcome.as_dict()
+        report["outcome"]["detail"] += f" (transport detail: {exc})"
+        rc = 3
     except Exception as exc:  # noqa: BLE001
-        report["initialize"] = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
-        report["verdict"] = "NOT_RNDIS"
-        _emit(report, args)
-        return 2
-    report["facts"] = session.probe()
-    report["verdict"] = "RNDIS_CONFIRMED"
+        report["outcome"] = {
+            "label": "INCONCLUSIVE", "status": "inconclusive", "channel": "data",
+            "transport": "com-port (usbser.sys)",
+            "detail": f"{type(exc).__name__}: {exc}",
+            "proves_firmware_lacks_rndis": False,
+        }
+        rc = 2
     session.halt()
+    report.setdefault("environment", diag.enumerate_environment())
     _emit(report, args)
-    return 0
+    return rc
 
 
 def _emit(report: dict, args) -> None:
@@ -321,13 +370,27 @@ def main(argv=None) -> int:
     ap.add_argument("--timeout", type=int, default=400, help="per-message timeout (ms)")
     ap.add_argument("--tap", default="tap0901", help="TAP-Windows component id")
     ap.add_argument("--tap-guid", default=None)
-    ap.add_argument("--probe", action="store_true", help="handshake + OID sweep only")
+    ap.add_argument("--probe", action="store_true",
+                    help="channel-aware diagnosis (never claims NOT_RNDIS)")
+    ap.add_argument("--control", action="store_true",
+                    help="use the CONTROL channel via UsbDk (the only way to "
+                         "settle the firmware question); requires UsbDk installed")
+    ap.add_argument("--env", action="store_true",
+                    help="report which transports exist on this machine")
     ap.add_argument("--out", help="write the JSON report here")
     ap.add_argument("--duration", type=int, default=0, help="run bridge for N seconds")
     ap.add_argument("--verbose", action="store_true", default=False)
     args = ap.parse_args(argv)
 
-    if args.probe:
+    if args.env:
+        from . import diag
+        env = diag.enumerate_environment()
+        print(json.dumps(env, indent=2, ensure_ascii=False))
+        if args.out:
+            Path(args.out).write_text(json.dumps(env, indent=2), encoding="utf-8")
+        return 0
+
+    if args.probe or args.control:
         return probe(args.port, args)
 
     from .transport import open_serial

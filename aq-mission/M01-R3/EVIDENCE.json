@@ -1,15 +1,25 @@
 {
-  "mission": "AQ-INFRA-USB-DRIVER-M01-R3",
-  "generated": "2026-12-11T00:00:00Z",
-  "verdict": {
-    "label": "IMPLEMENTATION READY / CONDITIONAL GO",
-    "operational_pass": false,
-    "reason_operational": "no physical hardware available to Arena; decisive firmware behaviour unverified",
-    "reason_implementation": "34/34 automated checks pass; INF lint-clean; build script reproducible"
+  "mission": "AQ-INFRA-USB-DRIVER-M01-R3-PREP",
+  "revision": "R3-PHYSICAL-PREP-1",
+  "generated": "2026-12-11",
+  "preserves_commit": "b15e613",
+  "correction": {
+    "defect": "previous --probe sent INITIALIZE_MSG (a CONTROL-channel message) over a COM port and labelled silence NOT_RNDIS",
+    "root_cause": "usbser.sys never exposes EP0 class requests or the interrupt IN notification endpoint to user mode",
+    "fix": [
+      "channels.py capability matrix",
+      "diag.py five-way taxonomy",
+      "control.py real control-channel backend",
+      "probe() now returns TRANSPORT_UNSUPPORTED"
+    ],
+    "guarded_by": [
+      "no COM-port outcome can ever prove the firmware lacks RNDIS",
+      "only UsbDk-class transports are allowed to return a firmware verdict"
+    ]
   },
   "selftest": {
-    "total_executed": 34,
-    "passed": 34,
+    "total_executed": 48,
+    "passed": 48,
     "failed": 0,
     "skipped": 1,
     "checks": [
@@ -184,14 +194,94 @@
         "detail": ""
       },
       {
+        "name": "INITIALIZE_MSG is mapped to the CONTROL channel, PACKET_MSG to DATA",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "COM port capability does NOT include the control channel",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "only UsbDk-class transports are allowed to return a firmware verdict",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a silent COM probe classifies as TRANSPORT_UNSUPPORTED, never NOT_RNDIS",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "no COM-port outcome can ever prove the firmware lacks RNDIS",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "control channel: valid INITIALIZE_CMPLT -> CONFIRMED_RNDIS",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "control channel: silence -> TIMEOUT, not PROTOCOL_INCOMPATIBLE",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "control channel: unparseable bytes -> INCONCLUSIVE",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "control channel: well-formed but wrong RNDIS reply -> INCONCLUSIVE",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "control channel: non-RNDIS answer on a working channel -> PROTOCOL_INCOMPATIBLE",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "UsbDk backend refuses to run when the DLL is absent, with a clear reason",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "ControlTransport polls the interrupt endpoint before GET_ENCAPSULATED_RESPONSE",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "a spec-defined 0x00 single-byte response is normalised to 'no data'",
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "environment enumeration never reports an uninstalled transport as available",
+        "status": "pass",
+        "detail": ""
+      },
+      {
         "name": "real-hardware capture replay (needs evidence/capture.json from the owner's PC)",
         "status": "skipped",
         "detail": "not produced yet -> hardware behaviour remains UNVERIFIED"
       }
     ]
   },
-  "decisive_unknown": "does TD-8817 firmware answer REMOTE_NDIS_INITIALIZE_MSG?",
-  "next_action": "python -m rndis --probe --port COM7 --out probe.json (read-only, no elevation)",
-  "file_count": 24,
-  "prior_mission": "aq-mission/M01-R2 (commit 791d69e) \u2014 unchanged"
+  "artifact": {
+    "artifact": "AQ-INFRA-USB-DRIVER-M01-R3-20261211.zip",
+    "sha256": "3d7c915b7caa317ca39d1c58ac4b63880e976ce96b232b9437ccfecbf9dd63ed",
+    "bytes": 91318,
+    "entries": 34,
+    "built": "2026-12-11T16:38:47+00:00",
+    "verified_after_write": true,
+    "archive_integrity": "ok",
+    "manifest_mismatches": []
+  },
+  "decisive_unknown": "firmware RNDIS support \u2014 requires the CONTROL channel (UsbDk) or a USBPcap capture",
+  "firmware_verdict_available": false,
+  "no_security_changes_made": true,
+  "file_count": 33
 }

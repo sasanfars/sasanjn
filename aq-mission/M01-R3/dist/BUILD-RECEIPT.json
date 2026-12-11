@@ -1,0 +1,10 @@
+{
+  "artifact": "AQ-INFRA-USB-DRIVER-M01-R3-20261211.zip",
+  "sha256": "3d7c915b7caa317ca39d1c58ac4b63880e976ce96b232b9437ccfecbf9dd63ed",
+  "bytes": 91318,
+  "entries": 34,
+  "built": "2026-12-11T16:38:47+00:00",
+  "verified_after_write": true,
+  "archive_integrity": "ok",
+  "manifest_mismatches": []
+}
