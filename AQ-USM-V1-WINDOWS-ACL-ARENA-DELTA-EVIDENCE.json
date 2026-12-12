@@ -1,0 +1,94 @@
+{
+  "mission": "AQ-USM-V1-WINDOWS-ACL-DELTA",
+  "scope": "delta-only Windows ACL correction and isolated ACL evidence",
+  "decision": "HOLD — SPECIFIC MISSING EVIDENCE",
+  "binding": {
+    "candidate_sha256": "92b06bb2ae65f923787c55e2e1db1599b523527b36ea2c2d05296b0db54886e4",
+    "change_set_sha256": "a1b05a9ce126bdab839ffadc6fae370a2b3fd3448b913a4db30c229882264b0a",
+    "delivery_sha256": "ad09284b09e0b2bafdd650930c6869817e2110621d2ead1296620dcdf8aab0e0",
+    "continuation_sha256": "129e11099f5891a3fc4ebd529e80d5686c4eb8738a4531f8d0983a70b20fa2ef",
+    "request_sha256": "ba39b9ec2dcb8dfb980a9fe1c5485768e4aa9e1bd73522b2e3a6f470a0e8c4e5",
+    "baseline_candidate_sha256": "7caaa7db49f1cc1cf02881a9a1bbcf0477e89d75bee557b6b3b72fc507a3591e",
+    "source_diff_sha256": "b96d905733e044d9368c7f2adbf539b981926047857ab1b8ca8567f1aa002e6b",
+    "manifest_sha256": "914dd136828839df01d568a5b943d7e1b9e1d5d9f795c2056bc57d6a816367ce",
+    "report_sha256": "7760480d3046f17d774afbb9096d186204bee885f57600e33c4755ddc8293cde"
+  },
+  "integrity": {
+    "zip_crc": "PASS",
+    "manifest_sidecar": "PASS",
+    "manifest_members_verified": 267,
+    "payload_files_verified": 49,
+    "payload_mismatches": 0,
+    "member_whitelist": "PASS",
+    "tree_files": 270,
+    "changed_vs_baseline": 7,
+    "source_files_changed": 2,
+    "added": 10,
+    "removed": 0,
+    "changed_source_files": [
+      "reviewer-authorization.ps1",
+      "authorization-journal.ps1"
+    ],
+    "lifecycle_core_usm_byte_identical": true,
+    "source_diff_reproduced_byte_exact": true,
+    "delivery_candidate_and_change_set_identical": true,
+    "continuation_manifest_verified": true
+  },
+  "checks": {
+    "windows_acl_continuation_pass": 26,
+    "windows_acl_continuation_total": 26,
+    "windows_effective_access_pass": 8,
+    "windows_effective_access_total": 8,
+    "security_pass": 89,
+    "security_total": 89,
+    "scheduler_pass": 24,
+    "scheduler_total": 24,
+    "migration_pass": 10,
+    "migration_total": 10,
+    "security_scheduler_migration_repeated_in_continuation": false,
+    "independent_execution_this_session": "hash/CRC/manifest/diff and static source review; no PowerShell/Windows execution"
+  },
+  "code_review": {
+    "generic_mapping": "Get-USMFileAccessMask maps GENERIC_ALL 0x1F01FF, GENERIC_WRITE 0x120116, GENERIC_READ 0x120089, GENERIC_EXECUTE 0x1200A0; no specific defect found",
+    "root_exemption": "Only AppendData bit 4 removed on volume-root ancestor; WRITE_DATA, DELETE, DELETE_CHILD, WRITE_DAC, WRITE_OWNER remain checked; no specific defect found",
+    "journal_acl": "Assert-USMJournalPath uses the generic mapping; no specific defect found",
+    "no_blocking_code_defect_found": true
+  },
+  "missing_evidence": [
+    {
+      "id": "ACL-ROOT-EVIDENCE-01",
+      "severity": "blocking for GO",
+      "description": "Actual tested volume root SDDL has (A;;LC;;;AU) and no Authenticated Users:(AD); test 1 passes without exercising the new root exemption. Test 13 root-like-create grants 0x4 on a non-root fixture and expects rejection, not root acceptance. No actual Windows test proves stock C:\\ with Authenticated Users:(AD) is accepted.",
+      "tested_root_sddl": "D:PAI(A;;LC;;;AU)(A;OICIIO;SDGXGWGR;;;AU)(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)",
+      "needed": "Temporary VHD/volume root with Authenticated Users:(AD) (and Users:(CI)(AD) variant), descendant path validation and install preflight from standard token; or test-only seam with same DACL."
+    },
+    {
+      "id": "ACL-DENY-EVIDENCE-02",
+      "severity": "secondary",
+      "description": "deny-and-allow fixture denies GENERIC_WRITE, which includes READ_CONTROL, so Get-Acl fails before allow inspection; fail-closed but does not prove unsafe Allow is rejected when Deny exists.",
+      "needed": "deny only FILE_WRITE_DATA plus Allow same right; readable descriptor; expect rejection."
+    },
+    {
+      "id": "ACL-VARIANT-EVIDENCE-03",
+      "severity": "secondary",
+      "description": "Tested root is hardened; stock desktop/Server variants with Users:(CI)(AD) or other inherited ACEs are not covered.",
+      "needed": "At least one stock desktop and one Server variant, or explicit supported-scope limitation."
+    }
+  ],
+  "preserved_prior_findings": [
+    "resource-based recovery and signed checkpoint",
+    "owner-signed completion attestation and fabricated-completion rejection",
+    "plan-bound migration readback",
+    "89/24/10 evidence preserved; not independently re-executed this session"
+  ],
+  "production_trust_accepted": false,
+  "production_install_task_activation_reboot": "NOT RUN",
+  "genuine_arena_signature_or_owner_approval_created": false,
+  "core_lock": "AQ-CORE-LOCK-001 ACTIVE",
+  "owner_actions": [
+    "Produce positive stock Windows volume-root ACL evidence for Authenticated Users:(AD) and a standard-token install preflight; or add a test-only seam with the same DACL.",
+    "Add readable deny+allow test with deny only on FILE_WRITE_DATA.",
+    "Keep candidate hash unchanged if only evidence is added; otherwise issue new hashes and new delta review.",
+    "Provide new evidence for independent Arena review; then owner approval and separate provisioning/install steps."
+  ]
+}
