@@ -1,0 +1,108 @@
+{
+  "mission": "AQ-USM-V1-ACL-EVIDENCE-FINAL",
+  "scope": {
+    "demonstrated": "Microsoft Windows 10 Pro build 19045; ACL patterns AU root 0x4, BU:(CI) 0x4, protected administrative descendants, deny/allow 0x2, inherited/inherit-only generic behavior",
+    "not_claimed": [
+      "Windows Server",
+      "Windows 11 or other builds",
+      "production trust provisioning",
+      "production effective ACL acceptance",
+      "Task activation or reboot"
+    ],
+    "explicitly_unsupported_patterns": [
+      "inherited CreateDirectories in non-root ancestor",
+      "effective GenericAll for non-administrative identity"
+    ]
+  },
+  "decision": "GO FOR CONTROLLED DEPLOYMENT",
+  "binding": {
+    "candidate_sha256": "92b06bb2ae65f923787c55e2e1db1599b523527b36ea2c2d05296b0db54886e4",
+    "change_set_sha256": "a1b05a9ce126bdab839ffadc6fae370a2b3fd3448b913a4db30c229882264b0a",
+    "evidence_sha256": "8e557700eae6ed025853d53ec883fd5d30c006c8d339a09623e618827fd4db58",
+    "request_sha256": "f374515a51174d1a0790734ad60487295fbd60e96090a5807893398178d5a1a7",
+    "previous_hold_report_sha256": "7760480d3046f17d774afbb9096d186204bee885f57600e33c4755ddc8293cde",
+    "source_diff_sha256": "b96d905733e044d9368c7f2adbf539b981926047857ab1b8ca8567f1aa002e6b",
+    "manifest_sha256": "914dd136828839df01d568a5b943d7e1b9e1d5d9f795c2056bc57d6a816367ce",
+    "final_audit_sha256": "a5bfe1064b55baec8b2571a49017d0ba3da105e4e12b4258ae4c31cccd4e7e87",
+    "results_sha256": "3f60c8d1a38f0ee573f48e22c076f632acfe0d76a9f293591cf279e7dac9263b",
+    "descriptors_sha256": "517756e20955e721274652e3d2eb54d378232b3e5e09bdf4f0bd85af94dc2452",
+    "standard_raw_sha256": "77572458518618329d77a0e07088e8bcde10413c3048e0f7789f0ca90eeb8b99",
+    "admin_raw_sha256": "a12eccacf574134d7a58e1ceb831b190b54c9ea35a562735b38eff9011577e6e",
+    "token_raw_sha256": "80c300c28724eaca8579e5e0f7471f967baa40a71a32a99f719af1bc2ff7a584",
+    "report_sha256": "44e89218718f9ab00554e3106e826e9e09899b15da8f88831ef3ae9f8ff80b37"
+  },
+  "integrity": {
+    "candidate_zip_sha256_confirmed": true,
+    "change_set_inside_zip_sha256_confirmed": true,
+    "candidate_rebuilt_or_modified": false,
+    "source_diff_files": [
+      "reviewer-authorization.ps1",
+      "authorization-journal.ps1"
+    ],
+    "source_diff_reproduced_byte_exact": true,
+    "manifest_members": 267,
+    "payloads_verified": 49,
+    "lifecycle_core_usm_byte_identical": true,
+    "evidence_manifest_entries": 22,
+    "evidence_sidecars_verified": 21,
+    "system_c_acl_unchanged": true,
+    "production_mutations": 0
+  },
+  "checks": {
+    "windows_primary_pass": 17,
+    "windows_primary_total": 17,
+    "additional_write_denials_pass": 2,
+    "additional_write_denials_total": 2,
+    "standard_token_execution": true,
+    "elevated": false,
+    "vhd_root_R_AU_mask_4": true,
+    "vhd_root_S_BU_CI_mask_4": true,
+    "root_target_rejected": true,
+    "protected_descendant_accepted": true,
+    "bootstrap_preflight_pass": true,
+    "deny_allow_descriptor_readable": true,
+    "inherited_generic_all_child_rejected": true,
+    "inherit_only_generic_all_parent_accepted": true,
+    "inherited_root_ad_child_rejected": true,
+    "verifier_sha256": "c54eaebc3e11f5373959a50f9d7c1b626385bf7b1bc5d16915dd91628483a6e9",
+    "bootstrap_sha256": "315ad187247f9cbafda36843eeac3cf03644b43eb87ddf2857fa9c7eefbe23c5",
+    "change_set_stage_sha256": "a1b05a9ce126bdab839ffadc6fae370a2b3fd3448b913a4db30c229882264b0a"
+  },
+  "closed_evidence_gaps": [
+    {
+      "id": "ACL-ROOT-EVIDENCE-01",
+      "status": "CLOSED",
+      "basis": "R: AU 0x4 and S: BU CI 0x4 VHD roots; protected descendants pass real verifier; root targets rejected; bootstrap read-only preflight passes from standard token."
+    },
+    {
+      "id": "ACL-DENY-EVIDENCE-02",
+      "status": "CLOSED",
+      "basis": "deny/allow only 0x2; Get-Acl readable; verifier rejects unsafe allow with exact error; direct write denied in both volumes."
+    },
+    {
+      "id": "ACL-VARIANT-EVIDENCE-03",
+      "status": "CLOSED WITH STATED SCOPE",
+      "basis": "AU root, BU CI root, inherited AD child rejected, inherited GenericAll child rejected, inherit-only GenericAll parent accepted; Windows 10 Pro 19045 only."
+    }
+  ],
+  "preserved_prior_findings": [
+    "resource-based recovery and signed checkpoint",
+    "owner-signed completion attestation and fabricated-completion rejection",
+    "plan-bound migration readback",
+    "89/24/10 evidence preserved from prior checkpoint; not re-executed in this campaign"
+  ],
+  "no_blocking_defect_found": true,
+  "production_trust_accepted": false,
+  "production_install_task_activation_reboot": "NOT RUN",
+  "genuine_arena_signature_or_owner_approval_created": false,
+  "core_lock": "AQ-CORE-LOCK-001 ACTIVE",
+  "remaining_owner_and_operator_steps": [
+    "Owner independently verifies this report/evidence, then signs aq-usm-owner-approval/3 Install approval with exact resources; no Arena signature.",
+    "Authorized administrator provisions trust-v1.json, reviewer-policy.json and authorization-journal.jsonl under C:\\Program Files\\Common Files\\Aquorimera\\USM with protected owner/DACL, append-only execution SID and no reparse.",
+    "Prove effective production ACL from standard token: read trust/policy and append journal allowed; write/delete/truncate/replace/change-ACL denied; record SDDL.",
+    "Run install.ps1 from candidate with signed approval, candidate package hash 92b06bb2... and review report; keep Task disabled and latches present; no activation or reboot.",
+    "Observe readback and record owner-signed aq-usm-completion/1 via complete-authorization.ps1 for Install; verify durable completed event.",
+    "Verify disabled Task, payload hashes and journal; ordinary startup remains read-only.",
+    "Separate EnableForNextLogon approval is required for activation and is not part of this decision."
+  ]
+}
