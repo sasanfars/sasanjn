@@ -9,7 +9,7 @@
 سه شکاف باقی‌مانده بسته شدند:
 
 - **ACL-ROOT-EVIDENCE-01:** دو volume ایزوله NTFS با ACE دقیق ریشهٔ `AU/0x4` و `BU/CI/0x4` ساخته شد؛ descendant محافظت‌شده با verifier واقعی و `bootstrap.ps1 -Mode Check` از توکن استاندارد PASS شد؛ خود ریشه به‌عنوان target رد شد.
-- **ACL-DENY-EVIDENCE-02:** چهار ترکیب فایل/پوشه با Deny/Allow فقط `0x2` روی دو volume بررسی شد؛ `Get-Acl` موفق شد و verifier دقیقاً `Trust path writable by non-administrative identity` داد. نوشتن واقعی فایل نیز از توکن استاندارد رد شد و READ_CONTROL مسدود نبود.
+- **ACL-DENY-EVIDENCE-02:** چهار ترکیب فایل/پوشه روی دو volume بررسی شد؛ Deny در همهٔ آن‌ها فقط `0x2` است و Allow شامل `0x2` است (پوشه‌ها دقیقاً `0x2`، فایل `0x1200AB` که `0x2` دارد). `Get-Acl` موفق شد و verifier دقیقاً `Trust path writable by non-administrative identity` داد. نوشتن واقعی فایل نیز از توکن استاندارد رد شد و READ_CONTROL مسدود نبود.
 - **ACL-VARIANT-EVIDENCE-03:** AU root CreateDirectories، BU container-inheritable CreateDirectories، رد inherited AD روی فرزند غیرمحافظت‌شده، رد inherited GenericAll روی فرزند و پذیرش inherit-only GenericAll روی والد ثبت شد. مجموع ۱۷/۱۷ بررسی اصلی و دو بررسی افزودهٔ رد نوشتن PASS است.
 
 هیچ نقص مسدودکنندهٔ جدیدی پیدا نشد. محدودیت‌های پذیرش‌نشده صریحاً در پایان گزارش آمده‌اند.
@@ -40,7 +40,7 @@
 ## بستن شکاف دوم — Deny و Allow
 
 - `deny-allow-dir` روی هر دو volume: Deny `0x2` و Allow `0x2` برای SID اجرا. `Get-Acl` موفق شد و verifier با خطای دقیق `Trust path writable by non-administrative identity` رد کرد.
-- `deny-allow-file.txt`: Deny `0x2` و Allow `0x1200AB` که شامل `0x2` است. descriptor خوانده شد و verifier همان خطا را داد.
+- `deny-allow-file.txt`: Deny `0x2` و Allow `0x1200AB` که شامل `0x2` است؛ این Allow علاوه بر WriteData، بیت‌های خواندن/اجرا و Synchronize را نیز دارد، اما READ_CONTROL (`0x20000`) نیست. descriptor خوانده شد و verifier همان خطا را داد.
 - آزمون افزوده: بازکردن `deny-allow-file.txt` برای نوشتن با `[IO.File]::Open(...,'Write',...)` از توکن استاندارد در هر دو volume با `Access is denied` شکست خورد (`FINAL-AUDIT.json`، `deny_file_write_rejected=true`).
 - READ_CONTROL مسدود نبود؛ بنابراین این‌بار برخلاف تست قبلی، شکست در خواندن descriptor رخ نداده و رفتار «Allow ناامن حتی با Deny رد می‌شود» واقعاً سنجیده شده است.
 
@@ -58,7 +58,7 @@ GO فقط برای الگوهای اثبات‌شده روی **Microsoft Windows
 - ریشه با `AU/0x4` غیر-inherited؛
 - ریشه با `BU:(CI)/0x4`؛
 - descendantهای با owner اداری و DACL محافظت‌شده؛
-- Deny/Allow فقط `0x2`؛
+- Deny دقیقاً `0x2` و Allow شامل `0x2` (پوشه‌ها `0x2`، فایل `0x1200AB`)؛
 - رفتار GenericWrite/GenericAll، inherited و inherit-only مطابق ۱۷ تست.
 
 Windows Server، Windows 11 و سایر buildها جداگانه آزمایش نشده‌اند و پذیرش آن‌ها ادعا نمی‌شود. ACEهای inherited CreateDirectories در ancestor غیرریشه و GenericAll مؤثر برای هویت غیرمدیریتی عمداً پشتیبانی نمی‌شوند و رد می‌شوند. هر deployment روی نسخه یا ACL متفاوت باید evidence جدید بگیرد.
