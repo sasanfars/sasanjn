@@ -1,0 +1,123 @@
+{
+  "mission": "AQ-USM-V1-FINAL-CLOSURE-R2",
+  "decision": "GO FOR MINIMAL COMPLETION-ONLY CORRECTION; FULL R1 PATCH NOT ACCEPTED AS-IS",
+  "binding": {
+    "candidate_sha256": "92b06bb2ae65f923787c55e2e1db1599b523527b36ea2c2d05296b0db54886e4",
+    "change_set_sha256": "a1b05a9ce126bdab839ffadc6fae370a2b3fd3448b913a4db30c229882264b0a",
+    "activation_authorization_id": "d29a520f-a03a-4122-b47f-ae4bacf7074f",
+    "approval_receipt_sha256": "799028fb17af10f2e725e12ffff12006d40d81382e1be8e5e1b5f94f42c32506",
+    "consumed_sha256": "5b61a2849466353e277e2bafa39b8a3fb16da51371c6976975f29ca3afd60e83",
+    "resources_sha256": "7920dc8e2cb1d61a3069e564732faf70bd0d677b5c4931c8cd0e836f98a3053d",
+    "journal_sha256_before": "45ac2217731cc9a9c4771527a84e05bcb1749409e0553f8379fa7231814b0909",
+    "execution_sid": "S-1-5-21-4081384663-799713442-2120913903-1001",
+    "approval_expires_at": "2026-12-14T15:06:35.0961326+00:00",
+    "report_sha256": "001fa1f89492698aa2383f33771469de8775635d4c3d990b5798927c3be420d6",
+    "minimal_diff_sha256": "f6c568453699c8b3442c98268588ad2bc49cd8852c3fb56458609820a47eeeb7"
+  },
+  "r1_review": {
+    "zip_sha256": "1c45d205f41eab41d11159b0db9111ea017b6f9b1775ba1d6dbcd8bf4a04419d",
+    "zip_hash_confirmed": true,
+    "internal_manifest_files": 9,
+    "internal_manifest_valid": true,
+    "result_count": 44,
+    "pass_count": 44,
+    "result_count_independently_recounted": true,
+    "tests_offline_fixture_only": true,
+    "root_cause_confirmed": true,
+    "root_cause": "Windows omits default-true Settings/Enabled in exported enabled-task XML; original normalizer only rewrites existing leaves, so the parser sees default true and rejects completion.",
+    "phase_b_zip_sha256": "2420a902b52e55b8aae06a55f9d55b03451960c0ddfd87c6c3134fce045a9c2f",
+    "phase_b_manifest_exception": {
+      "file": "REPORT-FA.md",
+      "listed_sha256": "76e3e669c8f616ac5f347407012d1d0890e1ec6e7831902438c242ebaa236f07",
+      "actual_sha256": "d86270e0c1663a776d16876733233a1cea4c3db64abf38e311005a344878a376",
+      "non_blocking": true,
+      "reason": "only final report paragraph changed; XML, receipt, readback and operation bytes match"
+    },
+    "proposal_component_sha256": "6eaf59efdda47129d038f799f3cd7d6ba0ee2486423e55635ec99dbae96bebe6",
+    "original_component_sha256": "bba4204ee9e4196f3b7af9132b13b7128bb65c1c636117a5be873db9c6196670",
+    "r1_diff_sha256": "63ac6ecda6ac4024eefbb4bd380da46cb1c48012997fb57948aafdc54aa8c62e",
+    "r1_report_sha256": "d419779a426a05cd847184d34c9a6fc85d65df0443b906fbf7c3952fc4c582f9"
+  },
+  "minimal_fix": {
+    "file": "completion-readback.ps1",
+    "scope": "add missing Settings/Enabled=false only to the in-memory comparison copy; capture evidence OuterXml before normalization",
+    "applies_to_actions": [
+      "Install",
+      "EnableForNextLogon",
+      "Disable"
+    ],
+    "candidate_file_modified_now": false,
+    "installed_payload_modified_now": false,
+    "reason": "preserve original 49-payload hashes and signed bindings",
+    "diff_sha256": "f6c568453699c8b3442c98268588ad2bc49cd8852c3fb56458609820a47eeeb7",
+    "accepted": true
+  },
+  "rejected_additional_restrictions": [
+    "fixed Phase B OuterXml hash 0f2d25f0779d3aa334b16ee85d36a371e4405e89501ce4d8920957dec9238269",
+    "R1 drift checks that enforce exact XML serialization beyond existing Assert-RegisteredDefinition",
+    "action-scoped fix limited to EnableForNextLogon while leaving the same latent omission bug for Install/Disable"
+  ],
+  "shortest_path": {
+    "works_before_and_after_approval_expiry": true,
+    "steps": [
+      "Run one-off completion helper against the real installed files with standard owner token; verify 49 payloads, Task path/name, Enabled=true, State=Ready, Instances=0, both latches absent, original task.xml.",
+      "Compute evidence_sha256 from unmodified actual.OuterXml; no Task or payload mutation.",
+      "Owner signs exactly one aq-usm-completion/1 envelope with the exact historical fields and fresh validity.",
+      "Helper recomputes evidence, verifies historical approval signature and journal consumption at consumed_at, then calls the official Complete-USMAuthorization; exactly one completed event is appended.",
+      "Verify 2 consumed, 2 completed, 0 pending, previous journal bytes unchanged, Task still enabled/Ready/0 instances, resources unchanged.",
+      "Owner explicitly authorizes one reboot; reboot and confirm USM startup once; archive evidence and close."
+    ],
+    "new_owner_approval_receipt_required": false,
+    "owner_signatures_required": [
+      "aq-usm-completion/1 completion attestation",
+      "explicit reboot authorization"
+    ],
+    "reinstallation_or_repeated_activation": false,
+    "journal_reset_or_replay": false
+  },
+  "completion_attestation_required_fields": {
+    "schema": "aq-usm-completion/1",
+    "authorization_id": "d29a520f-a03a-4122-b47f-ae4bacf7074f",
+    "receipt_sha256": "799028fb17af10f2e725e12ffff12006d40d81382e1be8e5e1b5f94f42c32506",
+    "consumed_sha256": "5b61a2849466353e277e2bafa39b8a3fb16da51371c6976975f29ca3afd60e83",
+    "resources_sha256": "7920dc8e2cb1d61a3069e564732faf70bd0d677b5c4931c8cd0e836f98a3053d",
+    "action": "EnableForNextLogon",
+    "package_sha256": "92b06bb2ae65f923787c55e2e1db1599b523527b36ea2c2d05296b0db54886e4",
+    "change_set_sha256": "a1b05a9ce126bdab839ffadc6fae370a2b3fd3448b913a4db30c229882264b0a",
+    "plan_sha256": "",
+    "execution_sid": "S-1-5-21-4081384663-799713442-2120913903-1001",
+    "evidence_sha256": "<computed by dry-run>",
+    "verified_readback": true,
+    "verified_by": "<owner sid>",
+    "not_before": "<fresh>",
+    "expires_at": "<fresh>"
+  },
+  "acceptance_criteria": [
+    "exactly one new completed journal event",
+    "2 consumed, 2 completed, 0 pending",
+    "all prior journal bytes and resource hashes unchanged",
+    "Task remains Enabled=true, Ready, zero instances",
+    "owner completion attestation signature and evidence hash match",
+    "USM starts once after authorized reboot",
+    "no reinstall, repeated activation, journal reset or fabricated evidence"
+  ],
+  "not_run": [
+    "production Windows execution",
+    "Task mutation",
+    "journal write",
+    "completion",
+    "reboot",
+    "actual USM startup",
+    "production trust/ACL readback",
+    "repetition of 44 offline tests"
+  ],
+  "limitations": [
+    "44/44 is an offline fixture result, not production execution.",
+    "Phase B manifest has one documented report-hash exception; do not claim full B manifest validity.",
+    "F-01 LIVE, PILOT and Integrated Core LIVE remain NO-GO until actual startup verification.",
+    "AQ-CORE-LOCK-001 ACTIVE."
+  ],
+  "no_new_security_layer": true,
+  "no_m58_m59_change": true,
+  "no_arena_signature_or_owner_approval_created": true
+}

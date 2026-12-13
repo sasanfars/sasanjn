@@ -1,0 +1,21 @@
+--- a/completion-readback.ps1
++++ b/completion-readback.ps1
+@@ -22,7 +22,17 @@
+         [xml]$expected=[IO.File]::ReadAllText((Join-Path $Change.deployment_directory 'task.xml'))
+         [xml]$actual=$task.Xml
+         $xml=$actual.OuterXml
+-        foreach($doc in @($expected,$actual)){foreach($n in $doc.GetElementsByTagName('Enabled')){if($n.ParentNode.LocalName -ceq 'Settings'){$n.InnerText='false'}}}
++        foreach($doc in @($expected,$actual)){
++            $settings=@($doc.GetElementsByTagName('Settings'))
++            $enabled=@($doc.GetElementsByTagName('Enabled')|Where-Object{$_.ParentNode.LocalName -ceq 'Settings'})
++            if($settings.Count -eq 1 -and $enabled.Count -eq 0){
++                # Windows omits a default-true Enabled leaf when exporting an enabled Task.
++                $leaf=$doc.CreateElement('Enabled',$settings[0].NamespaceURI)
++                $leaf.InnerText='false'
++                $null=$settings[0].AppendChild($leaf)
++            }
++            foreach($n in $enabled){$n.InnerText='false'}
++        }
+         Assert-RegisteredDefinition $expected.OuterXml $actual.OuterXml
+     }
+     $latches=@((Join-Path $Change.state_directory 'disabled.flag'),(Join-Path $Change.deployment_directory 'control\disabled.flag'))
