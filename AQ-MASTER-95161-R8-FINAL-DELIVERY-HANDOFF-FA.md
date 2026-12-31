@@ -119,3 +119,29 @@
 مفقود: نشست/شناسه و محیط اجرای تولیدکنندهٔ اصلی، ZIP مهرشدهٔ R8، sidecar ‏`.sha256` آن، رسید خارجی R8، و workspace/چک‌پوینت‌های سورس R8.
 
 مسئول آرشیو و خوانش احرازشده همچنان نشست اصلی تولیدکننده است؛ این نشست فقط همین دلتا را ثبت می‌کند. همهٔ HOLD/NO-GOها پابرجا و هزینهٔ اضافی ZERO است.
+
+## ۱۱) بازیابی موفق و تحویل کامل — بازبینی 95183 (2026-12-31T02:50Z به بعد)
+
+نشست اصلی تولیدکننده آثار را در پوشهٔ خصوصی `05 — Software Packages` آرشیو کرد و بازیابی کامل شد:
+
+| اثر | شناسهٔ Drive | اندازه | SHA-256 فایل | زمان (UTC) |
+|-----|---------------|--------|--------------|------------|
+| `AQ-MASTER-95161-R8-CONSOLIDATED-REMEDIATION-CANDIDATE.zip` | `1vlDdBvZ0mxsp5Au-9Paxztf0ArLDi5_Z` | 1,461,988 B | `0902588c6d5dc6a3977fbeb58d8dbb842aa30ab7c70d55541d7b3787870c56cd` | 2026-12-31T02:50:55.372Z |
+| `…zip.sha256` | `1PgUZCJaJ59MCmwtN_5U5XQMWP8Md_4Bq` | 124 B | `48ad4d67ff3421bda13866f00854ae97efc1515268f8dadc67b875483afec36b` | 2026-12-31T02:51:10.614Z |
+| `R8-DELIVERY-RECEIPT.md` | `1LOdezSTQAoD6rs9Ve69-22fNc_0xP-5r` | 1,426 B | `3490abcdff824c44afe44a5ca1675688ed1ef976c61fedae7effb3b91882b3d8` | 2026-12-31T02:51:50.342Z |
+
+- لینک ZIP: https://drive.google.com/file/d/1vlDdBvZ0mxsp5Au-9Paxztf0ArLDi5_Z/view?usp=drivesdk
+- لینک sidecar: https://drive.google.com/file/d/1PgUZCJaJ59MCmwtN_5U5XQMWP8Md_4Bq/view?usp=drivesdk
+- لینک رسید: https://docs.google.com/document/d/1LOdezSTQAoD6rs9Ve69-22fNc_0xP-5r/edit?usp=drivesdk
+
+**خوانش کامل احرازشده در همین نشست** (دانلود از Drive، بدون تغییر در نسخهٔ آرشیوی): SHA-256 محلی دقیقاً `0902588c…56cd`، MD5‏ `5e7c01749d3dabfe7e31da929a7b158c` برابر `md5Checksum` ‏Drive، اندازه 1,461,988 B، ‏`unzip -t` بدون خطا، 534 ورودی با ریشهٔ `REMEDIATION-CANDIDATE-R8/`، مانیفست `R8-MANIFEST.csv` ‏532 ردیف، و `R8-SHA256SUMS.txt` ‏532/532 ‏OK. متن sidecar دقیقاً «هش هدف + نام ZIP» است. نسخهٔ خوانش محلی پس از بررسی از درخت Git حذف شد تا پیلود در Git تکرار نشود؛ نسخهٔ Drive دست‌نخورده ماند.
+
+**رسید خارجی** (`R8-DELIVERY-RECEIPT.md`، عمداً خارج از ZIP): ریشه و مسیر `work/dist/…zip`، 534 ورودی/532 ردیف مانیفست، تأیید تولیدکننده PASS ‏(CRC، عضویت دقیق، شمارش بایت و SHA-256 همهٔ اعضا؛ بستهٔ استخراج‌شده 532 ردیف/صفر اختلاف) و سوئیت‌ها: Secretariat ‏205 PASS/4 SKIP؛ quota ‏138/138 روی Node 20 و 22؛ plugin ‏6/6؛ ARSA ‏144 OK و wire ‏14؛ integration ‏17 PASS/1 SKIP (همه شواهد توسعه‌دهنده، در این نشست فقط مانیفست/CRC/هش بازبینی شد و سوئیت‌ها تکرار نشدند).
+
+**منشأ Git (دقیق و بدون ادعای اضافه):** سند داخل بسته می‌گوید شاخهٔ تولید `arena/1d71804e-aq-drive-security-evidence-01` و HEAD هنگام مهر `26e2aed2f7a4a7320f262cd0451ac01f7eafb79d` (دستور 95176؛ OD-A5 و OD-R5-04 برای همین R8 محدود تصویب شده‌اند). بررسی همین نشست: این شاخه و کامیت روی GitHub یافت نشدند (404/422) و خود رسید تصریح می‌کند payload ‏working-tree «کامیت‌شده» ادعا نمی‌شود؛ تطبیق دقیق کامیت ↔ بایت‌ها همچنان کار Arta/نگهدارندهٔ مخزن است (`PENDING DELIVERY` در ماتریس داخلی).
+
+**مجوزها:** هر سه فایل و پوشهٔ 05 — یک مجوز مستقیم مالک، `visibility=PRIVATE`، ‏`shared=false`. محدودیت قبلی پابرجاست: اثبات کامل inherited/effective از مسیر کانکتور تضمین نمی‌شود.
+
+**ماتریس صلاحیت R8** (`23-R8-QUALIFICATION-MATRIX.csv` داخل ZIP)، خلاصه برای Arta: CR-01، CR-02، OD-A5 و OD-R5-04 ‏PASS (توسعه‌دهنده/REPRODUCED، مصنوعی)؛ R023 ‏ENV-LIMITED و علت ریشه‌ای clean-ancestry همچنان باز؛ برابری قرارداد اقتدار XingSo ‏UNVERIFIED (`contract.json` غایب — استنباط ممنوع)؛ Q-03 ‏0/1 ‏NOT RUN؛ Q-WIN ‏XingRo ‏CARRIED UNCHANGED/NOT RERUN؛ Q-06 ‏UNAUTHORIZED؛ provenance ‏PENDING (تا تأیید Arta)؛ پذیرش یکپارچه NOT GRANTED. شروع بازبینی Arta: `HANDOFF-TO-ARTA-R8.md` داخل ZIP.
+
+همهٔ HOLD/NO-GOها پابرجا؛ پذیرش Arta معلق و مستقل باقی است؛ هزینهٔ اضافی ZERO؛ R9 ساخته نشد.
